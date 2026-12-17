@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WonderBoard · 产品 One-Pager 与地图</title>
+<style>
+  :root{
+    --ink:#1a1b2e; --ink-2:#4a4d6a; --muted:#8a8da8;
+    --paper:#fbfaf7; --card:#ffffff; --line:#eceae4;
+    --indigo:#3d3a8c; --indigo-soft:#efeefb;
+    --amber:#f0a132; --amber-soft:#fdf2e0;
+    --teal:#1f9c93; --teal-soft:#e3f5f3;
+    --coral:#e8604c; --coral-soft:#fcebe7;
+    --violet:#8a5cd1; --violet-soft:#f2ecfb;
+    --green:#4a9d5b;
+    --shadow:0 1px 2px rgba(26,27,46,.04),0 8px 24px rgba(26,27,46,.06);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+  h2{font-size:30px;margin:10px 0 6px}
+  .sub{color:var(--ink-2);font-size:16px;max-width:800px}
+
+  .hero{background:linear-gradient(160deg,#2a2866 0%,#3d3a8c 55%,#5a4fb0 100%);color:#fff;padding:0}
+  .hero .wrap{padding:70px 24px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .logo .dot{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--amber),var(--coral));display:grid;place-items:center;font-size:16px}
+  .hero h1{font-size:44px;margin:26px 0 0;max-width:900px}
+  .hero .promise{margin-top:14px;font-size:18px;color:#efeefb;max-width:760px}
+  .hero .vp{margin-top:22px;font-size:20px;color:#fff;font-weight:700;max-width:760px}
+  .hero .vp small{display:block;font-weight:500;color:#d8d5ff;font-size:15px;margin-top:8px}
+  .hero .one-liner{margin-top:22px;font-size:15.5px;color:#efeefb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:16px 20px;border-radius:14px;max-width:780px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:30px;font-size:13.5px}
+  .nav a{color:#c9c6f5;text-decoration:none;font-weight:600}
+  .nav a:hover{color:#fff}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--ink-2);font-size:14.5px}
+
+  .flagship{background:var(--indigo-soft);border:1px solid #dcd9f5;border-radius:14px;padding:16px 20px;margin:22px 0 18px}
+  .flagship b{color:var(--indigo)}
+  .flagship .anchor{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .map-legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px;font-size:13px;font-weight:600}
+  .lg{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:14px;height:14px;border-radius:4px}
+  .matrix{display:grid;grid-template-columns:168px 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+  .tier-cell{padding:18px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+  .tier-cell.head,.col-head{border-top:none}
+  .data-cell{padding:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px}
+  .tier-badge{font-weight:800;font-size:15px}
+  .tier-age{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .tier-name{font-size:12.5px;color:var(--ink-2);margin-top:8px}
+  .k5{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;margin-top:10px;background:var(--teal-soft);color:#126b64;border:1px solid #bfe7e2}
+  .wedge-flag{display:inline-block;background:var(--amber);color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px;margin-left:4px}
+  .beyond{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);border:1px dashed #cfcdda;padding:2px 8px;border-radius:999px;margin-top:10px}
+  .persona .pn{font-weight:700;margin-bottom:4px;font-size:13px}
+  .persona .pd{color:var(--ink-2);font-size:12px}
+  .persona .role{margin-top:6px;font-size:11.5px;color:var(--teal);font-weight:600}
+  .deliv .dl{font-weight:700;font-size:11px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:5px;color:var(--ink)}
+  .deliv ul{list-style:none;color:var(--ink-2)}
+  .deliv li{padding-left:14px;position:relative;margin-bottom:4px;font-size:12px}
+  .deliv li:before{content:"›";position:absolute;left:2px;color:var(--amber);font-weight:800}
+  .deliv .disc{font-weight:700;color:var(--indigo)}
+  .col-head{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;padding:12px 16px;background:var(--indigo-soft)}
+  .col-head .ch{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--indigo)}
+  .ladder-note{margin-top:16px;font-size:13.5px;color:var(--ink-2);background:var(--amber-soft);border:1px solid #f3dcb3;padding:14px 16px;border-radius:12px}
+
+  .prod-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+  .prod{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .prod .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+  .prod h3{font-size:18px}
+  .prod .role-tag{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin:4px 0 10px}
+  .prod p{font-size:13.5px;color:var(--ink-2)}
+  .prod .price{margin-top:12px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .prod ul{margin-top:10px;list-style:none}
+  .prod li{font-size:12.5px;color:var(--ink-2);padding-left:15px;position:relative;margin-bottom:4px}
+  .prod li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .flow{display:flex;flex-wrap:wrap;margin-top:8px}
+  .step{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px}
+  .step .sn{font-size:11px;font-weight:800;color:var(--amber)}
+  .step b{display:block;font-size:14px;margin:4px 0}
+  .step span{font-size:12px;color:var(--ink-2)}
+
+  .funnel{display:grid;gap:8px;margin-top:8px}
+  .fstage{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .fstage .fl{font-weight:800;font-size:14px}
+  .fstage .fl small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+  .fstage .fr{font-size:13px;color:var(--ink-2)}.fstage .fr b{color:var(--ink)}
+  .pillars .card{border-top:3px solid var(--coral)}
+  .pillars h3{font-size:15.5px}
+  .chan{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chan span{font-size:12.5px;background:var(--teal-soft);color:#126b64;border:1px solid #bfe7e2;padding:6px 12px;border-radius:999px;font-weight:600}
+
+  .phase{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:1px dashed var(--line)}
+  .phase:first-child{border-top:none}
+  .phase .pt{font-weight:800;font-size:16px}
+  .phase .pt small{display:block;color:var(--amber);font-weight:700;font-size:12px;margin-top:2px}
+  .phase .pt .goal{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:8px}
+  .phase ul{list-style:none}
+  .phase li{font-size:13.5px;color:var(--ink-2);padding-left:16px;position:relative;margin-bottom:5px}
+  .phase li:before{content:"▸";position:absolute;left:0;color:var(--indigo)}
+  .phase .kpi{margin-top:8px;font-size:12px;color:var(--teal);font-weight:600}
+
+  .team-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .human{background:linear-gradient(160deg,#fff,#faf8ff);border:1px solid var(--violet-soft)}
+  .human .lab,.robot .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  .human .lab{color:var(--violet)} .robot .lab{color:var(--teal)}
+  .role-item{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .role-item:first-of-type{border-top:none}
+  .role-item .ri{font-size:20px;flex-shrink:0}
+  .role-item b{font-size:14px}.role-item p{font-size:12.5px;color:var(--ink-2)}
+  .gate{margin-top:18px;background:var(--teal-soft);border:1px solid #bfe7e2;border-radius:12px;padding:16px}
+  .gate b{color:#126b64}.gate p{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .principle{margin-top:14px;font-size:14px;background:var(--indigo-soft);padding:14px 18px;border-radius:12px;border-left:3px solid var(--indigo)}
+
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;padding:40px 0 60px}
+  .kbd{font:600 12px ui-monospace,Menlo,monospace;background:#f2f1ec;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:var(--ink-2)}
+  @media(max-width:860px){.g2,.g3,.g4,.prod-row,.team-cols{grid-template-columns:1fr}.matrix{grid-template-columns:1fr}.tier-cell{border-right:none}.data-cell,.col-head{grid-template-columns:1fr}.col-head{display:none}.hero h1{font-size:32px}.fstage,.phase{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><span class="dot">✦</span> WonderBoard</div>
+    <h1>把孩子的每一次好奇,变成一场真正的探索。</h1>
+    <p class="promise">把北美顶尖私校的探究式学习,带回家庭的书桌 —— 用 AI,让每个家庭都用得起。</p>
+    <div class="vp">10 分钟准备,就能带孩子做一次真正的探索。
+      <small>把孩子生活里的一个真问题,变成一套可打印、循序渐进的探究项目 —— 一次玩透,或拆进一周都行。</small>
+    </div>
+    <div class="one-liner">🎯 <b>怎么用:</b>输入孩子年龄 + 一件真事(比如他问"<b>为什么北京会下雪,加州却不会?</b>"),生成一套可打印的探究项目:白板布局 + 探究图卡 + 居家实验 + 亲子提问脚本。你陪着一起探索,内容我们来准备。</div>
+    <div class="pills">
+      <span class="pill">首发 K–5 · 全年龄愿景(L1–L4)</span>
+      <span class="pill">对标私校探究学习 · IB PYP / Gold Standard PBL</span>
+      <span class="pill">主题库 + 个性化生成器</span>
+      <span class="pill">随孩子成长的 Kid Profile 档案</span>
+    </div>
+    <nav class="nav">
+      <a href="#onepager">① One-Pager</a>
+      <a href="#map">② 产品地图</a>
+      <a href="#products">③ 产品线</a>
+      <a href="WonderBoard_03_主题库与课包结构.html">④ 主题库与课包结构 ↗</a>
+      <a href="#gtm">⑤ GTM</a>
+      <a href="#roadmap">⑥ 路线图</a>
+      <a href="#team">⑦ 团队与分工</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ONE PAGER -->
+<section id="onepager" style="border-top:none">
+  <div class="wrap">
+    <div class="eyebrow">01 · One-Pager</div>
+    <h2>产品一页纸</h2>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card" style="border-left:3px solid var(--amber)">
+        <h3>价值主张</h3>
+        <p style="font-weight:700;color:var(--ink);font-size:16px">"10 分钟准备,带孩子做一次真正的探索 —— 一次旅行、一个周末,或一周的亲子话题。"</p>
+        <p style="margin-top:10px"><b>对父母:</b>不用自己查资料、做排版,只要陪着一起探索,从"旁观者"变成"引导者"。</p>
+        <p style="margin-top:6px"><b>对孩子:</b>在真实经历里学会提问、动手和思考 —— AI 时代最重要的能力。</p>
+        <p style="margin-top:6px"><b>和别人不一样的地方:</b>比通用打印件更贴近孩子自己的生活,比聊天机器人更能直接给出成品,比实体订阅盒更灵活、更深。</p>
+      </div>
+      <div class="card">
+        <h3>定位</h3>
+        <p><b>品类:</b>不是作业生成器,也不是打印件商店,而是<b>把私校级探究式学习带回家的家庭 PBL 系统</b>。</p>
+        <p style="margin-top:10px"><b>对标:</b>灵感来自 IB PYP、Reggio Emilia 与 Gold Standard PBL;内容对齐 NGSS(科学)与 CCSS(数学/语文)。</p>
+        <p style="margin-top:10px"><b>首发范围:</b>K–5(幼儿园–小学五年级),核心甜点 L2;向上延展到中学。</p>
+        <p style="margin-top:10px"><b>商业模式:</b>数字课包 + 个性化生成器订阅,后期延伸实体盒;两人小团队 + AI 协作,轻量起步。</p>
+      </div>
+      <div class="card">
+        <h3>核心痛点</h3>
+        <p>① <b>想给孩子更好的教育,但没时间备课:</b>家长认同探究式/私校式学习,但围绕一件真事找资料、设计活动、做打印排版要 2–3 小时,很难坚持。</p>
+        <p style="margin-top:8px">② <b>现成内容和孩子的生活脱节:</b>通用打印件是模板,接不上孩子去过的地方、坐过的交通、提过的问题。</p>
+        <p style="margin-top:8px">③ <b>通用 AI 给不了成品:</b>聊天机器人能写教案,但排不出比例精准、画风统一、可直接打印的图卡和白板草图。</p>
+      </div>
+      <div class="card">
+        <h3>目标用户</h3>
+        <p><b>主流受众:</b>北美中产家庭(英语为主) —— 认同探究式/私校式教育,想在家给孩子更有深度的陪伴,也在意少屏幕。</p>
+        <p style="margin-top:8px"><b>双语家庭(EN-ZH):</b>面向华人/传承语家庭的一个专门模式 —— 产品的一个细分,而不是全部。(后续可扩 EN-ES 等)</p>
+        <p style="margin-top:8px"><b>规模人群:</b>全美 370 万+ Homeschool 与蒙氏/瑞吉欧理念家庭(部分可用 ESA 教育津贴)。</p>
+      </div>
+      <div class="card">
+        <h3>定价思路(待定)</h3>
+        <p>方向:数字课包走低价单包,生成器走订阅;也在评估<b>点数制</b>(按生成次数购买),适合用量不规律的家庭。</p>
+        <p style="margin-top:10px;font-size:13.5px"><b>参考区间(待验证):</b></p>
+        <p style="font-size:13.5px;margin-top:4px">· Packs:$2.99 体验 · $5.99–9.99 单包 · $29.9 季度合集</p>
+        <p style="font-size:13.5px">· Studio:$14.9/月 · $119/年,或点数 $9.9/10 次</p>
+        <p style="font-size:13.5px">· Box:$29–39 标准 · $49–69 定制</p>
+        <p style="margin-top:8px;color:var(--muted);font-size:12.5px">具体价格待 Phase 0 验证后定;数字内容毛利高(多为一次制作、重复售卖)。</p>
+      </div>
+      <div class="card">
+        <h3>我们的独特之处</h3>
+        <p>① <b>随孩子成长的 Kid Profile 档案</b> —— 越用越懂孩子,内容顺着他的经历不断加深。</p>
+        <p style="margin-top:4px">② <b>稳定的排版引擎 + 专属素材库</b> —— 画风统一、即打即用,没有 AI 乱图。</p>
+        <p style="margin-top:4px">③ <b>Alice 把关的私校级教研</b> —— 真实老师定调的深度与标准对齐。</p>
+        <p style="margin-top:4px">④ <b>真实家庭口碑 + 场景化内容</b> —— 自然生长的社群和作品分享。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="eyebrow">02 · Product Map</div>
+    <h2>产品地图:认知深度 × 产品类型 × 学生画像</h2>
+    <p class="sub">"全年龄段"的做法不是按年级切 N 个独立产品,而是<b>同一件真实生活事件,沿认知阶梯分四档深度</b>。<b>首发锁定 K–5(L1–L3),核心甜点 L2。</b></p>
+
+    <div class="flagship">
+      <b>🌍 旗舰单元示例:天气、季节与我们的星球</b>
+      <div class="anchor">来自 Chloe 真实的两个问题 —— ①"为什么北京会下雪,加州却不会?"(地方气候)②"为什么 YoYo 阿姨在悉尼过的圣诞节是夏天?"(地球与太阳)。一个向下挖气候,一个向上接星体运动;按年龄,从感官启蒙走到地球公转,越来越深。</div>
+    </div>
+
+    <div class="map-legend">
+      <span class="lg"><span class="sw" style="background:var(--teal)"></span>K–5 首发范围</span>
+      <span class="lg"><span class="sw" style="background:var(--amber)"></span>L2 核心甜点区</span>
+      <span class="lg"><span class="sw" style="background:#cfcdda"></span>愿景延展(首发之外)</span>
+    </div>
+
+    <div class="matrix">
+      <div class="tier-cell head" style="background:var(--indigo-soft)"></div>
+      <div class="col-head">
+        <div class="ch">学生画像 / 父母角色</div>
+        <div class="ch">同一问题的交付深度(跨学科)</div>
+        <div class="ch">产出物 Output</div>
+      </div>
+
+      <!-- L1 -->
+      <div class="tier-cell">
+        <div class="tier-badge" style="color:var(--teal)">L1 启蒙感知</div>
+        <div class="tier-age">Pre-K–K · 4–6 岁</div>
+        <div class="tier-name">感官认知 · 分类归纳 · 词汇句型</div>
+        <span class="k5">K–5 首发</span>
+      </div>
+      <div class="data-cell">
+        <div class="persona">
+          <div class="pn">感官小探险家</div>
+          <div class="pd">会观察、分类、命名、涂色、角色扮演。</div>
+          <div class="role">父母:叙述者 & 陪玩者</div>
+        </div>
+        <div class="deliv">
+          <div class="dl">钩子:"北京穿羽绒服、加州穿短袖,悉尼的阿姨圣诞节在游泳 —— 为什么?"</div>
+          <ul>
+            <li><span class="disc">地理:</span>贴纸地图 家→飞机→北京/悉尼;认识地球的"两边"</li>
+            <li><span class="disc">天气季节:</span>晴/雪配对;四季轮换;厚衣/薄衣</li>
+            <li><span class="disc">地球与太阳:</span>地球是个大球、绕太阳转;白天黑夜</li>
+            <li><span class="disc">艺术:</span>画"四季的颜色";剪纸雪花</li>
+            <li><span class="disc">科学玩:</span>摸冰、哈气成雾;手电筒照球看"白天黑夜"</li>
+          </ul>
+        </div>
+        <div class="deliv">
+          <div class="dl">30 分钟 · 动手为主</div>
+          <ul>
+            <li>专属绘本《Chloe 的两个冬天和一个夏天圣诞》</li>
+            <li>四季色环手工</li>
+            <li>天气词卡(可切双语)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- L2 WEDGE -->
+      <div class="tier-cell" style="background:var(--amber-soft)">
+        <div class="tier-badge" style="color:var(--amber)">L2 机制探究</div>
+        <div class="tier-age">Grade 1–3 · 6–9 岁</div>
+        <div class="tier-name">因果逻辑 · 地理空间 · 动手验证</div>
+        <span class="k5">K–5 首发</span><span class="wedge-flag">★ 核心甜点</span>
+      </div>
+      <div class="data-cell" style="background:var(--amber-soft)">
+        <div class="persona">
+          <div class="pn">动手小研究员</div>
+          <div class="pd">会追问为什么、做测试、对比、下结论。</div>
+          <div class="role">父母:引导者(苏格拉底式提问)</div>
+        </div>
+        <div class="deliv">
+          <div class="dl">驱动问题:"为什么北京下雪、加州不下?为什么南半球季节是反的?"</div>
+          <ul>
+            <li><span class="disc">地理:</span>画旧金山→北京→悉尼;赤道、南北半球、纬度;靠海 vs 内陆</li>
+            <li><span class="disc">气候机制:</span>海洋像大浴缸调节温度(沿海冬暖);又冷又湿才下雪</li>
+            <li><span class="disc">地球与太阳:</span>地球是斜的,哪半球朝太阳就是夏天 → 南北半球季节相反</li>
+            <li><span class="disc">物理实验:</span>①冰+盐造霜 ②手电筒 + 斜着的球,演示季节与昼夜</li>
+            <li><span class="disc">艺术+数学:</span>雪花六重对称;给地球画出斜轴</li>
+          </ul>
+        </div>
+        <div class="deliv">
+          <div class="dl">周末 2 天 / 可拆碎片</div>
+          <ul>
+            <li>白板探究导图</li>
+            <li>三城天气/季节对比图卡</li>
+            <li>两个居家实验单 + 词汇</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- L3 -->
+      <div class="tier-cell">
+        <div class="tier-badge" style="color:var(--coral)">L3 系统思辨</div>
+        <div class="tier-age">Grade 4–5 · 9–11 岁</div>
+        <div class="tier-name">数据分析 · 跨学科建模 · 批判思维</div>
+        <span class="k5">K–5 首发</span>
+      </div>
+      <div class="data-cell">
+        <div class="persona">
+          <div class="pn">系统思考者</div>
+          <div class="pd">会分析数据、建模、连接学科、质疑推演。</div>
+          <div class="role">父母:教练 / 资源提供者</div>
+        </div>
+        <div class="deliv">
+          <div class="dl">升级:从"会不会下雪"到"气候系统 + 地球运动"</div>
+          <ul>
+            <li><span class="disc">数据:</span>三城逐月气温/日照时长折线图,找规律(雨热同期 / 地中海气候 / 南半球相反)</li>
+            <li><span class="disc">系统:</span>海洋性 vs 大陆性气候;地轴倾角 23.5°、公转、二分二至;为什么热带没有四季</li>
+            <li><span class="disc">批判:</span>"如果地轴不倾斜,地球会怎样?""如果加州变成北京的冬天,城市会怎样?"</li>
+          </ul>
+        </div>
+        <div class="deliv">
+          <div class="dl">研究报告 / Science Fair</div>
+          <ul>
+            <li>数据折线/对比图表</li>
+            <li>微型调研海报模板(可双语)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- L4 -->
+      <div class="tier-cell" style="opacity:.78">
+        <div class="tier-badge" style="color:var(--violet)">L4 研究创造</div>
+        <div class="tier-age">中学–高中 · 12–18 岁</div>
+        <div class="tier-name">独立研究 · 综合创造 · 升学</div>
+        <span class="beyond">愿景延展 · 首发之外</span>
+      </div>
+      <div class="data-cell" style="opacity:.78">
+        <div class="persona">
+          <div class="pn">青年研究者</div>
+          <div class="pd">会独立研究、综合、造物、公开表达。</div>
+          <div class="role">父母:导师 / 人脉连接者</div>
+        </div>
+        <div class="deliv">
+          <div class="dl">气候与天体的科学 / 政策 / 经济</div>
+          <ul>
+            <li><span class="disc">建模:</span>气候变化与雪线上移、城市热岛;天体物理初步</li>
+            <li><span class="disc">跨学科:</span>季节与农业/文明、气候政策与能源</li>
+            <li><span class="disc">创造:</span>个人热情项目 / 竞赛选题</li>
+          </ul>
+        </div>
+        <div class="deliv">
+          <div class="dl">Passion Project / 升学素材</div>
+          <ul>
+            <li>研究/竞赛作品框架</li>
+            <li>申请文书可用的真实项目档案</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ladder-note">💡 <b>为什么这样设计:</b>孩子今天在 L2 用手电筒和一个斜着的球搞懂了季节,明年升到 L3 学"地轴倾角与二分二至"时,系统会自动调取他做过的这个实验、顺势加深,并把新知识挂在他自己问过的问题上。这就是 Kid Profile 带来的"纵向成长记忆图谱" —— 一次性买的打印件做不到的。</div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="eyebrow">03 · Product Lines</div>
+    <h2>三条产品线:Packs 带人进门,Studio 做深,Box 加分</h2>
+    <p class="sub">三条线共用同一套底层(结构化教研 + 素材库 + PDF 渲染),在用户旅程里扮演不同角色。完整主题库与课包结构见 <a href="WonderBoard_03_主题库与课包结构.html">第 ④ 页 ↗</a>。</p>
+
+    <div class="prod-row" style="margin-top:26px">
+      <div class="prod" style="border-top:3px solid var(--teal)">
+        <div class="ic" style="background:var(--teal-soft)">📚</div>
+        <h3>WonderBoard Packs</h3>
+        <div class="role-tag" style="color:var(--teal)">主题课包 · 带人进门</div>
+        <p>现成的主题课包,Alice 探究课程主题,即买即用。覆盖主题库里的高频主题,先让家庭体验到价值。</p>
+        <ul>
+          <li>适合 Pinterest / Etsy / 搜索与社群冷启动</li>
+          <li>社群免费送 → 家长实拍分享</li>
+          <li>质量稳定,也为生成器打样</li>
+        </ul>
+        <div class="price">单包 / 合集(定价待定)</div>
+      </div>
+
+      <div class="prod" style="border-top:3px solid var(--violet)">
+        <div class="ic" style="background:var(--violet-soft)">✦</div>
+        <h3>WonderBoard Studio</h3>
+        <div class="role-tag" style="color:var(--violet)">个性化生成器 · 做深</div>
+        <p>输入孩子年龄、语言和一件真事,生成顺着 Kid Profile、匹配认知深度、带复习的<b>个性化</b>单元。私校级深度的主力。</p>
+        <ul>
+          <li>Kid Profile 个性化 + 成长档案</li>
+          <li>L1–L4 深度自适应 · 可切双语</li>
+          <li>成长记录随时间累积</li>
+        </ul>
+        <div class="price">订阅 / 点数制(定价待定)</div>
+      </div>
+
+      <div class="prod" style="border-top:3px solid var(--coral)">
+        <div class="ic" style="background:var(--coral-soft)">📦</div>
+        <h3>WonderBoard Box</h3>
+        <div class="role-tag" style="color:var(--coral)">实体课包 · 加分</div>
+        <p>热门主题的实体材料盒:图卡 + 实验器材 + 专属绘本。开箱即玩,适合送礼。</p>
+        <ul>
+          <li>标准化热门盒(批量压成本)</li>
+          <li>部分轻定制(生日/节日)</li>
+          <li>提客单价 + 送礼场景 + 实物留存</li>
+        </ul>
+        <div class="price">实体盒(定价待定)</div>
+      </div>
+    </div>
+
+    <h3 style="margin:40px 0 4px;font-size:18px">它们如何连成一条路径</h3>
+    <p class="sub" style="font-size:14px">从免费内容到付费订阅,每一步都把家庭带向更深、更贴合孩子的内容,也顺带产生新的分享内容。</p>
+    <div class="flow">
+      <div class="step"><span class="sn">01 内容</span><b>免费课包</b><span>社群/实拍分享 → 认识产品、领取体验</span></div>
+      <div class="step"><span class="sn">02 首单</span><b>买一个 Pack</b><span>低门槛体验价值</span></div>
+      <div class="step"><span class="sn">03 更贴合</span><b>"做成我孩子的版本"</b><span>想要个性化 → 用 Studio</span></div>
+      <div class="step"><span class="sn">04 留下</span><b>成长档案累积</b><span>Kid Profile 复习 → 越用越离不开</span></div>
+      <div class="step"><span class="sn">05 加分</span><b>买实体 Box</b><span>送礼/节日 → 提客单价</span></div>
+      <div class="step"><span class="sn">06 分享</span><b>晒孩子作品</b><span>反哺获客,形成口碑</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GTM -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="eyebrow">04 · Go-To-Market</div>
+    <h2>GTM:内容种草 → 社群 → 试用 → 订阅</h2>
+    <p class="sub">自营站试用 + 订阅是收入核心;社群免费课包 + 社交内容是获客核心。先打愿意为教育花心思、口碑密度高的家庭,再扩全美主流。双语内容是切入华人家庭的高效入口之一。</p>
+
+    <h3 style="margin:28px 0 10px;font-size:17px">获客漏斗</h3>
+    <div class="funnel">
+      <div class="fstage"><div class="fl">Awareness<small>认知</small></div><div class="fr"><b>内容 + SEO + 广告。</b>Pinterest 打印件("screen-free kids activities"是大流量入口)、Instagram Reels、YouTube 家长引导长视频、TikTok 短视频 + 付费投放、小红书(双语实拍,切华人家庭)。</div></div>
+      <div class="fstage"><div class="fl">Interest<small>兴趣</small></div><div class="fr"><b>免费课包。</b>落地页/社群领取一个完整主题包,体验"原来准备这么省事"。</div></div>
+      <div class="fstage"><div class="fl">Trial<small>试用</small></div><div class="fr"><b>自营站免费生成 1 个个性化单元。</b>输入孩子年龄 + 一件真事 → 立即出成品。这是从"通用包"到"我孩子专属"的那一下。</div></div>
+      <div class="fstage"><div class="fl">Subscribe<small>订阅</small></div><div class="fr"><b>转 Studio。</b>体验价降门槛;成长档案让人留下。</div></div>
+      <div class="fstage"><div class="fl">Expand<small>扩展</small></div><div class="fr"><b>加购实体 Box。</b>热门主题 + 节日礼品,提客单价。</div></div>
+      <div class="fstage"><div class="fl">Advocate<small>倡导</small></div><div class="fr"><b>晒作品 + 转介绍。</b>家长分享反哺获客;推荐奖励。</div></div>
+    </div>
+
+    <h3 style="margin:36px 0 10px;font-size:17px">内容四大支柱</h3>
+    <div class="grid g4 pillars">
+      <div class="card"><h3>👩‍👧 最好的老师是父母</h3><p>真实家庭的引导片段、父母话术模板 —— 让家长相信"我也能带孩子探索"。</p></div>
+      <div class="card"><h3>🌱 PBL 在生活的点滴</h3><p>把日常真事(一次旅行、一个晚餐追问)拆成一堂课,演示"真事 → 项目"。</p></div>
+      <div class="card"><h3>🏫 把私校教育带回家</h3><p>私校探究式学习长什么样、普通家庭怎么在家做到。拉高品牌心智。</p></div>
+      <div class="card"><h3>🧭 AI 时代最重要的技能</h3><p>探索与思考。回应"AI 会帮娃写作业" —— 正因如此,更要学会驱动探究。</p></div>
+    </div>
+
+    <h3 style="margin:36px 0 8px;font-size:17px">渠道组合</h3>
+    <div class="chan">
+      <span>Pinterest(printables 流量金矿)</span>
+      <span>Instagram Reels</span>
+      <span>YouTube(家长引导长视频)</span>
+      <span>TikTok(短视频 + 付费)</span>
+      <span>小红书(双语实拍 · 切华人家庭)</span>
+      <span>Etsy / TPT(市场 SEO + ESA 报销)</span>
+      <span>社群(免费包 + 作品分享)</span>
+      <span>自营站(试用 + 订阅闭环)</span>
+      <span>付费再营销</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow">05 · Roadmap</div>
+    <h2>产品开发路线图</h2>
+    <p class="sub">AI 把生产提速,所以<b>"做出来"很快 —— 样板约 1 周、首批精品课包库约 1 个月;但"验证出来"快不了,市场口碑与转化/留存数据要按真实节奏积累。</b>先卖成品验证需求,再上订阅放大。首发 K–5,数据达标才进下一阶段。</p>
+
+    <div style="margin-top:20px">
+      <div class="phase" style="background:var(--amber-soft);border:1px solid #f3dcb3;border-radius:12px;padding:16px 18px;border-top:none">
+        <div class="pt">Phase 0<small>第 1 周起步 · 约 1 个月成形</small><span class="goal">验证冲刺(原 Phase 0 + 1 合并)· 两轨同时起步</span></div>
+        <div>
+          <ul>
+            <li><b>第 1 周:</b>以 Chloe 真实场景做出 1–2 套标杆样板(全英,先把 visual 与可用性打磨到位)</li>
+            <li><b>约 1 个月内:</b>手工做 10–20 个 L2 精品 Pack(Alice 探究课程主题),挂上 Etsy + 极简自营站,Pinterest / 小红书发实拍</li>
+            <li>两轨此时已并行起步:Track A 按 Alice 课件铺主干课包,Track B 用同一批真实场景起 Studio 原型</li>
+          </ul>
+          <div class="kpi">⏳ 验证指标(需时间积累):收藏 / 求链接量、首批成交、体验→单包转化 —— 内容做得快,但要给市场反馈留出时间,数据达标再加大投入</div>
+        </div>
+      </div>
+
+      <p class="sub" style="font-size:13.5px;margin:20px 0 10px">验证跑通后,两条<b>并行轨道</b>继续加深:</p>
+
+      <div class="grid g2">
+        <div style="border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:18px;background:var(--card);box-shadow:var(--shadow)">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)">🅰 Track A · 主题课包(内容)</div>
+          <div style="font-size:12.5px;color:var(--muted);margin:4px 0 6px">Alice 主导教研</div>
+          <div style="font-weight:800;font-size:14px;margin-top:12px">扩张期 <span style="color:var(--amber);font-size:11.5px;font-weight:700">第 2–4 月</span></div>
+          <p style="font-size:13px;color:var(--ink-2);margin:3px 0 0">拓宽主题课包,逐步覆盖 8 大领域更多主题。</p>
+          <div style="font-weight:800;font-size:14px;margin-top:12px">规模期 <span style="color:var(--amber);font-size:11.5px;font-weight:700">之后</span></div>
+          <p style="font-size:13px;color:var(--ink-2);margin:3px 0 0">爆款主题实体 Box;家长/教师共创(UGC)。</p>
+        </div>
+        <div style="border:1px solid var(--line);border-top:4px solid var(--violet);border-radius:14px;padding:18px;background:var(--card);box-shadow:var(--shadow)">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--violet)">🅱 Track B · Studio 生成器(产品)</div>
+          <div style="font-size:12.5px;color:var(--muted);margin:4px 0 6px">Builder 主导</div>
+          <div style="font-weight:800;font-size:14px;margin-top:12px">深化期 <span style="color:var(--amber);font-size:11.5px;font-weight:700">第 2–4 月</span></div>
+          <p style="font-size:13px;color:var(--ink-2);margin:3px 0 0">做 Kid Profile(成长档案、螺旋复习),接入订阅 / 点数。</p>
+          <div style="font-weight:800;font-size:14px;margin-top:12px">规模期 <span style="color:var(--amber);font-size:11.5px;font-weight:700">之后</span></div>
+          <p style="font-size:13px;color:var(--ink-2);margin:3px 0 0">深度自适应、订阅规模化;平台化 / API。</p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;background:var(--indigo-soft);border:1px solid #dcd9f5;border-radius:12px;padding:12px 16px;color:var(--ink-2);font-size:13px">🔗 <b>两轨互相喂养:</b>Track A 的人审课包为 Track B 的生成器提供模板与质量基线;Track B 的个性化能力反过来放大 Track A 主题库的价值。</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="eyebrow">06 · Team</div>
+    <h2>团队与分工</h2>
+    <p class="sub">轻量化团队 + AI 协作:<b>我们负责教育的深度和品味,AI 负责把它规模化地做出来。</b></p>
+
+    <div class="team-cols" style="margin-top:24px">
+      <div class="card human">
+        <div class="lab">👥 轻量化团队</div>
+        <div class="role-item"><div class="ri">🛠️</div><div><b>你 · Builder & Product</b><p>产品、增长、运营,把 Alice 的教研变成可运行的工具与网站。负责"怎么把它做出来、让更多家庭用上"。</p></div></div>
+        <div class="role-item"><div class="ri">🍎</div><div><b>Alice · Pedagogy Lead / 课程合伙人</b><p>负责课程深度与学习科学:和你一起打磨每个主题的探究弧、内容深度与标准对齐(NGSS / CCSS / IB PYP);她现有的课件是主题库的起点。</p></div></div>
+      </div>
+
+      <div class="card robot">
+        <div class="lab">🤖 AI 协作(把生产自动化)</div>
+        <div class="role-item"><div class="ri">🏛️</div><div><b>课程架构助手</b><p>把"主题+深度"排成完整探究弧(驱动问题→探索→动手→创作→分享),对齐框架与课标。</p></div></div>
+        <div class="role-item"><div class="ri">✍️</div><div><b>内容生成助手</b><p>生成课包文本(图卡、提示、父母脚本、绘本),可双语。</p></div></div>
+        <div class="role-item"><div class="ri">🔎</div><div><b>双语校对助手</b><p>检查翻译、年龄适配、事实准确。</p></div></div>
+        <div class="role-item"><div class="ri">🎨</div><div><b>插画/素材助手</b><p>从素材库组装视觉,画风统一。</p></div></div>
+        <div class="role-item"><div class="ri">📄</div><div><b>排版/渲染助手</b><p>结构化数据 → 可打印 PDF,即打即用。</p></div></div>
+        <div class="role-item"><div class="ri">📣</div><div><b>内容/增长助手</b><p>起草各平台内容、SEO、一稿多发。</p></div></div>
+        <div class="role-item"><div class="ri">💬</div><div><b>社群助手</b><p>社群运营、答疑、免费包分发、收集作品。</p></div></div>
+        <div class="role-item"><div class="ri">⚙️</div><div><b>开发助手</b><p>搭建维护网站、生成管线、支付。</p></div></div>
+        <div class="role-item"><div class="ri">📊</div><div><b>数据助手</b><p>追踪漏斗、留存、质量异常。</p></div></div>
+      </div>
+    </div>
+
+    <div class="principle">我们负责教育的深度和品味(你的产品感 + Alice 的 K–5 教研),AI 负责把它规模化地生产出来。孩子的成长档案(Kid Profile)随时间越积越厚 —— 这是最独特、也最值得长期投入的部分。</div>
+  </div>
+</section>
+
+<div class="foot">
+  WonderBoard · 产品 One-Pager 与地图 · 草案 v4 · 首发 K–5 · 对标私校探究学习<br>
+  主题库与课包结构见 <span class="kbd">WonderBoard_03_主题库与课包结构.html</span> · 讨论记录见 <span class="kbd">WonderBoard_01_PM洞察讨论记录.html</span> · 工程细节见 <span class="kbd">WonderBoard_PRD.md</span>
+</div>
+
+</body>
+</html>

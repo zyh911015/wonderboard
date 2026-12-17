@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WonderBoard · 主题库与课包结构</title>
+<style>
+  :root{
+    --ink:#1a1b2e; --ink-2:#4a4d6a; --muted:#8a8da8;
+    --paper:#fbfaf7; --card:#ffffff; --line:#eceae4;
+    --indigo:#3d3a8c; --indigo-soft:#efeefb;
+    --amber:#f0a132; --amber-soft:#fdf2e0;
+    --teal:#1f9c93; --teal-soft:#e3f5f3;
+    --coral:#e8604c; --coral-soft:#fcebe7;
+    --violet:#8a5cd1; --violet-soft:#f2ecfb;
+    --green:#4a9d5b;
+    --shadow:0 1px 2px rgba(26,27,46,.04),0 8px 24px rgba(26,27,46,.06);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:58px 0;border-top:1px solid var(--line)}
+  h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+  h2{font-size:28px;margin:10px 0 6px}
+  .sub{color:var(--ink-2);font-size:16px;max-width:820px}
+
+  .hero{background:linear-gradient(160deg,#1f7a73 0%,#1f9c93 55%,#3dbcae 100%);color:#fff}
+  .hero .wrap{padding:60px 24px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+  .logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--amber),var(--coral));display:grid;place-items:center;font-size:15px}
+  .hero h1{font-size:38px;margin:22px 0 0;max-width:840px}
+  .hero p{color:#e5fbf7;font-size:16px;margin-top:14px;max-width:760px}
+  .hero .back{margin-top:22px;font-size:13.5px}
+  .hero .back a{color:#dff8f3;font-weight:600;text-decoration:none}
+  .hero .back a:hover{color:#fff}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+
+  /* domains */
+  .dom{border-top:3px solid var(--teal)}
+  .dom .ic{font-size:26px}
+  .dom h3{font-size:16px;margin:8px 0 2px}
+  .dom .en{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .dom .ess{font-size:13px;color:var(--ink-2);margin:8px 0 10px}
+  .dom .lab{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--indigo);margin-bottom:3px}
+  .dom .subs{font-size:12px;color:var(--ink-2);margin-bottom:10px}
+  .dom .flag{font-size:12px;background:var(--amber-soft);border:1px solid #f3dcb3;border-radius:8px;padding:7px 9px;color:#8a5a12}
+  .dom .flag b{color:var(--amber)}
+  .cross{margin-top:18px;background:var(--indigo-soft);border:1px solid #dcd9f5;border-radius:12px;padding:14px 18px;font-size:13.5px;color:var(--ink-2)}
+  .cross b{color:var(--indigo)}
+
+  /* module spine */
+  .spine{display:flex;flex-wrap:wrap;gap:0;margin-top:10px;align-items:stretch}
+  .mod{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:6px;position:relative}
+  .mod .mn{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+  .mod b{display:block;font-size:14.5px;margin:5px 0 5px}
+  .mod span{font-size:12px;color:var(--ink-2)}
+  .mod.z{border-style:dashed;background:#fafafb}
+  .mod.z .mn{color:var(--muted)}
+  .pbl-elems{margin-top:16px;font-size:13px;color:var(--ink-2);background:var(--teal-soft);border:1px solid #bfe7e2;border-radius:12px;padding:14px 16px}
+  .pbl-elems b{color:#126b64}
+
+  /* format table */
+  table{width:100%;border-collapse:collapse;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  th,td{text-align:left;padding:13px 16px;font-size:13.5px;border-top:1px solid var(--line);vertical-align:top}
+  th{background:var(--indigo-soft);color:var(--indigo);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-top:none}
+  td b{color:var(--ink)}
+  .tag-spark{color:var(--teal);font-weight:700}
+  .tag-week{color:var(--amber);font-weight:700}
+  .tag-deep{color:var(--violet);font-weight:700}
+  .ground{margin-top:14px;font-size:13px;color:var(--ink-2);background:var(--amber-soft);border:1px solid #f3dcb3;border-radius:12px;padding:14px 16px}
+  .ground b{color:#8a5a12}
+
+  /* worked example timeline */
+  .tl{border-left:2px solid var(--teal);margin:14px 0 0 8px;padding-left:22px}
+  .tlx{position:relative;padding:12px 0}
+  .tlx:before{content:"";position:absolute;left:-29px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 1px var(--teal)}
+  .tlx .th{font-weight:800;font-size:14.5px}
+  .tlx .th small{color:var(--muted);font-weight:600;font-size:11.5px;margin-left:6px}
+  .tlx p{font-size:13px;color:var(--ink-2);margin-top:3px}
+
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;padding:40px 0 60px}
+  .kbd{font:600 12px ui-monospace,Menlo,monospace;background:#f2f1ec;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:var(--ink-2)}
+  @media(max-width:860px){.g2,.g4{grid-template-columns:1fr}.hero h1{font-size:28px}th,td{font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><span class="dot">✦</span> WonderBoard</div>
+    <h1>探究主题库 与 课包结构</h1>
+    <p>把私校级探究式学习拆成可在家里一步步走完的模块。主题怎么分、一个单元长什么样、要做多久 —— 都在这一页。</p>
+    <div class="back"><a href="WonderBoard_02_产品OnePager与地图.html">← 回到产品 One-Pager 与地图</a></div>
+  </div>
+</header>
+
+<!-- THEME LIBRARY -->
+<section style="border-top:none">
+  <div class="wrap">
+    <div class="eyebrow">A · Theme Library</div>
+    <h2>探究主题库:8 大领域</h2>
+    <p class="sub">以 Alice 现有课件为第一批种子,参考 NGSS、CCSS 与 IB PYP 的框架整理成 8 个探究领域。<b>领域是用来浏览的;每个真实单元都是跨学科的</b> —— 一个气候单元会同时用到地球科学、数学(数据)和艺术(四季色)。</p>
+
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card dom">
+        <div class="ic">🌱</div>
+        <h3>生命世界</h3><div class="en">Living World</div>
+        <div class="ess">生物、生态、动植物与身体健康。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">动物如何生存 · 植物的一生 · 我的身体 · 食物从哪来</div>
+        <div class="flag"><b>旗舰单元:</b>蝴蝶的一生 / 我们的小菜园</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--amber)">
+        <div class="ic">⚡</div>
+        <h3>物质与能量</h3><div class="en">Matter & Energy</div>
+        <div class="ess">力与运动、光声电、材料与变化。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">浮与沉 · 光与影 · 磁与电 · 材料会变形</div>
+        <div class="flag"><b>旗舰单元:</b>会飞的东西 / 为什么有的东西会浮</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--coral)">
+        <div class="ic">🌍</div>
+        <h3>地球与宇宙</h3><div class="en">Earth & Cosmos</div>
+        <div class="ess">天气气候、季节、海洋地质、天文星体。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">天气与季节 · 地球太阳月亮 · 海洋与火山 · 昼夜</div>
+        <div class="flag"><b>旗舰单元:</b>天气、季节与我们的星球 ★</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--indigo)">
+        <div class="ic">🗺️</div>
+        <h3>地方与世界</h3><div class="en">Place & World</div>
+        <div class="ess">地理地图、交通旅行、文化与历史。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">地图与方向 · 我们怎么出行 · 世界各地的家 · 过去怎么生活</div>
+        <div class="flag"><b>旗舰单元:</b>一次跨洋旅行 / 我们住在哪里</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--violet)">
+        <div class="ic">🏘️</div>
+        <h3>社会与自我</h3><div class="en">Society & Self</div>
+        <div class="ess">社区、规则、经济、情绪与身份。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">钱从哪来 · 社区里的人 · 我的情绪 · 规则与公平</div>
+        <div class="flag"><b>旗舰单元:</b>开一家小店 / 我的情绪天气</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--teal)">
+        <div class="ic">🔧</div>
+        <h3>工程与创造</h3><div class="en">Engineering & Making</div>
+        <div class="ess">设计、建造、机械与解决问题。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">造一座桥 · 简单机械 · 设计解决方案 · 编程启蒙</div>
+        <div class="flag"><b>旗舰单元:</b>搭座不会倒的桥 / 给鸡蛋做保护罩</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--amber)">
+        <div class="ic">🎨</div>
+        <h3>艺术与表达</h3><div class="en">Arts & Expression</div>
+        <div class="ess">美术、音乐、故事与身边的设计。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">颜色与情绪 · 讲一个故事 · 声音与节奏 · 身边的设计</div>
+        <div class="flag"><b>旗舰单元:</b>四季的颜色 / 做一本自己的书</div>
+      </div>
+
+      <div class="card dom" style="border-top-color:var(--coral)">
+        <div class="ic">🔢</div>
+        <h3>数学与模式</h3><div class="en">Math & Patterns</div>
+        <div class="ess">数感、几何、测量、数据与对称。</div>
+        <div class="lab">子主题</div>
+        <div class="subs">对称与图案 · 测量世界 · 看懂数据 · 形状与空间</div>
+        <div class="flag"><b>旗舰单元:</b>雪花里的对称 / 我家的数据地图</div>
+      </div>
+    </div>
+
+    <div class="cross">🔗 <b>成熟度在于:</b>我们不把它做成"知识点清单",而是每个领域都用<b>驱动问题</b>组织(例:不是"认识天气",而是"为什么北京下雪、加州不下?")。领域帮家长按兴趣找,真正的单元横跨 3–5 个领域 —— 这正是真 PBL 和"主题分册"的区别。Alice 现有的课件直接作为主题库的第一批种子,再逐步补齐 8 大领域。</div>
+  </div>
+</section>
+
+<!-- UNIT STRUCTURE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">B · Unit Structure</div>
+    <h2>一个单元长什么样:统一的探究弧</h2>
+    <p class="sub">借鉴北美顶尖私校常用的 Gold Standard PBL 与 IB PYP 探究循环,每个单元都走同一条"探究弧",家长照着一步步来就行。</p>
+
+    <div class="spine">
+      <div class="mod z"><div class="mn">00</div><b>家长开始指南</b><span>需要多久、准备什么、怎么引导、安全提示。</span></div>
+      <div class="mod"><div class="mn">① SPARK 点燃</div><b>一个真问题</b><span>用孩子生活里的真事点燃好奇 → 写下驱动问题。</span></div>
+      <div class="mod"><div class="mn">② EXPLORE 探索</div><b>去查、去看</b><span>查资料、观察、画地图、读绘本 —— 把"信息层"做深。</span></div>
+      <div class="mod"><div class="mn">③ EXPERIMENT 验证</div><b>动手做</b><span>居家小实验 + 白板探究,亲眼验证想法。</span></div>
+      <div class="mod"><div class="mn">④ CREATE 创作</div><b>做出作品</b><span>手工 / 绘本 / 海报 —— 孩子自己的产出。</span></div>
+      <div class="mod"><div class="mn">⑤ SHARE 分享</div><b>讲出来</b><span>讲给家人听、回顾反思、提出下一个问题。</span></div>
+      <div class="mod z"><div class="mn">➕ EXTEND</div><b>延伸</b><span>板外互动游戏、主题绘本书单、通往更深一档的问题。</span></div>
+    </div>
+
+    <div class="pbl-elems">🏫 <b>这条弧对齐私校的"好项目"标准:</b>驱动问题 · 持续探究 · 真实情境 · 孩子的选择与声音 · 反思 · 修改打磨 · 公开成果 —— 这是 Gold Standard PBL 的 7 个要素,我们把它翻译成了家庭能一步步走完的模块。</div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">C · Formats</div>
+    <h2>三种规格:从 30 分钟到一个完整单元</h2>
+    <p class="sub">同一条探究弧,按家庭能投入的时间切成三种规格。这也正好对应三条产品线。</p>
+
+    <table>
+      <thead>
+        <tr><th>规格</th><th>包含模块</th><th>时长</th><th>相当于学校里的</th><th>产品角色</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag-spark">Spark 单次</span></td>
+          <td>① 的精简版</td>
+          <td>30–45 分钟</td>
+          <td>一次课堂探索活动</td>
+          <td>免费体验 / 获客(Packs 引流)</td>
+        </tr>
+        <tr>
+          <td><span class="tag-week">Weekend 周末包</span></td>
+          <td>① ② ③(核心三步)</td>
+          <td>2 天 · 约 2–3 小时</td>
+          <td>一个短项目(mini-project)</td>
+          <td><b>Packs 主力</b></td>
+        </tr>
+        <tr>
+          <td><span class="tag-deep">Deep Unit 深度单元</span></td>
+          <td>① – ⑤ 全模块 + 延伸</td>
+          <td>1–3 周 · 多次推进</td>
+          <td>学校一个完整 PBL 单元(私校级)</td>
+          <td><b>Studio 订阅旗舰</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ground">📏 <b>一个完整 PBL 单元在学校里要多久?</b>通常 2–6 周:IB PYP 每年约 6 个探究单元、每个约 6 周;Gold Standard PBL(PBLWorks)的项目一般 2–8 周。学校有整段课时,家庭没有 —— 所以我们把这条探究弧拆成可在<b>碎片时间里一步步推进</b>的模块,让普通家庭也能完成一个"私校级"的深度单元。</div>
+  </div>
+</section>
+
+<!-- WORKED EXAMPLE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">D · Worked Example</div>
+    <h2>示范:一个 Deep Unit 怎么走完</h2>
+    <p class="sub">用旗舰单元 <b>《天气、季节与我们的星球》(L2 / Grade 1–3)</b> 演示五个模块怎么落地 —— 从 Chloe 的真实问题出发。</p>
+
+    <div class="tl">
+      <div class="tlx">
+        <div class="th">① Spark 点燃<small>第 1 天 · 20 分钟</small></div>
+        <p>从 Chloe 的两个真问题出发:"为什么北京下雪、加州不下?""为什么悉尼圣诞节是夏天?"→ 一起写下驱动问题,贴到白板上。</p>
+      </div>
+      <div class="tlx">
+        <div class="th">② Explore 探索<small>第 2–3 天 · 各 30 分钟</small></div>
+        <p>在地图上画旧金山→北京→悉尼;认识赤道、南北半球、靠海 vs 内陆;查三座城市的天气,把观察贴上白板。读 1 本主题绘本。</p>
+      </div>
+      <div class="tlx">
+        <div class="th">③ Experiment 验证<small>周末 · 45 分钟</small></div>
+        <p>两个居家实验:① 冰 + 盐"造霜",看"又冷又湿才结冰";② 手电筒照一个斜着的球,转一圈,看哪半球朝太阳 —— 原来地球是斜的,所以季节相反。</p>
+      </div>
+      <div class="tlx">
+        <div class="th">④ Create 创作<small>第 2 周 · 1–2 次</small></div>
+        <p>做"三城天气对比图卡";画一张带斜轴的地球、涂上四季的颜色;把学到的编进专属绘本《Chloe 的两个冬天和一个夏天圣诞》。</p>
+      </div>
+      <div class="tlx">
+        <div class="th">⑤ Share 分享<small>第 2 周末 · 20 分钟</small></div>
+        <p>Chloe 把白板讲给爸爸/奶奶听,用自己的话解释"为什么"。回顾:我们还想知道什么?→ 冒出新问题"地球为什么是斜的?"(自然通往 L3)。</p>
+      </div>
+      <div class="tlx" style="opacity:.8">
+        <div class="th">➕ Extend 延伸<small>随时</small></div>
+        <p>板外游戏:"季节扮演"(朝向台灯就是夏天);主题绘本书单;进阶问题卡(通往 L3 的地轴倾角与二分二至)。全部沉淀进 Chloe 的成长档案。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  WonderBoard · 主题库与课包结构 · 草案 v1<br>
+  产品总览见 <span class="kbd">WonderBoard_02_产品OnePager与地图.html</span> · 工程细节见 <span class="kbd">WonderBoard_PRD.md</span>
+</div>
+
+</body>
+</html>
