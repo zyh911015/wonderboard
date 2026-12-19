@@ -15,3 +15,10 @@
 !/packs/weather-seasons-k/render/weather-seasons-k.html
 !/packs/weather-seasons-k/render/photo-manifest.json
 !/packs/weather-seasons-k/render/assets
+
+# 课包页面依赖的样式表
+!/design-system
+/design-system/*
+!/design-system/v1
+/design-system/v1/*
+!/design-system/v1/theme.css
