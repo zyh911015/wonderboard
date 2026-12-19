@@ -4,3 +4,14 @@
 !index.html
 !WonderBoard_02_产品OnePager与地图.html
 !WonderBoard_03_主题库与课包结构.html
+
+# weather-seasons-k 课包渲染页（发布到 GitHub Pages）
+!/packs
+/packs/*
+!/packs/weather-seasons-k
+/packs/weather-seasons-k/*
+!/packs/weather-seasons-k/render
+/packs/weather-seasons-k/render/*
+!/packs/weather-seasons-k/render/weather-seasons-k.html
+!/packs/weather-seasons-k/render/photo-manifest.json
+!/packs/weather-seasons-k/render/assets

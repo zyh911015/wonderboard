@@ -1,0 +1,43 @@
+{
+  "pack_id": "weather-seasons-k",
+  "pattern": "family_evening",
+  "policy": "Pattern B DNA #10 — Real photographs only (Wikimedia Commons / Natural Earth Public Domain). Never use AI-generated images to fake real places. Crop/scale only; never alter content. Render with design-system/v1/templates/photo_cards.html once hydrated by online build step.",
+  "cards": [
+    {
+      "night": 2,
+      "title": { "en": "Snowy Roofs in Beijing", "zh": "冬日北京的落雪红墙" },
+      "caption": { "en": "Soft white snow resting on curved red-and-gold courtyard roofs in winter.", "zh": "厚厚的白雪落在冬日北京的红墙与弯曲瓦檐上。" },
+      "find_prompt": { "en": "Can you spot where the snow piled up on the roof edges?", "zh": "白雪堆在屋檐的哪里？" },
+      "source": "Wikimedia Commons",
+      "suggested_query": "Forbidden City Beijing winter snow roofs",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "night": 2,
+      "title": { "en": "Mild Sunshine by the Bay", "zh": "加州海湾的温和阳光" },
+      "caption": { "en": "Blue bay water and bright winter sun — mild enough for light jackets or t-shirts.", "zh": "蓝蓝的海湾和暖暖的冬日阳光，穿轻薄外套或短袖就很舒服。" },
+      "find_prompt": { "en": "Do you see any snow on the bridge or hills?", "zh": "大桥和小山上有雪吗？" },
+      "source": "Wikimedia Commons",
+      "suggested_query": "Golden Gate Bridge sunny winter San Francisco",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "night": 3,
+      "title": { "en": "Close-Up White Frost Crystals", "zh": "近看毛茸茸的白霜结晶" },
+      "caption": { "en": "Tiny white icy feathers growing on cold glass in freezing air.", "zh": "天气很冷时，冰冷玻璃上长出的毛茸茸白色小冰晶。" },
+      "find_prompt": { "en": "Does this frost look soft like feathers or spiky like stars?", "zh": "这些白霜像小羽毛，还是像小星星？" },
+      "source": "Wikimedia Commons",
+      "suggested_query": "Window frost ice crystals macro",
+      "license": "Public Domain / CC0"
+    },
+    {
+      "night": 4,
+      "title": { "en": "Sunny Beach December in Sydney", "zh": "悉尼十二月的阳光沙滩" },
+      "caption": { "en": "Warm turquoise waves and golden sand in December — summer weather on the other half of Earth!", "zh": "十二月依然阳光明媚、海水湛蓝——我们穿棉袄时，这里正过夏天！" },
+      "find_prompt": { "en": "Would you pack a puffy coat or a swimsuit here?", "zh": "去这里要带羽绒服还是泳衣？" },
+      "source": "Wikimedia Commons",
+      "suggested_query": "Bondi Beach Sydney summer December",
+      "license": "CC BY 2.0"
+    }
+  ]
+}
