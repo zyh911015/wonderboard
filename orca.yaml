@@ -1,0 +1,41 @@
+# orca.yaml — WonderBoard 工作区配方（双总监 + 渲染预览）
+# 放在 repo 根，并在 .gitignore 里 !orca.yaml 白名单后提交到 main，
+# 这样每个从 origin/main 建出的 worktree 都会带上下面的 tabs 与 setup。
+
+# 等 setup 跑完再启动 agent（先校验契约，再动手）。
+setupAgentStartupPolicy: wait-for-setup
+
+scripts:
+  # 在每个新 worktree 里跑一次：提示阅读顺序 + 校验所有 JSON 契约。
+  setup: |
+    echo "✅ WonderBoard worktree ready. Seats: Claude(内容大纲) + Antigravity(创意/文案/渲染)."
+    echo "➡  先读 AGENTS.md · CONTEXT.md · HANDOFF.md；按 ①→②→③→④→④.5→⑤ 推进（No-Outline-No-Render）。"
+    for f in schema/*.json packs/*/*.json; do
+      [ -e "$f" ] || continue
+      python3 -m json.tool "$f" >/dev/null 2>&1 || echo "⚠ 非法 JSON（请修）: $f"
+    done
+    echo "JSON 契约校验完成。"
+
+# 每个 worktree 打开时默认的 tabs。无 command 的 tab 用来手动启动对应 agent。
+defaultTabs:
+  - title: "Claude · 内容座"        # 步骤 ③ content-outline.json（在此 tab 启动 claude）
+    color: "#2D5A4C"
+  - title: "Antigravity · 创意座"    # 步骤 ②④ creative-direction + content.json + 渲染
+    color: "#C97B3C"
+  - title: "Render preview"          # 步骤 ④/⑤ 在浏览器 tab 打开 http://localhost:8080/packs/<id>/render/
+    command: "python3 -m http.server 8080"
+    color: "#6B4FA0"
+  - title: "Git status"
+    command: "git status --short"
+
+# 单一事实源：软链进每个 worktree（在哪改都落回真 repo）。
+# 这些目录必须已存在且被 .gitignore 忽略（WonderBoard 现状即如此）。
+worktree:
+  sharedDirectories:
+    - design-system
+    - profiles
+    - research
+    - schema
+    - specs
+    - workflow
+    - assets

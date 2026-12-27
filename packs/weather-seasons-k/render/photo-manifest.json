@@ -15,7 +15,7 @@
     {
       "night": 2,
       "title": { "en": "Mild Sunshine by the Bay", "zh": "加州海湾的温和阳光" },
-      "caption": { "en": "Blue bay water and bright winter sun — mild enough for light jackets or t-shirts.", "zh": "蓝蓝的海湾和暖暖的冬日阳光，穿轻薄外套或短袖就很舒服。" },
+      "caption": { "en": "Blue bay water and crisp winter sun — mild enough for a light jacket, no snow at all.", "zh": "蓝蓝的海湾和清朗的冬日阳光，穿一件薄外套就很舒服，一点雪也没有。" },
       "find_prompt": { "en": "Do you see any snow on the bridge or hills?", "zh": "大桥和小山上有雪吗？" },
       "source": "Wikimedia Commons",
       "suggested_query": "Golden Gate Bridge sunny winter San Francisco",

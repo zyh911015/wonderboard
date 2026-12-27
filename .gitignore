@@ -1,6 +1,9 @@
 # 只发布 index 落地页 + OnePager + 课包结构，其余文件不进仓库
 /*
 !.gitignore
+# Orca 工作区配方：必须进 main，新 worktree 才会带上 tabs/setup
+!orca.yaml
+!.worktreeinclude
 !index.html
 !WonderBoard_02_产品OnePager与地图.html
 !WonderBoard_03_主题库与课包结构.html
@@ -22,3 +25,6 @@
 !/design-system/v1
 /design-system/v1/*
 !/design-system/v1/theme.css
+
+# 归档：排除于版本库与参考之外
+_archive/

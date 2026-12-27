@@ -2848,3 +2848,219 @@ body.preview-bw .wb-sheet {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   v2.2 Reusable Audience Color-Coding System & K–1 Big-Art Worksheet Kit
+   (0.5-Second Glance Separation: Storybook vs. Grown-up vs. Kids · Print-Safe)
+   ========================================================================== */
+:root {
+  --aud-story-bg: #FAF7F1;
+  --aud-parent-bg: #EEF3EF;
+  --aud-parent-ink: #1F473B;
+  --aud-parent-main: #2D5A4C;
+  --aud-parent-soft: #E0ECE5;
+  --aud-parent-border: #B4CEBF;
+
+  --aud-kids-bg: #FFFFFF;
+  --aud-kids-frame: #E9A83B;
+  --aud-kids-grad-a: #D4603E;
+  --aud-kids-grad-b: #E08A2E;
+
+  --aud-extra-grad-a: #653554;
+  --aud-extra-grad-b: #864C72;
+}
+
+.lang-sep {
+  margin: 0 4px;
+  opacity: 0.55;
+}
+
+/* 1. Storybook Sheet: Warm Cream Full-Bleed Editorial Canvas */
+.wb-sheet.v22-sheet[data-audience="storybook"] .wb-frame {
+  background: var(--aud-story-bg);
+}
+
+/* 2. Parent Sheet: Calm Sage-Mist Green + 6px Left Solid Bar + Deep Pine Banner */
+.wb-sheet.v22-sheet[data-audience="parent"] .wb-frame {
+  background: var(--aud-parent-bg);
+  border-left: 6px solid var(--aud-parent-main);
+}
+.wb-sheet.v22-sheet[data-audience="parent"] .v22-banner {
+  background: linear-gradient(135deg, #21493D 0%, #2D5A4C 100%);
+}
+.wb-sheet.v22-sheet[data-audience="parent"] .v22-aud-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(249, 223, 159, 0.55);
+  color: #FDE7B4;
+}
+
+/* 3. Kid Worksheet Sheet: Crisp Pure White Drawing Canvas + Warm Dashed Frame + Terracotta-Ochre Banner */
+.wb-sheet.v22-sheet[data-audience="kids"] .wb-frame {
+  background: var(--aud-kids-bg);
+  border: 2px dashed var(--aud-kids-frame);
+}
+.wb-sheet.v22-sheet[data-audience="kids"] .v22-banner {
+  background: linear-gradient(135deg, var(--aud-kids-grad-a) 0%, var(--aud-kids-grad-b) 100%);
+}
+.wb-sheet.v22-sheet[data-audience="kids"] .v22-aud-badge {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+}
+
+/* Optional Weekend Extra Kid Sheet: Gentle Plum Banner */
+.wb-sheet.v22-sheet.v22-extra[data-audience="kids"] .wb-frame {
+  border-color: #A67594;
+}
+.wb-sheet.v22-sheet.v22-extra[data-audience="kids"] .v22-banner {
+  background: linear-gradient(135deg, var(--aud-extra-grad-a) 0%, var(--aud-extra-grad-b) 100%);
+}
+
+/* Shared v2.2 Layout Primitives */
+.v22-banner {
+  border-radius: 15px;
+  padding: 10px 16px;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.v22-aud-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v22-guess-box {
+  background: #FFF9EB;
+  border: 1.75px solid var(--wb-ochre);
+  border-radius: 13px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.v22-choice-box {
+  background: #FFFFFF;
+  border: 1.75px dashed var(--pb-navy);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v22-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--pb-navy);
+  flex-shrink: 0;
+  background: #FAF7F1;
+}
+.v22-hero-art {
+  background: #FFFFFF;
+  border: 2px solid var(--pb-navy);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.v22-hero-art img {
+  width: 100%;
+  height: 315px;
+  object-fit: cover;
+  display: block;
+}
+.v22-art-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #FAF7F1;
+  border-top: 1px solid var(--wb-rule);
+}
+.v22-lbl-warm {
+  background: #FDF4DE;
+  color: #9A4812;
+  border: 1px solid #E5C17A;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.v22-lbl-cool {
+  background: #E6F1F6;
+  color: #1B5270;
+  border: 1px solid #9EC3D6;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.v22-prompt-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--aud-parent-border);
+  border-left: 4px solid var(--aud-parent-main);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v22-echo-card {
+  background: #FFFFFF;
+  border: 1.5px dashed var(--aud-parent-main);
+  border-radius: 13px;
+  padding: 10px 14px;
+}
+.v22-seed-box {
+  flex: 1;
+  min-height: 78px;
+  background: #FFFFFF;
+  border: 1.75px dashed var(--wb-rule-strong);
+  border-radius: 13px;
+  padding: 9px 13px;
+  display: flex;
+  flex-direction: column;
+}
+/* Ensure high-contrast white/cream Chinese subtitles inside colored Audience Banners in Bilingual mode */
+.v22-banner .bi .zh,
+.v22-banner .zh {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+.v22-banner .v22-aud-badge .zh,
+.v22-banner .v22-aud-badge .en {
+  color: inherit !important;
+}
+
+@media print {
+  .wb-sheet.v22-sheet[data-audience="storybook"] .wb-frame {
+    background: var(--aud-story-bg) !important;
+  }
+  .wb-sheet.v22-sheet[data-audience="parent"] .wb-frame {
+    background: var(--aud-parent-bg) !important;
+    border-left: 6px solid var(--aud-parent-main) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .wb-sheet.v22-sheet[data-audience="kids"] .wb-frame {
+    background: #FFFFFF !important;
+    border: 2px dashed var(--aud-kids-frame) !important;
+  }
+  .v22-banner,
+  .v22-aud-badge,
+  .v22-guess-box,
+  .v22-lbl-warm,
+  .v22-lbl-cool,
+  .v22-prompt-card,
+  .v22-echo-card {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

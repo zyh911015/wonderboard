@@ -1,0 +1,16 @@
+# .worktreeinclude — 把这些被 gitignore 的文件「复制」进每个新 worktree（各自独立副本）。
+# 与 orca.yaml 的 sharedDirectories(软链共享) 互补：
+#   · 单一事实源(规则/档案/设计系统) → sharedDirectories 软链
+#   · 每包内容 + 实时交接单 → 这里复制，便于双 QA 并行互不污染
+# 规则：一行一条；# 开头忽略；无通配符的行按仓库根的字面路径；** 为 gitignore 风格。
+
+CONTEXT.md
+HANDOFF.md
+AGENTS.md
+CLAUDE.md
+
+packs/**/pack-brief*.json
+packs/**/creative-direction*.json
+packs/**/content-outline*.json
+packs/**/content*.json
+packs/**/qa-report.md
