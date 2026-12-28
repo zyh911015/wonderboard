@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderBoard · ③ 发现小书 v4.8：《我的地球小秘密》完整科普故事绘本（8 页）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../design-system/v1/theme.css">
+  <style>
+    /* v4.8 R9 Typography & Spacious Picture-Book Layout — ZERO text < 11px anywhere in main */
+    .wb-nav-link {
+      display:inline-flex; align-items:center; padding:4.5px 9px; border-radius:999px;
+      color:#E8EDF3; text-decoration:none; font-size:11px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06);
+      white-space:nowrap;
+    }
+    .wb-nav-link:hover { background:rgba(249,223,159,0.2); color:#F9DF9F; }
+    .v42-back-hub {
+      color:#F9DF9F; text-decoration:none; font-family:var(--font-mono);
+      font-size:11px; font-weight:700; padding:4px 10px;
+      border-radius:999px; border:1px solid rgba(249,223,159,0.5); white-space:nowrap;
+    }
+    .v42-back-hub:hover { background:rgba(249,223,159,0.16); }
+    .pb-footer { font-size:11px !important; }
+    .pb-page-badge { font-size:11px !important; }
+    .v22-aud-badge { font-size:11px !important; }
+    .v42-top-pill {
+      position:absolute; top:18px; left:22px; display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:999px; background:rgba(250,247,241,0.95);
+      border:1.25px solid rgba(20,48,74,0.2); font-family:var(--font-mono); font-size:11px;
+      letter-spacing:0.06em; font-weight:700; color:var(--pb-navy);
+    }
+    .v42-top-pill .dot {
+      width:20px; height:20px; border-radius:50%; background:var(--wb-terracotta); color:#FFF;
+      display:inline-grid; place-items:center; font-size:11px;
+    }
+    .v42-pill {
+      display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px;
+      background:#F6EBD4; border:1px solid #E5D4B3; font-size:12px; font-weight:700; color:var(--pb-navy);
+    }
+    .v42-pill.mint { background:#E4F3F0; border-color:#B9DED6; color:#165B52; }
+    .v42-name-box {
+      margin-top:10px; background:#FFFFFF; border:1.5px dashed var(--wb-ochre);
+      border-radius:14px; padding:10px 15px; display:flex; align-items:center; gap:10px; max-width:420px;
+    }
+    .v42-name-label { font-size:14px; font-weight:700; color:var(--pb-navy); white-space:nowrap; }
+    .v42-whisper, .v42-spark-link {
+      padding:8px 13px; border-radius:11px; background:rgba(20,48,74,0.045);
+      border:1px dashed rgba(20,48,74,0.24); display:flex; align-items:center;
+      justify-content:space-between; gap:10px; font-size:12.5px; color:var(--wb-ink-2);
+      text-decoration:none;
+    }
+    .v42-spark-link strong { color:var(--pb-navy); }
+    .v42-whisper-tag {
+      font-family:var(--font-mono); font-size:11px; font-weight:700; padding:3px 9px;
+      border-radius:999px; background:#FFFFFF; border:1px solid var(--wb-rule-strong);
+      color:var(--wb-terracotta); white-space:nowrap;
+    }
+    .v42-find-pill {
+      background:var(--wb-terracotta); color:#FFFFFF; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+    .v42-kicker-light { font-family:var(--font-mono); font-size:11px; letter-spacing:0.05em; color:#F9DF9F; font-weight:700; }
+    .v44-clue-ribbon {
+      display:inline-flex; align-items:center; gap:5px; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; letter-spacing:0.04em; color:#FFF7DC;
+      background:rgba(20,48,74,0.28); border:1px solid rgba(249,223,159,0.55);
+      border-radius:999px; padding:2.5px 9px; margin-bottom:2px;
+    }
+    .v44-tieback-bar {
+      background:#FFF9EB; border:1.5px solid var(--wb-ochre); border-radius:11px;
+      padding:6px 11px; display:flex; align-items:center; gap:8px;
+      font-size:13px; font-weight:800; color:var(--pb-navy); line-height:1.35;
+    }
+    /* Parent 3-Block Spacious Styles (>= 12.5px body, >= 11.5px labels) */
+    .v46-parent-block {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:14px;
+      padding:13px 16px; display:flex; flex-direction:column; gap:8px;
+    }
+    .v46-parent-block.chat { border-left:5px solid var(--aud-parent-main); }
+    .v46-parent-block.tip { border-style:dashed; border-color:var(--aud-parent-main); background:#F9FCFA; }
+    .v46-sec-label {
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      letter-spacing:0.04em; color:var(--aud-parent-main); text-transform:uppercase;
+    }
+    .v46-parent-body { font-size:13.2px; color:var(--pb-navy); line-height:1.55; font-weight:600; }
+    .v46-prompt-row {
+      background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px;
+      padding:8px 12px; display:flex; flex-direction:column; gap:2px;
+    }
+    .v46-prompt-tag { font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--aud-parent-main); }
+    .v46-parent-vignettes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .v46-vignette {
+      border-radius:12px; overflow:hidden; border:1.5px solid var(--aud-parent-border); background:#FAF7F1;
+      display:flex; flex-direction:column;
+    }
+    .v46-vignette img { width:100%; height:105px; object-fit:cover; display:block; }
+    .v46-vignette-cap {
+      font-size:11.5px; font-weight:700; color:var(--aud-parent-ink); text-align:center;
+      padding:4px 6px; background:#FFFFFF; border-top:1px solid var(--aud-parent-border);
+    }
+    /* Hub Fridge 3-Block Cards */
+    .v46-hub-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .v46-hub-card {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    }
+    .v46-hub-thumb { height:88px; position:relative; overflow:hidden; background:var(--wb-paper); }
+    .v46-hub-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .v46-hub-num {
+      position:absolute; top:5px; left:5px; background:var(--aud-parent-main); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
+      display:inline-flex; align-items:center; gap:4px;
+    }
+    .v46-hub-body { padding:6px 10px; display:flex; flex-direction:column; gap:3px; }
+    /* Open Expression Box with .v27-tri-icons */
+    .v46-open-box {
+      background:#FFFFFF; border:2px dashed #1E7E72; border-radius:14px;
+      padding:8px 12px; display:flex; flex-direction:column; gap:6px;
+    }
+    /* Kid Big-Art Components (ALL prompts/choices/labels >= 13px) */
+    .v42-guess-bar {
+      background:#FFF9EB; border:1.75px solid var(--wb-ochre); border-radius:12px;
+      padding:7px 11px; display:flex; align-items:center; gap:9px;
+    }
+    .v42-crayon-pair { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; }
+    .v42-city-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+    .v42-city-card { background:#FFFFFF; border:1.5px solid var(--pb-navy); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .v42-city-img { height:86px; overflow:hidden; }
+    .v42-city-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .v42-city-body { padding:5px 7px; display:flex; flex-direction:column; gap:3px; }
+    .v42-temp-strip { margin-top:2px; background:#FAF7F1; border:1.25px dashed var(--wb-rule-strong); border-radius:7px; padding:4px 6px; }
+    .v42-temp-row { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:var(--pb-navy); }
+    .v42-temp-blank { display:inline-block; width:34px; height:15px; border-bottom:1.5px solid var(--pb-navy); background:#FFFFFF; }
+    .v42-clothes-panel {
+      background:#FAF7F1; border:1.75px dashed var(--wb-rule-strong); border-radius:12px;
+      padding:5px 10px; display:flex; flex-direction:column; align-items:center; gap:3px;
+    }
+    .v42-clothes-img-wrap { width:390px; max-width:100%; height:190px; overflow:hidden; border-radius:8px; background:#FAF7F1; }
+    .v42-clothes-img-wrap img { width:100%; height:100%; object-fit:contain; display:block; }
+    .v42-clothes-labels { width:390px; max-width:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center; }
+    .v42-cl-lbl { font-size:13px; font-weight:700; color:var(--pb-navy); line-height:1.2; }
+    .v42-suitcase-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v42-sc-card { background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:11px; padding:4px 8px 4px; display:flex; flex-direction:column; gap:2px; }
+    .v42-sc-title { font-size:13px; font-weight:800; text-align:center; }
+    .v42-choice-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v42-choice-row-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+    .v42-choice-box.col { flex-direction:column; gap:4px; padding:6px 8px; }
+    .v42-steps-grid-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:7px; }
+    .v42-mini-step { background:#FFFFFF; border:1.25px solid var(--wb-rule); border-radius:11px; padding:6px 8px; display:flex; align-items:flex-start; gap:6px; }
+    .v42-step-dot { width:20px; height:20px; border-radius:50%; background:var(--aud-kids-grad-a); color:#FFFFFF; font-family:var(--font-mono); font-size:11.5px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+    .v42-step-dot.plum { background:var(--aud-extra-grad-a); }
+    .v42-safety-inline { margin-top:3px; font-size:11.5px; font-weight:700; color:#8A2E14; background:#FBECE6; border:1px solid #EBC1B2; border-radius:6px; padding:2px 6px; line-height:1.25; }
+    .v42-mat-inline { background:#FAF7F1; border:1px dashed var(--wb-rule-strong); border-radius:9px; padding:5px 10px; font-size:13px; font-weight:700; color:var(--pb-navy); text-align:center; }
+    .v42-reveal-bar { background:#EEF7F5; border:1.5px solid #1E7E72; border-radius:11px; padding:7px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .v42-word-chip { background:var(--pb-navy); color:#F9DF9F; font-family:var(--font-mono); font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:8px; white-space:nowrap; }
+    .v43-dual-art { display:grid; grid-template-columns:1.36fr 1fr; gap:8px; align-items:stretch; }
+    .v43-star-card {
+      background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:13px;
+      overflow:hidden; display:flex; flex-direction:column; position:relative;
+    }
+    .v43-star-tag {
+      position:absolute; top:5px; left:5px; background:rgba(20,48,74,0.88); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
+    }
+    .v43-star-card img { width:100%; height:205px; object-fit:cover; display:block; }
+    .v43-star-cap {
+      padding:5px 8px; background:#FFFFFF; border-top:1.25px solid var(--wb-rule);
+      font-size:13px; font-weight:800; color:var(--pb-navy); text-align:center;
+      flex:1; display:flex; align-items:center; justify-content:center;
+    }
+    /* Card 03 Parallel + Snow Bridge + Full-Page Dual-Use 6-Arm Snow Crystal */
+    .v45-parallel-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v45-parallel-card {
+      background:#FFFFFF; border:1.75px solid var(--pb-navy); border-radius:13px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-parallel-card.chilly { border-color:#5B93AE; }
+    .v45-parallel-card.freeze { border-color:#246B8E; background:#F4FAFD; }
+    .v45-parallel-head {
+      padding:4px 10px; font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      color:#FFFFFF; background:#5B93AE; letter-spacing:0.03em;
+    }
+    .v45-parallel-card.freeze .v45-parallel-head { background:#1B5270; }
+    .v45-parallel-card img { width:100%; height:138px; object-fit:cover; display:block; }
+    .v45-parallel-body { padding:6px 9px; font-size:13px; color:var(--pb-navy); line-height:1.34; font-weight:700; }
+    .v45-snow-bridge {
+      background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-snow-bridge-head {
+      padding:5px 11px; background:var(--pb-navy); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+    }
+    .v45-snow-bridge-inner { display:grid; grid-template-columns:1.25fr 1fr; gap:9px; padding:7px 9px; align-items:stretch; }
+    .v45-snow-bridge-img { border-radius:10px; overflow:hidden; border:1.5px solid var(--wb-rule-strong); background:#FFF; display:flex; flex-direction:column; }
+    .v45-snow-bridge-img img { width:100%; height:146px; object-fit:cover; display:block; }
+    .v46-dual-way { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v46-way-card {
+      background:#F3F9FC; border:1.75px solid #246B8E; border-radius:12px;
+      padding:7px 11px; display:flex; flex-direction:column; gap:3px;
+    }
+    .v46-way-card.alt { background:#FFFBF2; border-color:#D98B2B; border-style:dashed; }
+    .v46-way-pill {
+      display:inline-flex; align-self:flex-start; font-family:var(--font-mono); font-size:11px;
+      font-weight:800; padding:2px 8px; border-radius:999px; color:#FFFFFF; background:#246B8E;
+    }
+    .v46-way-card.alt .v46-way-pill { background:#C4731B; }
+    .v46-crystal-stage {
+      flex:1; min-height:132mm; display:flex; align-items:center; justify-content:center;
+    }
+    /* Touch Picker */
+    .v44-touch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v44-touch-col { background:#FAF7F1; border:1.75px solid var(--wb-rule-strong); border-radius:12px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
+    .v44-touch-col.soft { border-color:#78B0CE; background:#F3F9FC; }
+    .v44-touch-col.hard { border-color:#A67594; background:#FAF4F8; }
+    .v44-touch-opts { display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; }
+    .v44-touch-card { background:#FFFFFF; border:1.5px dashed var(--pb-navy); border-radius:10px; padding:4px; display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; }
+    .v44-touch-card img { width:100%; height:64px; object-fit:contain; border-radius:6px; background:#FAF7F1; display:block; }
+    .v44-touch-lbl { font-size:13px; font-weight:800; color:var(--pb-navy); line-height:1.15; }
+    /* Card 04 Jam + Bridge + Match + Seeds */
+    .v44-jam-strip { background:#FDEEE6; border:1.5px solid #E5A68E; border-radius:11px; padding:6px 10px; display:flex; align-items:center; gap:8px; }
+    .v44-jam-pill { background:#D4603E; color:#FFFFFF; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
+    .v44-bridge-card { background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; padding:7px 9px; display:grid; grid-template-columns:1.18fr 1fr; gap:9px; align-items:stretch; }
+    .v44-bridge-img-box { background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+    .v44-bridge-img-box img { width:100%; height:142px; object-fit:cover; display:block; }
+    .v44-bridge-copy { display:flex; flex-direction:column; justify-content:space-between; gap:5px; padding:2px; }
+    .v44-bridge-badge { display:inline-flex; align-self:flex-start; background:var(--pb-navy); color:#F9DF9F; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2.5px 8px; border-radius:999px; }
+    .v43-pic-match-panel { background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:9px; }
+    .v43-pic-match-row { display:grid; grid-template-columns:1fr 68px 1fr; gap:8px; align-items:center; }
+    .v43-match-pic-card { background:#FFFFFF; border:2px solid var(--wb-rule-strong); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .v43-match-pic-card.cool { border-color:#246B8E; }
+    .v43-match-pic-card.warm { border-color:#D98B2B; }
+    .v43-match-pic-card img { width:100%; height:136px; object-fit:cover; display:block; background:#FAF7F1; }
+    .v43-match-pic-card.gear { border-color:#B8AA96; }
+    .v43-match-pic-card.gear img { object-fit:contain; padding:4px 7px; background:#FAF7F1; }
+    .v43-match-pic-cap { padding:5px 7px; text-align:center; font-size:13px; font-weight:800; color:var(--pb-navy); border-top:1.25px solid var(--wb-rule); background:#FFFFFF; }
+    .v43-match-pic-card.cool .v43-match-pic-cap { background:#EEF6FA; color:#1B5270; }
+    .v43-match-pic-card.warm .v43-match-pic-cap { background:#FDF5E4; color:#9A4812; }
+    .v43-match-connector { display:flex; align-items:center; justify-content:space-between; }
+    .v43-dot-anchor { width:14px; height:14px; border-radius:50%; background:#FFFFFF; border:3px solid var(--pb-navy); flex-shrink:0; }
+    .v43-dash-guide { flex:1; border-bottom:2px dashed rgba(20,48,74,0.22); margin:0 5px; }
+    .v44-seeds-teaser { background:#EEF7F5; border:1.75px solid #1E7E72; border-radius:13px; padding:8px 11px; display:flex; flex-direction:column; gap:6px; }
+    .v44-seeds-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v44-seed-pill-card { background:#FFFFFF; border:1.25px dashed #1E7E72; border-radius:10px; padding:6px 9px; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--pb-navy); }
+    /* Stage 1 Kid Predict & Stage 3 Finale Book */
+    .v45-predict-card {
+      background:#FFFFFF; border:2px dashed var(--pb-navy); border-radius:13px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-predict-card img { width:100%; height:148px; object-fit:cover; display:block; }
+    .v45-predict-cap { padding:6px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--pb-navy); background:#FAF7F1; border-top:1px solid var(--wb-rule); }
+    .v45-bet-card {
+      background:#FFFFFF; border:2px dashed var(--wb-ochre); border-radius:13px; padding:9px 10px;
+      display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+    }
+    .v46-finale-slot {
+      flex:1; background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:16px;
+      padding:10px 13px; display:flex; flex-direction:column; gap:9px;
+    }
+    .v46-finale-top { display:grid; grid-template-columns:220px 1fr; gap:13px; align-items:center; }
+    .v46-finale-img { border-radius:12px; overflow:hidden; border:1.5px solid var(--wb-rule-strong); background:#FFF; }
+    .v46-finale-img img { width:100%; height:148px; object-fit:cover; display:block; }
+    .v46-finale-canvas {
+      flex:1; min-height:36mm; background:#FFFFFF; border:2px dashed #1E7E72;
+      border-radius:13px; padding:8px 11px; display:flex; flex-direction:column; justify-content:flex-start;
+    }
+    .v46-paste-gallery {
+      flex:1; min-height:118mm; background:#FFFFFF; border:2.5px dashed var(--wb-ochre);
+      border-radius:16px; padding:11px 14px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    @media print {
+      .v42-find-pill, .v46-hub-num, .v42-guess-bar, .v42-step-dot, .v42-safety-inline,
+      .v42-reveal-bar, .v42-word-chip, .v43-star-tag, .v43-match-pic-cap, .v44-clue-ribbon,
+      .v44-tieback-bar, .v44-touch-col, .v44-jam-strip, .v44-jam-pill, .v44-bridge-badge,
+      .v44-seeds-teaser, .v45-parallel-head, .v45-snow-bridge-head, .v46-way-card,
+      .v46-way-pill, .v46-finale-slot, .v46-parent-block, .v46-prompt-row {
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+    }
+
+    /* v4.8 P1-2 Fix: Uncap .pb-story-img-frame so main illustration fills >= 60% of content frame height */
+    .v48-payoff-beat { flex: 1; min-height: 0; padding: 2px 4px; gap: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+    .v48-big-art-stage { flex: 1 1 auto !important; min-height: 0 !important; padding: 0 !important; display: flex !important; align-items: stretch !important; }
+    .v48-big-img-frame { width: 100% !important; height: 100% !important; min-height: 170mm !important; max-height: none !important; flex: 1 !important; }
+    .v48-big-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    body.size-letter .v48-big-img-frame { min-height: 156mm !important; }
+
+  </style>
+</head>
+<body class="size-a4" data-lang="ZH_Only">
+  <div class="wb-toolbar" role="region" aria-label="Pack controls">
+    <div class="wb-toolbar-brand"><a class="v42-back-hub" href="weather-seasons-k-hub-v4.8.html"><span class="en">← Hub</span><span class="lang-sep">·</span><span class="zh">← 总入口</span></a><span><span class="en">Storybook v4.8 · My Little Earth Secret · 8 Pages</span><span class="lang-sep">·</span><span class="zh">③ 发现小书 v4.8 · 完整科普绘本 · 8 页</span></span></div>
+    <div class="wb-toolbar-controls">
+      <div class="btn-group"><button type="button" class="active" onclick="location.hash='#pf-parent'"><span class="en">Grown-ups</span><span class="zh">家长绿页</span></button><button type="button" onclick="location.hash='#finale-cover'"><span class="en">Cover</span><span class="zh">封面</span></button><button type="button" onclick="location.hash='#finale-spread-2'"><span class="en">Ocean</span><span class="zh">大海</span></button><button type="button" onclick="location.hash='#finale-spread-3'"><span class="en">Spin</span><span class="zh">自转</span></button><button type="button" onclick="location.hash='#finale-spread-4'"><span class="en">Snow</span><span class="zh">冷云雪</span></button><button type="button" onclick="location.hash='#finale-spread-5'"><span class="en">Tilt</span><span class="zh">歪地球</span></button><button type="button" onclick="location.hash='#finale-teddy'"><span class="en">Teddy</span><span class="zh">小熊</span></button><button type="button" onclick="location.hash='#pf-backcover-optional'"><span class="en">Keepsake</span><span class="zh">封底</span></button></div>
+      <div class="btn-group">
+        <button type="button" class="active" onclick="wbSetSize('a4', this)">A4</button>
+        <button type="button" onclick="wbSetSize('letter', this)">Letter</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="active" onclick="wbSetLang('ZH_Only', this)">中文</button>
+        <button type="button" onclick="wbSetLang('EN_Only', this)">EN</button>
+        <button type="button" onclick="wbSetLang('Bilingual_EN_ZH', this)">双语</button>
+      </div>
+      <button type="button" class="btn-action" onclick="wbToggleInk(this)"><span class="en">Ink-Saver</span><span class="zh">省墨</span></button>
+      <button type="button" class="btn-action" onclick="wbToggleBW(this)">B&amp;W</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+  <main>
+    <section class="wb-sheet pattern-b v22-sheet" id="pf-parent" data-audience="parent">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 16px 9px;">
+        <div class="v22-banner" style="padding:10px 15px;">
+          <div>
+            
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF; margin-top:2px;"><span class="en">Read &amp; Keep Her Storybook!</span><span class="zh">装订成一本睡前科普绘本！</span></div>
+            <div class="bi" style="font-size:12.5px; color:rgba(255,255,255,0.94); margin-top:2px;"><span class="en">Read after playing any clue card, or anytime at bedtime.</span><span class="zh">玩过探索卡后，或睡前揭晓时一起读。</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">GROWN-UPS · 30s</span><span class="lang-sep">·</span><span class="zh">家长 · 30 秒</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:14px;">
+          <!-- Block 1/3: Grab from home -->
+          <div class="v46-parent-block">
+            <div class="v46-sec-label"><span class="en">1. Grab</span><span class="lang-sep">·</span><span class="zh">1. 拿什么</span></div>
+            <div class="bi v46-parent-body"><span class="en">These storybook pages + stapler or tape. Optional: her cut-out Discovery Cards.</span><span class="zh">后面绘本页、订书机或胶带；也可把剪下的发现卡摆在旁边。</span></div>
+          </div>
+          <!-- Block 2/3: 3 Short Chat Lines (with R8 wait 3-5s & story-to-question folded inside) -->
+          <div class="v46-parent-block chat">
+            <div class="v46-sec-label"><span class="en">2. Say this · Wait 3–5s · No quiz</span><span class="lang-sep">·</span><span class="zh">2. 这样聊 · 等 3 秒 · 别考问</span></div>
+            <div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Assemble</span><span class="lang-sep">·</span><span class="zh">装订</span></div>
+      <div class="bi v46-parent-body"><span class="en">Staple the left edge into a cozy bedtime picture book.</span><span class="zh">把左侧订好，就是一本从头读到尾的故事书。</span></div>
+    </div><div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Read Together</span><span class="lang-sep">·</span><span class="zh">一起读</span></div>
+      <div class="bi v46-parent-body"><span class="en">Let her chime in on cards she played. Wait 3–5s, never quiz!</span><span class="zh">玩过的卡让她接话，没玩的先当故事听，问完等 3 秒别考问。</span></div>
+    </div><div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Bedtime Share</span><span class="lang-sep">·</span><span class="zh">讲给玩偶</span></div>
+      <div class="bi v46-parent-body"><span class="en">End by letting her whisper her favorite secret to Teddy and Bunny.</span><span class="zh">最后抱紧小熊小兔，听她把秘密悄悄讲一遍。</span></div>
+    </div>
+          </div>
+          <!-- Block 3/3: 1-Line Safety & Tomorrow Tip -->
+          <div class="v46-parent-block tip">
+            <div class="v46-sec-label"><span class="en">3. Quick tip</span><span class="lang-sep">·</span><span class="zh">3. 小提醒</span></div>
+            <div class="bi v46-parent-body"><span class="en">This is a complete book! Even if you skipped cards, read straight through. The back page is totally optional.</span><span class="zh">这是完整故事书，没玩全也能从头读到尾。封底收藏页选贴就行！</span></div>
+            
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Storybook · Grown-ups</span><span class="lang-sep">·</span><span class="zh">科普绘本 · 家长绿页</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">01</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b pb-fullbleed v22-sheet" id="finale-cover" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner"><div style="flex:1; display:flex; flex-direction:column;">
+        <div class="pb-cover-bleed-hero" style="height:55%; min-height:148mm;">
+          <img src="assets/v45-finale-cover.jpg" alt="My Little Earth Secret" style="object-position:center 58%;">
+          <div class="v42-top-pill"><span class="dot">✦</span><span>WONDERBOARD · COMPLETE SCIENCE STORYBOOK</span></div>
+          <svg class="pb-cover-wave" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 Q320,0 640,34 T1200,26 L1200,72 L0,72 Z" fill="#FAF7F1"/></svg>
+        </div>
+        <div style="flex:1; padding:10px 32px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="pb-story-kicker" style="font-size:12px; margin-bottom:4px;"><span class="en">COMPLETE SCIENCE STORYBOOK · PART 2</span><span class="lang-sep">·</span><span class="zh">下集 · 完整科普故事绘本</span></div>
+            <h1 class="en" style="font-family:var(--font-display); font-size:34px; font-weight:800; line-height:1.08; color:var(--pb-navy);">My Little Earth Secret</h1>
+            <div class="zh" style="font-family:var(--font-zh-sans); font-size:32px; font-weight:800; line-height:1.15; color:var(--pb-navy); margin-top:3px;">我的地球小秘密</div>
+            <div class="bi v28-payoff-story-text" style="margin-top:8px;"><span class="en">Little Puff and Chloe solve the three-city mystery!</span><span class="zh">小云朵泡泡和可可，揭开三座城市同一天的秘密！</span></div>
+            <div class="v42-name-box" style="max-width:100%; margin-top:10px; padding:8px 14px;">
+              <div class="bi" style="font-size:15px; font-weight:800; color:var(--pb-navy); white-space:nowrap;"><span class="en">Little Explorer:</span><span class="zh">小小探险家：</span></div>
+              <span class="blank-line" style="height:22px;"></span>
+            </div>
+          </div>
+          <div class="v42-whisper"><div class="bi"><span class="en">Open after exploring, or enjoy as a bedtime story anytime!</span><span class="zh">玩过探索卡后揭秘，或随时当睡前科普故事共读！</span></div><span class="v42-whisper-tag">BOOK P01</span></div>
+        </div>
+      </div></div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="finale-spread-2" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="pb-story-beat v48-payoff-beat">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">SECRET 1 · BY THE PACIFIC</span><span class="lang-sep">·</span><span class="zh">秘密 1 · 加州海边</span></div>
+              <span class="v28-science-badge"><span class="en">ocean</span><span class="lang-sep">·</span><span class="zh">大海</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">California’s Giant Ocean Bathtub</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">加州旁的大海大浴缸</span>
+            </div>
+            <div class="bi v28-payoff-story-text"><span class="en">Little Puff drifts to Daddy’s mild California coast. The giant ocean warms slowly and cools slowly, just like a huge bathtub. That keeps winter gentle, with no snow at all!</span><span class="zh">小云朵泡泡飘到爸爸在的加州海边。太平洋大海像个超级大浴缸，暖得慢也凉得慢，所以加州冬天温和不下雪！</span></div>
+          </div>
+          <div class="pb-story-art-stage v48-big-art-stage">
+            <div class="pb-story-img-frame v48-big-img-frame">
+              <img src="assets/story-07.jpg" alt="California’s Giant Ocean Bathtub" style="object-fit:cover; object-position:center center;">
+            </div>
+          </div>
+          <div class="pb-find-bar" style="padding:7px 12px; display:flex; align-items:center; gap:9px;">
+            <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+            <div class="bi" style="font-size:14px; color:var(--pb-navy); font-weight:700;"><span class="en">Spot the mild coastal hills beside the giant blue ocean!</span><span class="zh">找一找蓝蓝大海旁温和的加州小山坡！</span></div>
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">My Little Earth Secret · Complete Storybook</span><span class="lang-sep">·</span><span class="zh">我的地球小秘密 · 完整科普绘本</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">03</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="finale-spread-3" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="pb-story-beat v48-payoff-beat">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">SECRET 2 · SPINNING EARTH</span><span class="lang-sep">·</span><span class="zh">秘密 2 · 会转的大地球</span></div>
+              <span class="v28-science-badge"><span class="en">rotation · day &amp; night</span><span class="lang-sep">·</span><span class="zh">自转 · 白天与黑夜</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Spin, Spin Goes Our Earth!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">地球像陀螺转圈圈！</span>
+            </div>
+            <div class="bi v28-payoff-story-text"><span class="en">Our round Earth spins like a giant top. This spin is called rotation! The half facing the sun has bright day, while the half in shadow has starry night.</span><span class="zh">圆圆的大地球像大陀螺一直转圈圈。转到朝太阳的那半边是亮亮的白天，转到背光的那半边，满天星星是黑夜！</span></div>
+          </div>
+          <div class="pb-story-art-stage v48-big-art-stage">
+            <div class="pb-story-img-frame v48-big-img-frame">
+              <img src="assets/cover-hero.jpg" alt="Spin, Spin Goes Our Earth!" style="object-fit:cover; object-position:center center;">
+            </div>
+          </div>
+          <div class="pb-find-bar" style="padding:7px 12px; display:flex; align-items:center; gap:9px;">
+            <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+            <div class="bi" style="font-size:14px; color:var(--pb-navy); font-weight:700;"><span class="en">Point to the sunny daytime side and the starry night side!</span><span class="zh">指一指亮亮的白天半边，和星星闪烁的黑夜半边！</span></div>
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">My Little Earth Secret · Complete Storybook</span><span class="lang-sep">·</span><span class="zh">我的地球小秘密 · 完整科普绘本</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">04</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="finale-spread-4" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="pb-story-beat v48-payoff-beat">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">SECRET 3 · FREEZING CLOUDS</span><span class="lang-sep">·</span><span class="zh">秘密 3 · 高空冷云</span></div>
+              <span class="v28-science-badge"><span class="en">ice crystal · snow &amp; rain</span><span class="lang-sep">·</span><span class="zh">小冰晶 · 雪与雨</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Shivering Clouds Grow Snow!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">冷得发抖的云长出雪花！</span>
+            </div>
+            <div class="bi v28-payoff-story-text"><span class="en">Invisible water plays hide-and-seek in the air. In Beijing’s freezing cloud, it freezes directly into six-pointed ice crystal snowflakes! Mild California clouds are not cold enough, so soft rain falls.</span><span class="zh">空气里爱躲猫猫的隐形水汽，钻进北京冷得发抖的云里，直接冻成六角小冰晶雪花飘落！加州的云不够冷，落下来是小雨。</span></div>
+          </div>
+          <div class="pb-story-art-stage v48-big-art-stage">
+            <div class="pb-story-img-frame v48-big-img-frame">
+              <img src="assets/v45-pk03-cloud-snow-bridge.jpg" alt="Shivering Clouds Grow Snow!" style="object-fit:cover; object-position:center center;">
+            </div>
+          </div>
+          <div class="pb-find-bar" style="padding:7px 12px; display:flex; align-items:center; gap:9px;">
+            <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+            <div class="bi" style="font-size:14px; color:var(--pb-navy); font-weight:700;"><span class="en">Compare the falling snowflakes in Beijing and raindrops in California!</span><span class="zh">比一比北京飘落的小雪花和加州落下的小雨滴！</span></div>
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">My Little Earth Secret · Complete Storybook</span><span class="lang-sep">·</span><span class="zh">我的地球小秘密 · 完整科普绘本</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">05</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="finale-spread-5" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="pb-story-beat v48-payoff-beat">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">SECRET 4 · THE BIG ANSWER</span><span class="lang-sep">·</span><span class="zh">秘密 4 · 大秘密揭晓</span></div>
+              <span class="v28-science-badge"><span class="en">sunlight · summer &amp; winter</span><span class="lang-sep">·</span><span class="zh">阳光 · 夏天与冬天</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">One Sun, Tilted Earth!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">歪着身子晒太阳！</span>
+            </div>
+            <div class="bi v28-payoff-story-text"><span class="en">Earth leans as it spins! Direct sunlight hits Sydney like thick jam on one warm toast, making beach summer. Slanted sunlight spreads thin over Beijing, bringing snowy winter the same day!</span><span class="zh">大地球歪着身子转！太阳直照悉尼，像果酱厚涂一片面包，暖烘烘过夏天；斜照北京像抹三片薄薄的，同一天凉凉过冬天！</span></div>
+          </div>
+          <div class="pb-story-art-stage v48-big-art-stage">
+            <div class="pb-story-img-frame v48-big-img-frame">
+              <img src="assets/v44-pk04-globe-bridge.jpg" alt="One Sun, Tilted Earth!" style="object-fit:cover; object-position:center center;">
+            </div>
+          </div>
+          <div class="pb-find-bar" style="padding:7px 12px; display:flex; align-items:center; gap:9px;">
+            <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+            <div class="bi" style="font-size:14px; color:var(--pb-navy); font-weight:700;"><span class="en">Point to warm direct-lit Sydney and cool slanted-lit Beijing!</span><span class="zh">指一指被暖光直照的悉尼，和被斜照的北京！</span></div>
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">My Little Earth Secret · Complete Storybook</span><span class="lang-sep">·</span><span class="zh">我的地球小秘密 · 完整科普绘本</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">06</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="finale-teddy" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="pb-story-beat v48-payoff-beat">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">PAGE 6 · BEDTIME WHISPERS</span><span class="lang-sep">·</span><span class="zh">第 6 页 · 睡前悄悄话</span></div>
+              <span class="v28-science-badge"><span class="en">MY TURN · TELL A STORY</span><span class="lang-sep">·</span><span class="zh">轮到我讲故事啦</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Whisper to Teddy and Bunny!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">悄悄讲给小熊和小兔！</span>
+            </div>
+            <div class="bi v28-payoff-story-text"><span class="en">Now you know Earth’s whole secret! Snuggle your pillow tight and whisper your favorite part to Teddy and Bunny. Two new questions are waiting for our next adventure!</span><span class="zh">现在大地球的秘密全解开啦！抱紧枕头，把你最喜欢的一段悄悄讲给小熊和小兔吧。还有两个新问号在等我们！</span></div>
+          </div>
+          <div class="pb-story-art-stage v48-big-art-stage">
+            <div class="pb-story-img-frame v48-big-img-frame">
+              <img src="assets/v45-finale-teddy-story.jpg" alt="Chloe snuggled on pillows whispering her Earth secret to Teddy Bear and Bunny" style="object-fit:cover; object-position:center center;">
+            </div>
+          </div>
+          <div class="v44-seeds-teaser" style="padding:6px 10px; gap:4px;">
+            <div style="display:flex; align-items:center; gap:6px;"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg><div class="bi" style="font-size:13.5px; font-weight:800; color:#145249;"><span class="en">Next questions waiting:</span><span class="zh">下一站小问号：</span></div></div>
+            <div class="v44-seeds-pair"><div class="v44-seed-pill-card" style="padding:5px 8px;"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg><div class="bi"><span class="en">How does soft snow turn into hard ice?</span><span class="zh">软雪怎么变成硬冰？</span></div></div><div class="v44-seed-pill-card" style="padding:5px 8px;"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg><div class="bi"><span class="en">Why do polar days never get dark?</span><span class="zh">为啥有极昼极夜？</span></div></div></div>
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">My Little Earth Secret · Complete Storybook</span><span class="lang-sep">·</span><span class="zh">我的地球小秘密 · 完整科普绘本</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">07</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="pf-backcover-optional" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:9px 14px 7px;">
+        <div class="v22-banner" style="padding:9px 15px;">
+          <div>
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF;"><span class="en">My Discovery Keepsake Corner</span><span class="zh">我的发现收藏角</span></div>
+            <div class="bi" style="font-size:13px; color:rgba(255,255,255,0.95); margin-top:2px;"><span class="en">Optional page! Paste your cards or snow crystal here, or skip freely.</span><span class="zh">可选收藏页！贴上发现卡或六角雪晶，不贴也很完整。</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">OPTIONAL · BACK COVER</span><span class="lang-sep">·</span><span class="zh">可选封底</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:10px; gap:10px;">
+          <div class="v46-paste-gallery" style="min-height:145mm;">
+            <div class="v27-open-head">
+              <div class="bi v27-finale-lead" style="text-align:left; font-size:16px; color:var(--wb-terracotta);"><span class="en">Paste your Discovery Cards or snow crystal!</span><span class="zh">贴上你的发现卡或六角雪晶！</span></div>
+              <div class="v27-tri-icons" aria-label="Draw, write, or tell">
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2-7.5 7.5-3 1 1-3 7.5-7.5z"/></svg>
+    <span class="en">Draw</span><span class="zh">画</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3.2-10h1.6L11 13M4.3 9.5h5.4"/></svg>
+    <span class="en">Write</span><span class="zh">写</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11v6.5h-5l-3 2.5V11h-3z"/></svg>
+    <span class="en">Tell</span><span class="zh">爸妈记</span>
+  </span>
+</div>
+            </div>
+            <div style="flex:1;"></div>
+          </div>
+          <div class="v46-open-box " style="border-color:#1E7E72; min-height:62px;">
+  <div class="v27-open-head">
+    <div style="display:flex; align-items:center; gap:7px;">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
+      <div class="bi v27-open-q"><span class="en">Where should Little Puff fly next?</span><span class="zh">下次带小云朵去哪探险？</span></div>
+    </div>
+    <div class="v27-tri-icons" aria-label="Draw, write, or tell">
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2-7.5 7.5-3 1 1-3 7.5-7.5z"/></svg>
+    <span class="en">Draw</span><span class="zh">画</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3.2-10h1.6L11 13M4.3 9.5h5.4"/></svg>
+    <span class="en">Write</span><span class="zh">写</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11v6.5h-5l-3 2.5V11h-3z"/></svg>
+    <span class="en">Tell</span><span class="zh">爸妈记</span>
+  </span>
+</div>
+  </div>
+</div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Optional Back Cover · Keepsake</span><span class="lang-sep">·</span><span class="zh">可选封底 · 发现收藏角</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">08</span></span>
+        </footer>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const wbPageRule = document.createElement('style');
+    wbPageRule.textContent = '@page { size: A4; margin: 0; }';
+    document.head.appendChild(wbPageRule);
+    function wbSetSize(size, btn) {
+      document.body.classList.remove('size-letter', 'size-a4');
+      document.body.classList.add('size-' + size);
+      wbPageRule.textContent = size === 'a4' ? '@page { size: A4; margin: 0; }' : '@page { size: letter; margin: 0; }';
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function wbSetLang(mode, btn) {
+      document.body.setAttribute('data-lang', mode);
+      if (btn) {
+        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+    function wbToggleInk(btn) { document.body.classList.toggle('ink-saver'); btn.classList.toggle('active'); }
+    function wbToggleBW(btn) { document.body.classList.toggle('preview-bw'); btn.classList.toggle('active'); }
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      const qLang = qs.get('lang');
+      if (qLang && ['ZH_Only', 'EN_Only', 'Bilingual_EN_ZH'].includes(qLang)) {
+        document.body.setAttribute('data-lang', qLang);
+      }
+      if (qs.get('size') === 'letter') {
+        document.body.classList.remove('size-a4');
+        document.body.classList.add('size-letter');
+        wbPageRule.textContent = '@page { size: letter; margin: 0; }';
+      }
+    })();
+  </script>
+</body>
+</html>

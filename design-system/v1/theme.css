@@ -187,11 +187,31 @@ body.preview-bw .wb-sheet {
 .bi > .zh {
   display: block;
   font-family: var(--font-zh-sans);
-  font-size: 0.88em;
+  font-size: max(0.88em, 11.5px);
   font-weight: 400;
   color: var(--wb-ink-muted);
   margin-top: 2px;
   line-height: 1.4;
+}
+/* R9(a) Audience-specific Bilingual Computed Font-Size Floors (never let 0.88em dip below floor!) */
+[data-audience="storybook"] .bi > .zh {
+  font-size: max(0.88em, 16px);
+}
+[data-audience="storybook"] .pb-find-bar .bi > .zh,
+[data-audience="storybook"] .v42-whisper .bi > .zh,
+[data-audience="storybook"] .v42-spark-link .bi > .zh,
+[data-audience="storybook"] .pb-story-kicker .bi > .zh,
+[data-audience="storybook"] .v44-seeds-teaser .bi > .zh {
+  font-size: max(0.88em, 13px);
+}
+[data-audience="kids"] .bi > .zh {
+  font-size: max(0.88em, 13px);
+}
+[data-audience="kids"] .v42-safety-inline .bi > .zh {
+  font-size: max(0.88em, 11.5px);
+}
+[data-audience="parent"] .bi > .zh {
+  font-size: max(0.88em, 11.5px);
 }
 .bi-inline {
   display: inline;
@@ -3029,6 +3049,220 @@ body.preview-bw .wb-sheet {
   display: flex;
   flex-direction: column;
 }
+/* ==========================================================================
+   v2.6 R8 Inquiry Elicitation Components (Picture-Book Starters & 15s Kit)
+   ========================================================================== */
+.v26-stw-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.v26-stw-pill {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFBF2;
+  border: 1.75px solid #E5B95C;
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: var(--pb-navy);
+}
+.v26-stw-pill.is-wonder {
+  background: #F4F9FC;
+  border-color: #7AA9C4;
+}
+.v26-stw-pill-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F9DF9F;
+  border: 1.5px solid var(--pb-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v26-stw-pill.is-wonder .v26-stw-pill-icon {
+  background: #D6EAF4;
+}
+.v26-stw-pill .bi {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.v26-stw-pill .bi .zh {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pb-navy);
+}
+
+/* ==========================================================================
+   v2.7 R9 Subtraction, Font Floors & Icon-Only Three-Choice Open Box
+   Font Floors (Bilingual_EN_ZH tightest mode):
+     - Kids prompts/choices/labels: >= 13px
+     - Storybook / Finale Book lead: >= 16px
+     - Parent cheat-sheet body: >= 11.5px (NEVER < 11px anywhere)
+   ========================================================================== */
+.v27-open-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v27-open-q {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pb-navy);
+  line-height: 1.35;
+}
+.v27-tri-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FAF7F1;
+  border: 1.25px solid var(--wb-rule-strong);
+  border-radius: 999px;
+  padding: 3px 9px;
+  flex-shrink: 0;
+}
+.v27-tri-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wb-ink-muted);
+  white-space: nowrap;
+}
+.v27-tri-chip svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.v27-tri-sep {
+  color: var(--wb-rule-strong);
+  font-size: 11px;
+}
+.v27-finale-lead {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--pb-navy);
+  line-height: 1.45;
+  text-align: center;
+}
+.v27-parent-inline-tip {
+  font-size: 11.5px;
+  color: var(--aud-parent-ink);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   v2.8 Book-vs-Card Separation (Plan A Cuttable Discovery Card + Payoff Book)
+   ========================================================================== */
+.v28-discovery-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2px dashed #1E7E72;
+  border-radius: 14px;
+  padding: 9px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v28-disc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v28-disc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #E4F3F0;
+  border: 1px solid #9EC9BF;
+  color: #145249;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.v28-disc-cut-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wb-ink-muted);
+}
+.v28-science-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pb-navy);
+  color: #F9DF9F;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.v28-payoff-story-text {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--pb-navy);
+  font-weight: 600;
+}
+.v28-payoff-story-text .zh {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  color: var(--pb-navy) !important;
+  font-weight: 600 !important;
+  margin-top: 3px;
+}
+
+.v26-co-researcher-kit {
+  background: #FFFFFF;
+  border: 1.5px solid var(--aud-parent-border);
+  border-left: 4px solid #D4603E;
+  border-radius: 12px;
+  padding: 9px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.v26-co-kit-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9A4812;
+}
+.v26-co-kit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: var(--pb-navy);
+  line-height: 1.4;
+}
+.v26-co-kit-item {
+  background: #FAF7F1;
+  border: 1px solid var(--wb-rule);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+.v26-co-kit-item strong {
+  color: var(--aud-parent-main);
+}
 /* Ensure high-contrast white/cream Chinese subtitles inside colored Audience Banners in Bilingual mode */
 .v22-banner .bi .zh,
 .v22-banner .zh {
@@ -3059,7 +3293,16 @@ body.preview-bw .wb-sheet {
   .v22-lbl-warm,
   .v22-lbl-cool,
   .v22-prompt-card,
-  .v22-echo-card {
+  .v22-echo-card,
+  .v26-stw-pill,
+  .v26-stw-pill-icon,
+  .v27-tri-icons,
+  .v27-tri-chip,
+  .v28-discovery-card,
+  .v28-disc-badge,
+  .v28-science-badge,
+  .v26-co-researcher-kit,
+  .v26-co-kit-item {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

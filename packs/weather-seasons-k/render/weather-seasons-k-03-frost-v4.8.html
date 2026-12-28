@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderBoard · 线索 3 v4.8：哈气白雾、白霜与雪花（4 页）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../design-system/v1/theme.css">
+  <style>
+    /* v4.8 R9 Typography & Spacious Picture-Book Layout — ZERO text < 11px anywhere in main */
+    .wb-nav-link {
+      display:inline-flex; align-items:center; padding:4.5px 9px; border-radius:999px;
+      color:#E8EDF3; text-decoration:none; font-size:11px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06);
+      white-space:nowrap;
+    }
+    .wb-nav-link:hover { background:rgba(249,223,159,0.2); color:#F9DF9F; }
+    .v42-back-hub {
+      color:#F9DF9F; text-decoration:none; font-family:var(--font-mono);
+      font-size:11px; font-weight:700; padding:4px 10px;
+      border-radius:999px; border:1px solid rgba(249,223,159,0.5); white-space:nowrap;
+    }
+    .v42-back-hub:hover { background:rgba(249,223,159,0.16); }
+    .pb-footer { font-size:11px !important; }
+    .pb-page-badge { font-size:11px !important; }
+    .v22-aud-badge { font-size:11px !important; }
+    .v42-top-pill {
+      position:absolute; top:18px; left:22px; display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:999px; background:rgba(250,247,241,0.95);
+      border:1.25px solid rgba(20,48,74,0.2); font-family:var(--font-mono); font-size:11px;
+      letter-spacing:0.06em; font-weight:700; color:var(--pb-navy);
+    }
+    .v42-top-pill .dot {
+      width:20px; height:20px; border-radius:50%; background:var(--wb-terracotta); color:#FFF;
+      display:inline-grid; place-items:center; font-size:11px;
+    }
+    .v42-pill {
+      display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px;
+      background:#F6EBD4; border:1px solid #E5D4B3; font-size:12px; font-weight:700; color:var(--pb-navy);
+    }
+    .v42-pill.mint { background:#E4F3F0; border-color:#B9DED6; color:#165B52; }
+    .v42-name-box {
+      margin-top:10px; background:#FFFFFF; border:1.5px dashed var(--wb-ochre);
+      border-radius:14px; padding:10px 15px; display:flex; align-items:center; gap:10px; max-width:420px;
+    }
+    .v42-name-label { font-size:14px; font-weight:700; color:var(--pb-navy); white-space:nowrap; }
+    .v42-whisper, .v42-spark-link {
+      padding:8px 13px; border-radius:11px; background:rgba(20,48,74,0.045);
+      border:1px dashed rgba(20,48,74,0.24); display:flex; align-items:center;
+      justify-content:space-between; gap:10px; font-size:12.5px; color:var(--wb-ink-2);
+      text-decoration:none;
+    }
+    .v42-spark-link strong { color:var(--pb-navy); }
+    .v42-whisper-tag {
+      font-family:var(--font-mono); font-size:11px; font-weight:700; padding:3px 9px;
+      border-radius:999px; background:#FFFFFF; border:1px solid var(--wb-rule-strong);
+      color:var(--wb-terracotta); white-space:nowrap;
+    }
+    .v42-find-pill {
+      background:var(--wb-terracotta); color:#FFFFFF; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+    .v42-kicker-light { font-family:var(--font-mono); font-size:11px; letter-spacing:0.05em; color:#F9DF9F; font-weight:700; }
+    .v44-clue-ribbon {
+      display:inline-flex; align-items:center; gap:5px; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; letter-spacing:0.04em; color:#FFF7DC;
+      background:rgba(20,48,74,0.28); border:1px solid rgba(249,223,159,0.55);
+      border-radius:999px; padding:2.5px 9px; margin-bottom:2px;
+    }
+    .v44-tieback-bar {
+      background:#FFF9EB; border:1.5px solid var(--wb-ochre); border-radius:11px;
+      padding:6px 11px; display:flex; align-items:center; gap:8px;
+      font-size:13px; font-weight:800; color:var(--pb-navy); line-height:1.35;
+    }
+    /* Parent 3-Block Spacious Styles (>= 12.5px body, >= 11.5px labels) */
+    .v46-parent-block {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:14px;
+      padding:13px 16px; display:flex; flex-direction:column; gap:8px;
+    }
+    .v46-parent-block.chat { border-left:5px solid var(--aud-parent-main); }
+    .v46-parent-block.tip { border-style:dashed; border-color:var(--aud-parent-main); background:#F9FCFA; }
+    .v46-sec-label {
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      letter-spacing:0.04em; color:var(--aud-parent-main); text-transform:uppercase;
+    }
+    .v46-parent-body { font-size:13.2px; color:var(--pb-navy); line-height:1.55; font-weight:600; }
+    .v46-prompt-row {
+      background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px;
+      padding:8px 12px; display:flex; flex-direction:column; gap:2px;
+    }
+    .v46-prompt-tag { font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--aud-parent-main); }
+    .v46-parent-vignettes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .v46-vignette {
+      border-radius:12px; overflow:hidden; border:1.5px solid var(--aud-parent-border); background:#FAF7F1;
+      display:flex; flex-direction:column;
+    }
+    .v46-vignette img { width:100%; height:105px; object-fit:cover; display:block; }
+    .v46-vignette-cap {
+      font-size:11.5px; font-weight:700; color:var(--aud-parent-ink); text-align:center;
+      padding:4px 6px; background:#FFFFFF; border-top:1px solid var(--aud-parent-border);
+    }
+    /* Hub Fridge 3-Block Cards */
+    .v46-hub-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .v46-hub-card {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    }
+    .v46-hub-thumb { height:88px; position:relative; overflow:hidden; background:var(--wb-paper); }
+    .v46-hub-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .v46-hub-num {
+      position:absolute; top:5px; left:5px; background:var(--aud-parent-main); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
+      display:inline-flex; align-items:center; gap:4px;
+    }
+    .v46-hub-body { padding:6px 10px; display:flex; flex-direction:column; gap:3px; }
+    /* Open Expression Box with .v27-tri-icons */
+    .v46-open-box {
+      background:#FFFFFF; border:2px dashed #1E7E72; border-radius:14px;
+      padding:8px 12px; display:flex; flex-direction:column; gap:6px;
+    }
+    /* Kid Big-Art Components (ALL prompts/choices/labels >= 13px) */
+    .v42-guess-bar {
+      background:#FFF9EB; border:1.75px solid var(--wb-ochre); border-radius:12px;
+      padding:7px 11px; display:flex; align-items:center; gap:9px;
+    }
+    .v42-crayon-pair { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; }
+    .v42-city-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+    .v42-city-card { background:#FFFFFF; border:1.5px solid var(--pb-navy); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .v42-city-img { height:86px; overflow:hidden; }
+    .v42-city-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .v42-city-body { padding:5px 7px; display:flex; flex-direction:column; gap:3px; }
+    .v42-temp-strip { margin-top:2px; background:#FAF7F1; border:1.25px dashed var(--wb-rule-strong); border-radius:7px; padding:4px 6px; }
+    .v42-temp-row { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:var(--pb-navy); }
+    .v42-temp-blank { display:inline-block; width:34px; height:15px; border-bottom:1.5px solid var(--pb-navy); background:#FFFFFF; }
+    .v42-clothes-panel {
+      background:#FAF7F1; border:1.75px dashed var(--wb-rule-strong); border-radius:12px;
+      padding:5px 10px; display:flex; flex-direction:column; align-items:center; gap:3px;
+    }
+    .v42-clothes-img-wrap { width:390px; max-width:100%; height:190px; overflow:hidden; border-radius:8px; background:#FAF7F1; }
+    .v42-clothes-img-wrap img { width:100%; height:100%; object-fit:contain; display:block; }
+    .v42-clothes-labels { width:390px; max-width:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center; }
+    .v42-cl-lbl { font-size:13px; font-weight:700; color:var(--pb-navy); line-height:1.2; }
+    .v42-suitcase-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v42-sc-card { background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:11px; padding:4px 8px 4px; display:flex; flex-direction:column; gap:2px; }
+    .v42-sc-title { font-size:13px; font-weight:800; text-align:center; }
+    .v42-choice-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v42-choice-row-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+    .v42-choice-box.col { flex-direction:column; gap:4px; padding:6px 8px; }
+    .v42-steps-grid-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:7px; }
+    .v42-mini-step { background:#FFFFFF; border:1.25px solid var(--wb-rule); border-radius:11px; padding:6px 8px; display:flex; align-items:flex-start; gap:6px; }
+    .v42-step-dot { width:20px; height:20px; border-radius:50%; background:var(--aud-kids-grad-a); color:#FFFFFF; font-family:var(--font-mono); font-size:11.5px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+    .v42-step-dot.plum { background:var(--aud-extra-grad-a); }
+    .v42-safety-inline { margin-top:3px; font-size:11.5px; font-weight:700; color:#8A2E14; background:#FBECE6; border:1px solid #EBC1B2; border-radius:6px; padding:2px 6px; line-height:1.25; }
+    .v42-mat-inline { background:#FAF7F1; border:1px dashed var(--wb-rule-strong); border-radius:9px; padding:5px 10px; font-size:13px; font-weight:700; color:var(--pb-navy); text-align:center; }
+    .v42-reveal-bar { background:#EEF7F5; border:1.5px solid #1E7E72; border-radius:11px; padding:7px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .v42-word-chip { background:var(--pb-navy); color:#F9DF9F; font-family:var(--font-mono); font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:8px; white-space:nowrap; }
+    .v43-dual-art { display:grid; grid-template-columns:1.36fr 1fr; gap:8px; align-items:stretch; }
+    .v43-star-card {
+      background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:13px;
+      overflow:hidden; display:flex; flex-direction:column; position:relative;
+    }
+    .v43-star-tag {
+      position:absolute; top:5px; left:5px; background:rgba(20,48,74,0.88); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
+    }
+    .v43-star-card img { width:100%; height:205px; object-fit:cover; display:block; }
+    .v43-star-cap {
+      padding:5px 8px; background:#FFFFFF; border-top:1.25px solid var(--wb-rule);
+      font-size:13px; font-weight:800; color:var(--pb-navy); text-align:center;
+      flex:1; display:flex; align-items:center; justify-content:center;
+    }
+    /* Card 03 Parallel + Snow Bridge + Full-Page Dual-Use 6-Arm Snow Crystal */
+    .v45-parallel-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v45-parallel-card {
+      background:#FFFFFF; border:1.75px solid var(--pb-navy); border-radius:13px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-parallel-card.chilly { border-color:#5B93AE; }
+    .v45-parallel-card.freeze { border-color:#246B8E; background:#F4FAFD; }
+    .v45-parallel-head {
+      padding:4px 10px; font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      color:#FFFFFF; background:#5B93AE; letter-spacing:0.03em;
+    }
+    .v45-parallel-card.freeze .v45-parallel-head { background:#1B5270; }
+    .v45-parallel-card img { width:100%; height:138px; object-fit:cover; display:block; }
+    .v45-parallel-body { padding:6px 9px; font-size:13px; color:var(--pb-navy); line-height:1.34; font-weight:700; }
+    .v45-snow-bridge {
+      background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-snow-bridge-head {
+      padding:5px 11px; background:var(--pb-navy); color:#F9DF9F;
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+    }
+    .v45-snow-bridge-inner { display:grid; grid-template-columns:1.25fr 1fr; gap:9px; padding:7px 9px; align-items:stretch; }
+    .v45-snow-bridge-img { border-radius:10px; overflow:hidden; border:1.5px solid var(--wb-rule-strong); background:#FFF; display:flex; flex-direction:column; }
+    .v45-snow-bridge-img img { width:100%; height:146px; object-fit:cover; display:block; }
+    .v46-dual-way { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v46-way-card {
+      background:#F3F9FC; border:1.75px solid #246B8E; border-radius:12px;
+      padding:7px 11px; display:flex; flex-direction:column; gap:3px;
+    }
+    .v46-way-card.alt { background:#FFFBF2; border-color:#D98B2B; border-style:dashed; }
+    .v46-way-pill {
+      display:inline-flex; align-self:flex-start; font-family:var(--font-mono); font-size:11px;
+      font-weight:800; padding:2px 8px; border-radius:999px; color:#FFFFFF; background:#246B8E;
+    }
+    .v46-way-card.alt .v46-way-pill { background:#C4731B; }
+    .v46-crystal-stage {
+      flex:1; min-height:132mm; display:flex; align-items:center; justify-content:center;
+    }
+    /* Touch Picker */
+    .v44-touch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v44-touch-col { background:#FAF7F1; border:1.75px solid var(--wb-rule-strong); border-radius:12px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
+    .v44-touch-col.soft { border-color:#78B0CE; background:#F3F9FC; }
+    .v44-touch-col.hard { border-color:#A67594; background:#FAF4F8; }
+    .v44-touch-opts { display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; }
+    .v44-touch-card { background:#FFFFFF; border:1.5px dashed var(--pb-navy); border-radius:10px; padding:4px; display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; }
+    .v44-touch-card img { width:100%; height:64px; object-fit:contain; border-radius:6px; background:#FAF7F1; display:block; }
+    .v44-touch-lbl { font-size:13px; font-weight:800; color:var(--pb-navy); line-height:1.15; }
+    /* Card 04 Jam + Bridge + Match + Seeds */
+    .v44-jam-strip { background:#FDEEE6; border:1.5px solid #E5A68E; border-radius:11px; padding:6px 10px; display:flex; align-items:center; gap:8px; }
+    .v44-jam-pill { background:#D4603E; color:#FFFFFF; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
+    .v44-bridge-card { background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; padding:7px 9px; display:grid; grid-template-columns:1.18fr 1fr; gap:9px; align-items:stretch; }
+    .v44-bridge-img-box { background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+    .v44-bridge-img-box img { width:100%; height:142px; object-fit:cover; display:block; }
+    .v44-bridge-copy { display:flex; flex-direction:column; justify-content:space-between; gap:5px; padding:2px; }
+    .v44-bridge-badge { display:inline-flex; align-self:flex-start; background:var(--pb-navy); color:#F9DF9F; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2.5px 8px; border-radius:999px; }
+    .v43-pic-match-panel { background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:9px; }
+    .v43-pic-match-row { display:grid; grid-template-columns:1fr 68px 1fr; gap:8px; align-items:center; }
+    .v43-match-pic-card { background:#FFFFFF; border:2px solid var(--wb-rule-strong); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .v43-match-pic-card.cool { border-color:#246B8E; }
+    .v43-match-pic-card.warm { border-color:#D98B2B; }
+    .v43-match-pic-card img { width:100%; height:136px; object-fit:cover; display:block; background:#FAF7F1; }
+    .v43-match-pic-card.gear { border-color:#B8AA96; }
+    .v43-match-pic-card.gear img { object-fit:contain; padding:4px 7px; background:#FAF7F1; }
+    .v43-match-pic-cap { padding:5px 7px; text-align:center; font-size:13px; font-weight:800; color:var(--pb-navy); border-top:1.25px solid var(--wb-rule); background:#FFFFFF; }
+    .v43-match-pic-card.cool .v43-match-pic-cap { background:#EEF6FA; color:#1B5270; }
+    .v43-match-pic-card.warm .v43-match-pic-cap { background:#FDF5E4; color:#9A4812; }
+    .v43-match-connector { display:flex; align-items:center; justify-content:space-between; }
+    .v43-dot-anchor { width:14px; height:14px; border-radius:50%; background:#FFFFFF; border:3px solid var(--pb-navy); flex-shrink:0; }
+    .v43-dash-guide { flex:1; border-bottom:2px dashed rgba(20,48,74,0.22); margin:0 5px; }
+    .v44-seeds-teaser { background:#EEF7F5; border:1.75px solid #1E7E72; border-radius:13px; padding:8px 11px; display:flex; flex-direction:column; gap:6px; }
+    .v44-seeds-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .v44-seed-pill-card { background:#FFFFFF; border:1.25px dashed #1E7E72; border-radius:10px; padding:6px 9px; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--pb-navy); }
+    /* Stage 1 Kid Predict & Stage 3 Finale Book */
+    .v45-predict-card {
+      background:#FFFFFF; border:2px dashed var(--pb-navy); border-radius:13px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .v45-predict-card img { width:100%; height:148px; object-fit:cover; display:block; }
+    .v45-predict-cap { padding:6px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--pb-navy); background:#FAF7F1; border-top:1px solid var(--wb-rule); }
+    .v45-bet-card {
+      background:#FFFFFF; border:2px dashed var(--wb-ochre); border-radius:13px; padding:9px 10px;
+      display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+    }
+    .v46-finale-slot {
+      flex:1; background:#FAF7F1; border:2px solid var(--pb-navy); border-radius:16px;
+      padding:10px 13px; display:flex; flex-direction:column; gap:9px;
+    }
+    .v46-finale-top { display:grid; grid-template-columns:220px 1fr; gap:13px; align-items:center; }
+    .v46-finale-img { border-radius:12px; overflow:hidden; border:1.5px solid var(--wb-rule-strong); background:#FFF; }
+    .v46-finale-img img { width:100%; height:148px; object-fit:cover; display:block; }
+    .v46-finale-canvas {
+      flex:1; min-height:36mm; background:#FFFFFF; border:2px dashed #1E7E72;
+      border-radius:13px; padding:8px 11px; display:flex; flex-direction:column; justify-content:flex-start;
+    }
+    .v46-paste-gallery {
+      flex:1; min-height:118mm; background:#FFFFFF; border:2.5px dashed var(--wb-ochre);
+      border-radius:16px; padding:11px 14px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    @media print {
+      .v42-find-pill, .v46-hub-num, .v42-guess-bar, .v42-step-dot, .v42-safety-inline,
+      .v42-reveal-bar, .v42-word-chip, .v43-star-tag, .v43-match-pic-cap, .v44-clue-ribbon,
+      .v44-tieback-bar, .v44-touch-col, .v44-jam-strip, .v44-jam-pill, .v44-bridge-badge,
+      .v44-seeds-teaser, .v45-parallel-head, .v45-snow-bridge-head, .v46-way-card,
+      .v46-way-pill, .v46-finale-slot, .v46-parent-block, .v46-prompt-row {
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+    }
+</style>
+</head>
+<body class="size-a4" data-lang="ZH_Only">
+  <div class="wb-toolbar" role="region" aria-label="Pack controls">
+    <div class="wb-toolbar-brand"><a class="v42-back-hub" href="weather-seasons-k-hub-v4.8.html"><span class="en">← Hub</span><span class="lang-sep">·</span><span class="zh">← 总入口</span></a><span><span class="en">Clue 3/4 v4.8 · 4 Pages</span><span class="lang-sep">·</span><span class="zh">线索 3/4 v4.8 · 4 页</span></span></div>
+    <div class="wb-toolbar-controls">
+      <div class="btn-group"><button type="button" class="active" onclick="location.hash='#pk03-parent'"><span class="en">Grown-ups</span><span class="zh">家长绿页</span></button><button type="button" onclick="location.hash='#pk03-kid'"><span class="en">Mist &amp; Snow</span><span class="zh">白雾与飘雪</span></button><button type="button" onclick="location.hash='#pk03-craft'"><span class="en">Snow Art</span><span class="zh">六角雪晶</span></button><button type="button" onclick="location.hash='#pk03-bonus'"><span class="en">Frost Extra</span><span class="zh">盐冰彩蛋</span></button><a class="wb-nav-link" href="weather-seasons-k-finale-book-v4.8.html"><span class="en">Storybook</span><span class="zh">③ 发现小书</span></a></div>
+      <div class="btn-group">
+        <button type="button" class="active" onclick="wbSetSize('a4', this)">A4</button>
+        <button type="button" onclick="wbSetSize('letter', this)">Letter</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="active" onclick="wbSetLang('ZH_Only', this)">中文</button>
+        <button type="button" onclick="wbSetLang('EN_Only', this)">EN</button>
+        <button type="button" onclick="wbSetLang('Bilingual_EN_ZH', this)">双语</button>
+      </div>
+      <button type="button" class="btn-action" onclick="wbToggleInk(this)"><span class="en">Ink-Saver</span><span class="zh">省墨</span></button>
+      <button type="button" class="btn-action" onclick="wbToggleBW(this)">B&amp;W</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+  <main>
+    <section class="wb-sheet pattern-b v22-sheet" id="pk03-parent" data-audience="parent">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 16px 9px;">
+        <div class="v22-banner" style="padding:10px 15px;">
+          <div>
+            <div class="v44-clue-ribbon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M4,7 C4,5.9 4.9,5 6,5 L9.2,5 C9.4,3.6 10.6,2.6 12,2.6 C13.4,2.6 14.6,3.6 14.8,5 L18,5 C19.1,5 20,5.9 20,7 L20,10.2 C21.4,10.4 22.4,11.6 22.4,13 C22.4,14.4 21.4,15.6 20,15.8 L20,19 C20,20.1 19.1,21 18,21 L6,21 C4.9,21 4,20.1 4,19 Z" fill="#F9DF9F" stroke="#14304A" stroke-width="1.7" stroke-linejoin="round"/>
+</svg><span><span class="en">Clue 3 of 4 · Water Appears</span><span class="lang-sep">·</span><span class="zh">线索 3/4 · 水汽现身</span></span></div>
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF; margin-top:2px;"><span class="en">Breath Mist, Frost &amp; Snow!</span><span class="zh">哈气白雾、白霜与雪花！</span></div>
+            <div class="bi" style="font-size:12.5px; color:rgba(255,255,255,0.94); margin-top:2px;"><span class="en">Three zero-prep steps: mist, freezer frost, then cold-cloud snow.</span><span class="zh">三步零采购：冷勺白雾 → 冰箱白霜 → 冷云飘雪。</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">GROWN-UPS · 30s</span><span class="lang-sep">·</span><span class="zh">家长 · 30 秒</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:14px;">
+          <!-- Block 1/3: Grab from home -->
+          <div class="v46-parent-block">
+            <div class="v46-sec-label"><span class="en">1. Grab</span><span class="lang-sep">·</span><span class="zh">1. 拿什么</span></div>
+            <div class="bi v46-parent-body"><span class="en">Cool spoon, freezer. Art: white glue &amp; salt, or crayons / 3 paper strips (pick either one!).</span><span class="zh">冷勺、冰箱；手作：白胶食盐，或彩笔、棉签、3 根纸条（二选一即可）。</span></div>
+          </div>
+          <!-- Block 2/3: 3 Short Chat Lines (with R8 wait 3-5s & story-to-question folded inside) -->
+          <div class="v46-parent-block chat">
+            <div class="v46-sec-label"><span class="en">2. Say this · Wait 3–5s · No quiz</span><span class="lang-sep">·</span><span class="zh">2. 这样聊 · 等 3 秒 · 别考问</span></div>
+            <div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Puff &amp; Peek</span><span class="lang-sep">·</span><span class="zh">哈气看霜</span></div>
+      <div class="bi v46-parent-body"><span class="en">Wait 3–5s! Compare chilly spoon mist vs freezing freezer frost.</span><span class="zh">猜完等 3–5 秒，对比冷勺白雾和冰箱白霜。</span></div>
+    </div><div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Sky Bridge</span><span class="lang-sep">·</span><span class="zh">看冷云</span></div>
+      <div class="bi v46-parent-body"><span class="en">Freezing Beijing clouds turn vapor straight into snow; mild California gets rain.</span><span class="zh">北京冷云里水汽直接冻成雪，加州不够冷落雨。</span></div>
+    </div><div class="v46-prompt-row">
+      <div class="v46-prompt-tag"><span class="en">Story → Ask</span><span class="lang-sep">·</span><span class="zh">跑偏转译</span></div>
+      <div class="bi v46-parent-body"><span class="en">&quot;I caught snow!&quot; → &quot;Want to see how clouds grow snow crystals?&quot;</span><span class="zh">娃说抓过雪 → 接「看看冷云咋长雪晶？」</span></div>
+    </div>
+          </div>
+          <!-- Block 3/3: 1-Line Safety & Tomorrow Tip -->
+          <div class="v46-parent-block tip">
+            <div class="v46-sec-label"><span class="en">3. Quick tip</span><span class="lang-sep">·</span><span class="zh">3. 小提醒</span></div>
+            <div class="bi v46-parent-body"><span class="en">Safety: 1s freezer peek; towel for salt-ice. Next foggy window, ask where mist came from!</span><span class="zh">安全：冰箱只开 1 秒，盐冰隔毛巾。下次窗起雾，问「白雾打哪来？」</span></div>
+            
+          </div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Clue 3 of 4 · Grown-ups</span><span class="lang-sep">·</span><span class="zh">线索 3/4 · 家长绿页</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">01</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="pk03-kid" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:8px 12px 6px;">
+        <div class="v22-banner" style="padding:8px 14px;">
+          <div>
+            <div class="v44-clue-ribbon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M4,7 C4,5.9 4.9,5 6,5 L9.2,5 C9.4,3.6 10.6,2.6 12,2.6 C13.4,2.6 14.6,3.6 14.8,5 L18,5 C19.1,5 20,5.9 20,7 L20,10.2 C21.4,10.4 22.4,11.6 22.4,13 C22.4,14.4 21.4,15.6 20,15.8 L20,19 C20,20.1 19.1,21 18,21 L6,21 C4.9,21 4,20.1 4,19 Z" fill="#F9DF9F" stroke="#14304A" stroke-width="1.7" stroke-linejoin="round"/>
+</svg><span><span class="en">Clue 3 of 4 · Why Beijing Gets Snow</span><span class="lang-sep">·</span><span class="zh">线索 3/4 · 北京为啥下雪</span></span></div>
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF;"><span class="en">Invisible Water Shows Up!</span><span class="zh">看不见的小水汽现身啦！</span></div>
+            <div class="bi" style="font-size:13px; color:rgba(255,255,255,0.95); margin-top:1px;"><span class="en">Chilly makes mist. Freezing makes frost &amp; snow!</span><span class="zh">有点冷出白雾，超级冷出冰霜和雪！</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">KIDS · CLUE 3/4</span><span class="lang-sep">·</span><span class="zh">孩子白页 · 线索 3</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:6px; gap:7px;">
+          <div class="v26-stw-pills"><div class="v26-stw-pill"><span class="v26-stw-pill-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#1E242B" stroke-width="1.8" stroke-linecap="round"><ellipse cx="7" cy="10" rx="2.6" ry="3.4" fill="#FFF"/><circle cx="7.4" cy="10" r="1.1" fill="#1E242B"/><ellipse cx="13" cy="10" rx="2.6" ry="3.4" fill="#FFF"/><circle cx="13.4" cy="10" r="1.1" fill="#1E242B"/></svg></span><div class="bi"><span class="en">I spot...</span><span class="zh">我看到了……</span></div></div><div class="v26-stw-pill is-wonder"><span class="v26-stw-pill-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#1E242B" stroke-width="1.8" stroke-linecap="round"><path d="M10 3v3M10 14v3M3 10h3M14 10h3M5.2 5.2l2 2M12.8 12.8l2 2M14.8 5.2l-2 2M7.2 12.8l-2 2"/></svg></span><div class="bi"><span class="en">I wonder why...?</span><span class="zh">我好奇为什么……？</span></div></div></div>
+          <div class="v22-guess-box" style="padding:6px 10px; gap:5px;">
+            <div class="bi" style="font-size:13.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Puff on a cool dry spoon. What happens?</span><span class="zh">对干干的冷勺哈气，会怎样？</span></div>
+            <div class="v42-choice-row-3"><div class="v22-choice-box v42-choice-box col"><span class="v22-circle" style="width:20px;height:20px;"></span><div class="bi" style="font-size:13px; font-weight:800; color:var(--pb-navy); text-align:center;"><span class="en">Stays shiny</span><span class="zh">还是亮亮的</span></div></div><div class="v22-choice-box v42-choice-box col"><span class="v22-circle" style="width:20px;height:20px;"></span><div class="bi" style="font-size:13px; font-weight:800; color:var(--pb-navy); text-align:center;"><span class="en">White mist!</span><span class="zh">起一层白雾！</span></div></div><div class="v22-choice-box v42-choice-box col"><span class="v22-circle" style="width:20px;height:20px;"></span><div class="bi" style="font-size:13px; font-weight:800; color:var(--pb-navy); text-align:center;"><span class="en">Big ice cube</span><span class="zh">变大冰块</span></div></div></div>
+          </div>
+          <div class="v45-parallel-grid">
+            <div class="v45-parallel-card chilly">
+              <div class="v45-parallel-head"><span class="en">1. CHILLY · MIST</span><span class="lang-sep">·</span><span class="zh">1. 有点冷 · 白雾</span></div>
+              <img src="assets/v41-pk03-breath-spoon.jpg" alt="Breath mist on a cool spoon" style="object-position:center 26%;">
+              <div class="v45-parallel-body"><div class="bi"><span class="en">Warm breath hits a chilly spoon → tiny water droplets appear!</span><span class="zh">对着冷勺哈气，隐形水汽变成小白雾！</span></div></div>
+            </div>
+            <div class="v45-parallel-card freeze">
+              <div class="v45-parallel-head"><span class="en">2. FREEZING · FROST</span><span class="lang-sep">·</span><span class="zh">2. 超级冷 · 白霜</span></div>
+              <img src="assets/v45-pk03-freezer-frost.jpg" alt="Freezer wall fuzzy white frost crystals" style="object-position:center 28%;">
+              <div class="v45-parallel-body"><div class="bi"><span class="en">Peek 1s in the freezer → tiny fuzzy ice crystals!</span><span class="zh">开 1 秒冷冻室，内壁结满毛茸茸白霜！</span></div></div>
+            </div>
+          </div>
+          <div class="v45-snow-bridge">
+            <div class="v45-snow-bridge-head"><span class="en">3. UP IN THE SKY · SNOW vs RAIN</span><span class="lang-sep">·</span><span class="zh">3. 飞上天空 · 下雪 vs 下雨</span></div>
+            <div class="v45-snow-bridge-inner">
+              <div class="v45-snow-bridge-img">
+                <img src="assets/v45-pk03-cloud-snow-bridge.jpg" alt="Beijing freezing snow cloud vs mild California coastal rain">
+                <div class="v22-art-labels" style="padding:4px 6px;">
+                  <span class="v22-lbl-cool" style="font-size:11.5px; padding:3px 5px;"><span class="en">Beijing · Freezing cloud → snow</span><span class="lang-sep">·</span><span class="zh">北京 · 超冷云 → 雪花</span></span>
+                  <span class="v22-lbl-warm" style="font-size:11.5px; padding:3px 5px;"><span class="en">California · Mild cloud → rain</span><span class="lang-sep">·</span><span class="zh">加州 · 微凉云 → 小雨</span></span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                <div class="bi" style="font-size:13px; color:var(--pb-navy); line-height:1.4; font-weight:700;"><span class="en">In Beijing’s freezing cloud, water vapor freezes directly into tiny snow crystals. Mild California clouds drop rain!</span><span class="zh">北京超冷云里，水汽直接冻成小冰晶雪花飘落！加州没那么冷，云里落下来是小雨滴。</span></div>
+                <span class="v42-word-chip" style="white-space:normal; line-height:1.35;"><span class="en">water vapor · frost · ice crystal · cloud · snow · rain</span><span class="lang-sep"> · </span><span class="zh">水汽 · 白霜 · 小冰晶 · 云 · 雪 · 雨</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="v44-tieback-bar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M4,7 C4,5.9 4.9,5 6,5 L9.2,5 C9.4,3.6 10.6,2.6 12,2.6 C13.4,2.6 14.6,3.6 14.8,5 L18,5 C19.1,5 20,5.9 20,7 L20,10.2 C21.4,10.4 22.4,11.6 22.4,13 C22.4,14.4 21.4,15.6 20,15.8 L20,19 C20,20.1 19.1,21 18,21 L6,21 C4.9,21 4,20.1 4,19 Z" fill="#F9DF9F" stroke="#14304A" stroke-width="1.7" stroke-linejoin="round"/>
+</svg><div class="bi"><span class="en">Clue 3 snapped in: Freezing clouds grow Beijing’s snow!</span><span class="zh">拼上第 3 块：北京下雪的秘密找到啦！</span></div></div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Clue 3 · Mist, Frost &amp; Snow</span><span class="lang-sep">·</span><span class="zh">线索 3 · 白雾、白霜与飘雪</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">02</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet" id="pk03-craft" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:8px 12px 6px;">
+        <div class="v22-banner" style="padding:8px 14px;">
+          <div>
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF;"><span class="en">Make a 6-Arm Snow Crystal!</span><span class="zh">做一片真·六角小雪晶！</span></div>
+            <div class="bi" style="font-size:13px; color:rgba(255,255,255,0.95); margin-top:1px;"><span class="en">One big canvas, two easy ways!</span><span class="zh">一张大底稿，两种玩法，免剪刀！</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">6-ARM SNOW ART</span><span class="lang-sep">·</span><span class="zh">六角雪晶画布</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:8px; gap:8px;">
+          <div class="v46-dual-way">
+            <div class="v46-way-card">
+              <span class="v46-way-pill"><span class="en">WITH GLUE + SALT</span><span class="lang-sep">·</span><span class="zh">有白胶 + 食盐</span></span>
+              <div class="bi" style="font-size:13px; color:var(--pb-navy); font-weight:700; line-height:1.35;"><span class="en">Trace glue on lines, sprinkle salt!</span><span class="zh">沿线涂白胶，撒盐抖一抖！</span></div>
+            </div>
+            <div class="v46-way-card alt">
+              <span class="v46-way-pill"><span class="en">NO GLUE? EASY!</span><span class="lang-sep">·</span><span class="zh">没胶盐？换着玩</span></span>
+              <div class="bi" style="font-size:13px; color:var(--pb-navy); font-weight:700; line-height:1.35;"><span class="en">Color, Q-tip dot, or stick 3 strips!</span><span class="zh">彩笔棉签点画，或贴 3 纸条！</span></div>
+            </div>
+          </div>
+          <div class="v46-crystal-stage"><svg viewBox="0 0 560 450" width="100%" height="100%" aria-label="Full-page low-ink true 6-arm hexagonal snow crystal canvas">
+  <defs>
+    <radialGradient id="v46IceBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#F1F8FC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="548" height="438" rx="18" fill="url(#v46IceBg)" stroke="#8BB9D1" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <!-- Main True 6-Fold Hexagonal Snow Crystal (exact 60-degree symmetry) -->
+  <g transform="translate(280,225)">
+    <!-- Soft wide ice-blue tracing tracks (easy for 5yo glue bottles, crayons, Q-tips, or 3 crossed paper strips!) -->
+    <g stroke="#D9EEF7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="0" y1="-186" x2="0" y2="186"/>
+      <line x1="-161.1" y1="-93" x2="161.1" y2="93"/>
+      <line x1="-161.1" y1="93" x2="161.1" y2="-93"/>
+    </g>
+    <!-- Soft wide branch tracks (all 6 arms at 0, 60, 120, 180, 240, 300 deg) -->
+    <g stroke="#E1F2FA" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="v46ArmSoft">
+        <path d="M-40,-142 L0,-108 L40,-142"/>
+        <path d="M-32,-88 L0,-60 L32,-88"/>
+      </g>
+      <use href="#v46ArmSoft" transform="rotate(60)"/>
+      <use href="#v46ArmSoft" transform="rotate(120)"/>
+      <use href="#v46ArmSoft" transform="rotate(180)"/>
+      <use href="#v46ArmSoft" transform="rotate(240)"/>
+      <use href="#v46ArmSoft" transform="rotate(300)"/>
+    </g>
+
+    <!-- Crisp dashed trace centerlines (glue / crayon / paper-strip guide) -->
+    <g stroke="#2A6D90" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="v46ArmCrisp">
+        <line x1="0" y1="-34" x2="0" y2="-186" stroke-dasharray="8 5"/>
+        <path d="M-40,-142 L0,-108 L40,-142"/>
+        <path d="M-32,-88 L0,-60 L32,-88"/>
+        <!-- Crystal diamond tip -->
+        <polygon points="0,-198 11,-184 0,-170 -11,-184" fill="#FFFFFF" stroke="#2A6D90" stroke-width="2.6"/>
+        <!-- Little Q-tip dot rings on branch ends -->
+        <circle cx="-40" cy="-142" r="6" fill="#FFFFFF" stroke="#5B93AE" stroke-width="2.2"/>
+        <circle cx="40" cy="-142" r="6" fill="#FFFFFF" stroke="#5B93AE" stroke-width="2.2"/>
+        <circle cx="-32" cy="-88" r="5" fill="#FFFFFF" stroke="#5B93AE" stroke-width="2"/>
+        <circle cx="32" cy="-88" r="5" fill="#FFFFFF" stroke="#5B93AE" stroke-width="2"/>
+      </g>
+      <use href="#v46ArmCrisp" transform="rotate(60)"/>
+      <use href="#v46ArmCrisp" transform="rotate(120)"/>
+      <use href="#v46ArmCrisp" transform="rotate(180)"/>
+      <use href="#v46ArmCrisp" transform="rotate(240)"/>
+      <use href="#v46ArmCrisp" transform="rotate(300)"/>
+    </g>
+
+    <!-- Crisp Center Hexagon (signature 6-sided ice crystal heart) -->
+    <polygon points="0,-36 31.2,-18 31.2,18 0,36 -31.2,18 -31.2,-18" fill="#FFFFFF" stroke="#246B8E" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9" fill="#EBF6FB" stroke="#5B93AE" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Two charming mini 6-arm crystals in corners (keeps visual balance, all 6-fold!) -->
+  <g transform="translate(64,66)" stroke="#7AA9C4" stroke-width="2.4" stroke-linecap="round">
+    <line x1="0" y1="-26" x2="0" y2="26"/>
+    <line x1="-22.5" y1="-13" x2="22.5" y2="13"/>
+    <line x1="-22.5" y1="13" x2="22.5" y2="-13"/>
+    <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#FFFFFF" stroke="#5B93AE" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(496,384)" stroke="#7AA9C4" stroke-width="2.4" stroke-linecap="round">
+    <line x1="0" y1="-26" x2="0" y2="26"/>
+    <line x1="-22.5" y1="-13" x2="22.5" y2="13"/>
+    <line x1="-22.5" y1="13" x2="22.5" y2="-13"/>
+    <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#FFFFFF" stroke="#5B93AE" stroke-width="1.8"/>
+  </g>
+  <g fill="#BBD8E6">
+    <circle cx="52" cy="390" r="4"/><circle cx="74" cy="404" r="3"/>
+    <circle cx="502" cy="60" r="4"/><circle cx="480" cy="46" r="3"/>
+  </g>
+</svg></div>
+          <div class="v42-mat-inline" style="background:#F3F9FC; border-color:#78B0CE; color:#1B5270;"><span class="en">Feels fuzzy like frost! Work over a tray.</span><span class="lang-sep"> · </span><span class="zh">干了像白霜毛茸茸！垫废纸好收。</span></div>
+          <div class="v28-discovery-card" style="border-color:#1E7E72; min-height:54px;">
+  <div class="v28-disc-top">
+    <span class="v28-disc-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M4,7 C4,5.9 4.9,5 6,5 L9.2,5 C9.4,3.6 10.6,2.6 12,2.6 C13.4,2.6 14.6,3.6 14.8,5 L18,5 C19.1,5 20,5.9 20,7 L20,10.2 C21.4,10.4 22.4,11.6 22.4,13 C22.4,14.4 21.4,15.6 20,15.8 L20,19 C20,20.1 19.1,21 18,21 L6,21 C4.9,21 4,20.1 4,19 Z" fill="#F9DF9F" stroke="#14304A" stroke-width="1.7" stroke-linejoin="round"/>
+</svg><span><span class="en">DISCOVERY CARD · CLUE 3/4</span><span class="lang-sep">·</span><span class="zh">我的发现卡 · 线索 3/4</span></span></span>
+    <span class="v28-disc-cut-hint"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4.5" cy="11.5" r="2"/><circle cx="11.5" cy="11.5" r="2"/><path d="M5.7 9.9L11.5 3M10.3 9.9L4.5 3"/></svg><span><span class="en">Optional cut &amp; keep</span><span class="lang-sep">·</span><span class="zh">可选剪下收藏</span></span></span>
+  </div>
+  <div class="v27-open-head">
+    <div style="display:flex; align-items:center; gap:7px;">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
+      <div class="bi v27-open-q"><span class="en">What does your snow crystal look like?</span><span class="zh">你的六角雪晶还像什么？</span></div>
+    </div>
+    <div class="v27-tri-icons" aria-label="Draw, write, or tell">
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2-7.5 7.5-3 1 1-3 7.5-7.5z"/></svg>
+    <span class="en">Draw</span><span class="zh">画</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3.2-10h1.6L11 13M4.3 9.5h5.4"/></svg>
+    <span class="en">Write</span><span class="zh">写</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11v6.5h-5l-3 2.5V11h-3z"/></svg>
+    <span class="en">Tell</span><span class="zh">爸妈记</span>
+  </span>
+</div>
+  </div>
+</div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Clue 3 · Mist, Frost &amp; Snow</span><span class="lang-sep">·</span><span class="zh">线索 3 · 白雾、白霜与飘雪</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">03</span></span>
+        </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet v22-extra" id="pk03-bonus" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:8px 12px 6px;">
+        <div class="v22-banner" style="padding:8px 14px;">
+          <div>
+            <div class="v42-kicker-light"><span class="en">Optional Weekend Extra</span><span class="lang-sep">·</span><span class="zh">周末有空再玩 · 选玩彩蛋</span></div>
+            <div class="bi" style="font-size:19.5px; font-weight:800; color:#FFFFFF; margin-top:1px;"><span class="en">Frost Can Race!</span><span class="zh">白霜比赛：谁先长毛？</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">WEEKEND EXTRA</span><span class="lang-sep">·</span><span class="zh">周末选玩</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:6px; gap:6px;">
+          <div class="v22-guess-box" style="padding:6px 10px; gap:5px;">
+            <div class="bi" style="font-size:13.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Which can grows frost first?</span><span class="zh">哪个罐先结出白霜？</span></div>
+            <div class="v42-choice-row-2">
+              <div class="v22-choice-box" style="padding:5px 10px;"><span class="v22-circle"></span><div class="bi" style="font-size:13px; font-weight:800; color:var(--pb-navy);"><span class="en">Can A · Ice only</span><span class="zh">A 罐 · 只放冰</span></div></div>
+              <div class="v22-choice-box" style="padding:5px 10px;"><span class="v22-circle"></span><div class="bi" style="font-size:13px; font-weight:800; color:var(--pb-navy);"><span class="en">Can B · Ice + Salt</span><span class="zh">B 罐 · 冰 + 盐</span></div></div>
+            </div>
+          </div>
+          <div class="v22-hero-art">
+            <img src="assets/v41-pk03-two-cans-frost.jpg" alt="Two metal cans: plain ice vs salted ice frost with towel" style="height:170px; object-position:center 45%;">
+            <div class="v22-art-labels" style="padding:4px 8px;">
+              <span class="v22-lbl-cool" style="font-size:13px;"><span class="en">Can A · Ice only</span><span class="lang-sep">·</span><span class="zh">A 罐 · 只放冰</span></span>
+              <span class="v22-lbl-cool" style="font-size:13px; background:#EEF6FA; border-color:#78B0CE;"><span class="en">Can B · Fuzzy Frost!</span><span class="lang-sep">·</span><span class="zh">B 罐 · 毛茸茸白霜！</span></span>
+            </div>
+          </div>
+          <div class="v42-mat-inline"><span class="en">2 metal cans</span><span class="lang-sep"> / </span><span class="zh">2 个金属罐</span> · <span class="en">Ice cubes</span><span class="lang-sep"> / </span><span class="zh">冰块</span> · <span class="en">3 spoons salt</span><span class="lang-sep"> / </span><span class="zh">食盐 3 勺</span> · <span class="en">2 towels</span><span class="lang-sep"> / </span><span class="zh">2 条毛巾</span></div>
+          <div class="v42-steps-grid-3"><div class="v42-mini-step"><span class="v42-step-dot plum">1</span><div style="flex:1;"><div class="bi" style="font-size:13px; color:var(--pb-navy); line-height:1.28; font-weight:700;"><span class="en">Can A: ice. Can B: ice + salt.</span><span class="zh">A 罐装冰，B 罐装冰加盐。</span></div></div></div><div class="v42-mini-step"><span class="v42-step-dot plum">2</span><div style="flex:1;"><div class="bi" style="font-size:13px; color:var(--pb-navy); line-height:1.28; font-weight:700;"><span class="en">Wrap towels. Wait 2 mins!</span><span class="zh">包上毛巾，等两分钟！</span></div><div class="v42-safety-inline"><div class="bi"><span class="en">Hold with towel, icy cold!</span><span class="zh">隔毛巾拿，小心冻手！</span></div></div></div></div><div class="v42-mini-step"><span class="v42-step-dot plum">3</span><div style="flex:1;"><div class="bi" style="font-size:13px; color:var(--pb-navy); line-height:1.28; font-weight:700;"><span class="en">Touch soft frost vs hard ice.</span><span class="zh">轻摸外壁软霜和罐里硬冰。</span></div></div></div></div>
+          <div class="v42-reveal-bar"><div class="bi" style="font-size:13px; color:var(--pb-navy); font-weight:700; line-height:1.32;"><span class="en">Salt makes Can B super cold! Invisible water vapor freezes into fuzzy frost on the outside.</span><span class="zh">加盐让 B 罐超级冷，看不见的水汽直接在罐壁冻出毛茸茸白霜！</span></div></div>
+          <div class="v44-touch-grid">
+            <div class="v44-touch-col soft">
+              <div class="bi" style="font-size:13px; font-weight:800; color:#1B5270;"><span class="en">Fuzzy frost feels like:</span><span class="zh">软白霜摸着像：</span></div>
+              <div class="v44-touch-opts"><div class="v44-touch-card"><img src="assets/v44-touch-cotton.jpg" alt="Cotton"><div class="v44-touch-lbl"><div class="bi"><span class="en">Cotton</span><span class="zh">棉花</span></div></div></div><div class="v44-touch-card"><img src="assets/v44-touch-catfur.jpg" alt="Kitten"><div class="v44-touch-lbl"><div class="bi"><span class="en">Kitten</span><span class="zh">猫毛</span></div></div></div><div class="v44-touch-card"><img src="assets/v44-touch-snowball.jpg" alt="Snowball"><div class="v44-touch-lbl"><div class="bi"><span class="en">Snowball</span><span class="zh">雪球</span></div></div></div></div>
+            </div>
+            <div class="v44-touch-col hard">
+              <div class="bi" style="font-size:13px; font-weight:800; color:#653554;"><span class="en">Hard ice feels like:</span><span class="zh">硬冰块摸着像：</span></div>
+              <div class="v44-touch-opts"><div class="v44-touch-card"><img src="assets/v44-touch-glass.jpg" alt="Glass"><div class="v44-touch-lbl"><div class="bi"><span class="en">Glass</span><span class="zh">玻璃</span></div></div></div><div class="v44-touch-card"><img src="assets/v44-touch-pebble.jpg" alt="Pebble"><div class="v44-touch-lbl"><div class="bi"><span class="en">Pebble</span><span class="zh">小石子</span></div></div></div><div class="v44-touch-card"><img src="assets/v44-touch-woodblock.jpg" alt="Block"><div class="v44-touch-lbl"><div class="bi"><span class="en">Block</span><span class="zh">木积木</span></div></div></div></div>
+            </div>
+          </div>
+          <div class="v28-discovery-card" style="border-color:#7A4667; min-height:52px;">
+  <div class="v28-disc-top">
+    <span class="v28-disc-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M4,7 C4,5.9 4.9,5 6,5 L9.2,5 C9.4,3.6 10.6,2.6 12,2.6 C13.4,2.6 14.6,3.6 14.8,5 L18,5 C19.1,5 20,5.9 20,7 L20,10.2 C21.4,10.4 22.4,11.6 22.4,13 C22.4,14.4 21.4,15.6 20,15.8 L20,19 C20,20.1 19.1,21 18,21 L6,21 C4.9,21 4,20.1 4,19 Z" fill="#F9DF9F" stroke="#14304A" stroke-width="1.7" stroke-linejoin="round"/>
+</svg><span><span class="en">DISCOVERY CARD · CLUE 3/4</span><span class="lang-sep">·</span><span class="zh">我的发现卡 · 线索 3/4</span></span></span>
+    <span class="v28-disc-cut-hint"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4.5" cy="11.5" r="2"/><circle cx="11.5" cy="11.5" r="2"/><path d="M5.7 9.9L11.5 3M10.3 9.9L4.5 3"/></svg><span><span class="en">Optional cut &amp; keep</span><span class="lang-sep">·</span><span class="zh">可选剪下收藏</span></span></span>
+  </div>
+  <div class="v27-open-head">
+    <div style="display:flex; align-items:center; gap:7px;">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex-shrink:0;">
+  <path d="M12,20 L12,11" stroke="#1E7E72" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12,13 C7,13 5,9.5 5,6.5 C8.5,6.5 11.5,8.5 12,13 Z" fill="#B9DED6" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12,11 C16.5,11 19,8 19,5 C15.5,5 12.8,7 12,11 Z" fill="#E4F3F0" stroke="#1E7E72" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
+      <div class="bi v27-open-q"><span class="en">Soft frost reminds you of what?</span><span class="zh">软软的白霜还像什么？</span></div>
+    </div>
+    <div class="v27-tri-icons" aria-label="Draw, write, or tell">
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2-7.5 7.5-3 1 1-3 7.5-7.5z"/></svg>
+    <span class="en">Draw</span><span class="zh">画</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3.2-10h1.6L11 13M4.3 9.5h5.4"/></svg>
+    <span class="en">Write</span><span class="zh">写</span>
+  </span>
+  <span class="v27-tri-sep">·</span>
+  <span class="v27-tri-chip">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11v6.5h-5l-3 2.5V11h-3z"/></svg>
+    <span class="en">Tell</span><span class="zh">爸妈记</span>
+  </span>
+</div>
+  </div>
+</div>
+        </div>
+        <footer class="pb-footer">
+          <span><span class="en">Clue 3 · Weekend Extra</span><span class="lang-sep">·</span><span class="zh">线索 3 · 周末选玩</span></span>
+          <span class="pb-footer-right"><span class="pb-page-badge">04</span></span>
+        </footer>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const wbPageRule = document.createElement('style');
+    wbPageRule.textContent = '@page { size: A4; margin: 0; }';
+    document.head.appendChild(wbPageRule);
+    function wbSetSize(size, btn) {
+      document.body.classList.remove('size-letter', 'size-a4');
+      document.body.classList.add('size-' + size);
+      wbPageRule.textContent = size === 'a4' ? '@page { size: A4; margin: 0; }' : '@page { size: letter; margin: 0; }';
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function wbSetLang(mode, btn) {
+      document.body.setAttribute('data-lang', mode);
+      if (btn) {
+        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+    function wbToggleInk(btn) { document.body.classList.toggle('ink-saver'); btn.classList.toggle('active'); }
+    function wbToggleBW(btn) { document.body.classList.toggle('preview-bw'); btn.classList.toggle('active'); }
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      const qLang = qs.get('lang');
+      if (qLang && ['ZH_Only', 'EN_Only', 'Bilingual_EN_ZH'].includes(qLang)) {
+        document.body.setAttribute('data-lang', qLang);
+      }
+      if (qs.get('size') === 'letter') {
+        document.body.classList.remove('size-a4');
+        document.body.classList.add('size-letter');
+        wbPageRule.textContent = '@page { size: letter; margin: 0; }';
+      }
+    })();
+  </script>
+</body>
+</html>
