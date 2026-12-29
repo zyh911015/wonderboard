@@ -24,6 +24,56 @@
 !/packs/weather-seasons-k/render/photo-manifest.json
 !/packs/weather-seasons-k/render/assets
 
+# planets-space-pk v3.6 课包渲染页（发布到 GitHub Pages）
+!/packs/planets-space-pk
+/packs/planets-space-pk/*
+!/packs/planets-space-pk/render
+/packs/planets-space-pk/render/*
+!/packs/planets-space-pk/render/planets-space-pk-hub-v3.6.html
+!/packs/planets-space-pk/render/planets-space-pk-01-bigsmall-v3.6.html
+!/packs/planets-space-pk/render/planets-space-pk-02-saturnring-v3.6.html
+!/packs/planets-space-pk/render/planets-space-pk-03-marstrip-v3.6.html
+!/packs/planets-space-pk/render/planets-space-pk-finale-book-v3.6.html
+!/packs/planets-space-pk/render/photo-manifest.json
+!/packs/planets-space-pk/render/assets
+/packs/planets-space-pk/render/assets/*
+!/packs/planets-space-pk/render/assets/finale-thomas-bedtime.jpg
+!/packs/planets-space-pk/render/assets/photo-mars-rover-nasa.jpg
+!/packs/planets-space-pk/render/assets/photo-mars-surface-nasa.jpg
+!/packs/planets-space-pk/render/assets/pk01-card-fluff.jpg
+!/packs/planets-space-pk/render/assets/pk01-card-hard.jpg
+!/packs/planets-space-pk/render/assets/pk02-card-scatter.jpg
+!/packs/planets-space-pk/render/assets/pk02-card-solid.jpg
+!/packs/planets-space-pk/render/assets/pk02-saturn-ring-closeup.jpg
+!/packs/planets-space-pk/render/assets/pk03-flashlight-warmcool.jpg
+!/packs/planets-space-pk/render/assets/pk03-mars-surface-find.jpg
+!/packs/planets-space-pk/render/assets/pk03-not-fish.jpg
+!/packs/planets-space-pk/render/assets/pk03-not-puddle.jpg
+!/packs/planets-space-pk/render/assets/pk03-not-tree.jpg
+!/packs/planets-space-pk/render/assets/v3-finale-earth-just-right.jpg
+!/packs/planets-space-pk/render/assets/v31-finale-cover.jpg
+!/packs/planets-space-pk/render/assets/v31-hub-cover.jpg
+!/packs/planets-space-pk/render/assets/v31-hub-rocket-liftoff.jpg
+!/packs/planets-space-pk/render/assets/v31-hub-setoff.jpg
+!/packs/planets-space-pk/render/assets/v31-need-ground.jpg
+!/packs/planets-space-pk/render/assets/v31-need-warm.jpg
+!/packs/planets-space-pk/render/assets/v31-need-watertree.jpg
+!/packs/planets-space-pk/render/assets/v32-venus-blanket-bonus.jpg
+!/packs/planets-space-pk/render/assets/v33-home-mirror.jpg
+!/packs/planets-space-pk/render/assets/v33-hub-solar-family.jpg
+!/packs/planets-space-pk/render/assets/v34-mars-cold-dry-conclusion.jpg
+!/packs/planets-space-pk/render/assets/v35-step-s3-close.jpg
+!/packs/planets-space-pk/render/assets/v35-step-s3-far.jpg
+
+# 共享明星素材库（被 planets-space-pk 引用）
+!/assets
+/assets/*
+!/assets/library
+/assets/library/*
+!/assets/library/images
+/assets/library/images/*
+!/assets/library/images/planets-size-lineup.jpg
+
 # 课包页面依赖的样式表
 !/design-system
 /design-system/*

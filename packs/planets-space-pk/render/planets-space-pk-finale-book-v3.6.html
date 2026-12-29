@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderBoard · Home Again, Earth Is Just Right! / 回家啦，地球刚刚好！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../design-system/v1/theme.css">
+
+  <style>
+    .wb-nav-link {
+      display:inline-flex; align-items:center; gap:3px; padding:4px 10px; border-radius:999px;
+      color:#E8EDF3; text-decoration:none; font-size:11.5px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.20); background:rgba(255,255,255,0.06); white-space:nowrap;
+    }
+    .wb-nav-link:hover { background:rgba(249,223,159,0.18); color:#F9DF9F; }
+    .wb-nav-link.active { background:#E8B341; color:#1E242B; border-color:#F9DF9F; font-weight:800; }
+    .v42-find-pill {
+      background:var(--wb-terracotta); color:#FFFFFF; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+    .v44-clue-ribbon {
+      display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; letter-spacing:0.04em; color:#FFF7DC;
+      background:rgba(20,48,74,0.28); border:1px solid rgba(249,223,159,0.55);
+      border-radius:999px; padding:2.5px 9px; margin-bottom:2px;
+    }
+    [data-audience="storybook"] .sp-sec .bi > .zh,
+    [data-audience="storybook"] .pb-find-bar .bi > .zh { font-size: max(0.88em, 13px) !important; }
+    .sp-story-stage {
+      flex: 1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:#FAF7F1; border-radius:14px; overflow:hidden; min-height:0;
+    }
+    .sp-story-stage img { width:100%; height:100%; max-height:465px; object-fit:contain; display:block; border-radius:12px; }
+    .sp-story-stage.cover-fit img { object-fit:cover; max-height:475px; }
+    .v46-parent-block {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:14px;
+      padding:12px 15px; display:flex; flex-direction:column; gap:7px;
+    }
+    .v46-parent-block.chat { border-left:5px solid var(--aud-parent-main); }
+    .v46-sec-label {
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      letter-spacing:0.04em; color:var(--aud-parent-main); text-transform:uppercase;
+    }
+    .v46-prompt-row {
+      background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px;
+      padding:7px 11px; font-size:12.5px; color:var(--pb-navy); line-height:1.45;
+    }
+    .v46-parent-vignettes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .v46-vignette {
+      border-radius:12px; overflow:hidden; border:1.5px solid var(--aud-parent-border); background:#FAF7F1;
+      display:flex; flex-direction:column;
+    }
+    .v46-vignette img { width:100%; height:112px; object-fit:cover; display:block; }
+    .v46-vignette-cap { font-size:11.5px; font-weight:700; color:var(--aud-parent-ink); text-align:center; padding:4px; }
+    .sp-stop-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+    .sp-stop-card {
+      background:#FAF7F1; border:1.5px solid var(--aud-parent-border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .sp-stop-card img { width:100%; height:94px; object-fit:cover; display:block; }
+    .sp-stop-card-body { padding:7px 9px; display:flex; flex-direction:column; gap:3px; }
+    .sp-circle-ring {
+      width:26px; height:26px; border-radius:50%; border:2.6px solid var(--wb-terracotta);
+      background:#FFFFFF; flex-shrink:0; display:inline-block;
+    }
+    .sp-choice-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:16px;
+      padding:12px; display:flex; flex-direction:column; align-items:center; gap:9px;
+    }
+    .sp-choice-card img { width:100%; height:190px; object-fit:contain; background:#FAF7F1; border-radius:10px; display:block; }
+    .v42-mini-step {
+      background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:13px;
+      padding:11px 12px; display:flex; align-items:flex-start; gap:8px;
+    }
+    .v42-step-dot {
+      width:24px; height:24px; border-radius:50%; background:var(--wb-terracotta); color:#FFF;
+      font-family:var(--font-mono); font-size:13px; font-weight:800;
+      display:inline-grid; place-items:center; flex-shrink:0;
+    }
+    .v42-step-dot.plum { background:#7A4667; }
+    .sp-safety-bar {
+      background:#FFF3F2; border:1.5px solid #F2B8B5; border-radius:11px;
+      padding:8px 13px; font-size:13.5px; font-weight:700; color:#9E1F14; line-height:1.4;
+    }
+    .sp-nasa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .sp-nasa-card {
+      background:#161C24; border-radius:14px; overflow:hidden; border:2px solid #2A3441;
+      display:flex; flex-direction:column;
+    }
+    .sp-nasa-card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .sp-nasa-cap { padding:8px 11px; background:#1E242B; color:#FFFFFF; }
+    .sp-nasa-credit { font-family:var(--font-mono); font-size:11px; color:#F9DF9F; margin-top:2px; }
+    .sp-not-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+    .sp-not-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:14px;
+      padding:9px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    }
+    .sp-not-card img { width:100%; height:104px; object-fit:contain; background:#FAF7F1; border-radius:8px; display:block; }
+    .sp-reveal-bar {
+      background:#FFF9EB; border:1.5px solid var(--wb-ochre); border-radius:12px;
+      padding:10px 14px; font-size:14px; font-weight:700; color:var(--pb-navy); line-height:1.45;
+    }
+    .sp-keepsake-frame {
+      flex:1; min-height:440px; border:2.4px dashed #C7B99D; border-radius:18px; background:#FFFFFF;
+      position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+      padding:18px;
+    }
+  </style>
+
+</head>
+<body class="size-letter" data-lang="Bilingual_EN_ZH">
+  <header class="wb-toolbar no-print">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong style="color:#F9DF9F; font-size:13px;">WonderBoard · Space v3.6</strong>
+      <nav style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;"><a class="wb-nav-link" href="planets-space-pk-hub-v3.6.html"><span class="en">Part 1 · Storybook</span><span class="lang-sep">·</span><span class="zh">上集 · 开篇绘本</span></a><a class="wb-nav-link" href="planets-space-pk-01-bigsmall-v3.6.html"><span class="en">Stop 1 · Jupiter &amp; Ground</span><span class="lang-sep">·</span><span class="zh">第 1 站 · 能站稳</span></a><a class="wb-nav-link" href="planets-space-pk-02-saturnring-v3.6.html"><span class="en">Stop 2 · Saturn</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 土星环</span></a><a class="wb-nav-link" href="planets-space-pk-03-marstrip-v3.6.html"><span class="en">Stop 3 · Mars</span><span class="lang-sep">·</span><span class="zh">第 3 站 · 红火星</span></a><a class="wb-nav-link active" href="planets-space-pk-finale-book-v3.6.html"><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></a></nav>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <div class="wb-btn-group">
+        <button class=" active" onclick="wbSetLang('Bilingual_EN_ZH', this)">EN+ZH</button>
+        <button class="" onclick="wbSetLang('EN_Only', this)">EN</button>
+        <button class="" onclick="wbSetLang('ZH_Only', this)">ZH</button>
+      </div>
+      <div class="wb-btn-group">
+        <button class="active" onclick="wbSetSize('letter', this)">Letter</button>
+        <button onclick="wbSetSize('a4', this)">A4</button>
+      </div>
+      <button class="wb-btn" onclick="wbToggleInk(this)">Ink</button>
+      <button class="wb-btn" onclick="wbToggleBW(this)">B&amp;W</button>
+      <button class="wb-btn primary" onclick="window.print()">Print</button>
+    </div>
+  </header>
+  <main class="wb-canvas">
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-parent" data-audience="parent">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#F9DF9F; font-weight:700;"><span class="en">PART 2 · COMPLETE READ-ALOUD STORYBOOK</span><span class="lang-sep">·</span><span class="zh">下集 · 完整可反复朗读的科普绘本</span></div>
+            <div class="bi" style="font-size:19.5px; font-weight:800; color:#FFFFFF; margin-top:2px;"><span class="en">Part 2 · Storybook &amp; Bedtime Sharing</span><span class="zh">下集 · 科普绘本装订与睡前分享</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">GROWN-UPS · 30s</span><span class="lang-sep">·</span><span class="zh">家长 · 30 秒</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:12px; gap:12px;"><div class="v46-parent-block">
+          <div class="v46-sec-label"><span class="en">1. 3-HOLE BINDER READY</span><span class="lang-sep">·</span><span class="zh">1. 左侧打 3 孔入活页夹</span></div>
+          <ul style="margin:3px 0 0 18px; font-size:12.5px; color:var(--pb-navy); line-height:1.55;"><li><span class="en">1. Every page has a 3-hole punch margin on the left—punch 3 holes and clip into a binder!</span><span class="lang-sep"> / </span><span class="zh">1. 每页左侧已预留 3 孔装订安全边，直接打 3 个洞放进活页夹即可！</span></li><li><span class="en">2. Bring Bruce’s 3 discovery cards and Thomas to bedtime.</span><span class="lang-sep"> / </span><span class="zh">2. 睡前带上阿布的 3 张发现卡和托马斯小火车。</span></li></ul>
+          <div style="background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px; padding:6px;"><svg viewBox="0 0 380 76" width="100%" height="68" aria-hidden="true">
+      <rect x="24" y="8" width="96" height="60" rx="6" fill="#FAF7F1" stroke="#1E242B" stroke-width="2"/>
+      <line x1="42" y1="8" x2="42" y2="68" stroke="#2D6A4F" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="33" cy="20" r="3.6" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.8"/>
+      <circle cx="33" cy="38" r="3.6" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.8"/>
+      <circle cx="33" cy="56" r="3.6" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.8"/>
+      <text x="142" y="45" font-size="22" font-weight="800" fill="#2D6A4F">→</text>
+      <rect x="184" y="8" width="116" height="60" rx="8" fill="#FFF7DF" stroke="#1E242B" stroke-width="2"/>
+      <rect x="184" y="8" width="22" height="60" rx="4" fill="#2D6A4F"/>
+      <circle cx="195" cy="20" r="3.6" fill="#FFFFFF"/><circle cx="195" cy="38" r="3.6" fill="#FFFFFF"/><circle cx="195" cy="56" r="3.6" fill="#FFFFFF"/>
+      <circle cx="252" cy="38" r="15" fill="#6AA86D" stroke="#1E242B" stroke-width="2"/>
+      <path d="M244 38 L249.5 43.5 L260 32" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+        </div><div class="v46-parent-block chat">
+      <div class="v46-sec-label"><span class="en">2. SAY THIS (WAIT 3–5s · NO QUIZ)</span><span class="lang-sep">·</span><span class="zh">2. 可以这样聊（问完等 3–5 秒 · 别考问）</span></div>
+      <div class="v46-prompt-row"><div class="bi"><span class="en">Read pages he already explored together and let him chime in; read unplayed pages simply as a cozy story.</span><span class="zh">玩过的站让阿布抢着接话；没玩的页直接当睡前故事念。</span></div></div><div class="v46-prompt-row"><div class="bi"><span class="en">Bedtime Sharing: Let Bruce hold Thomas and tell Mom why Earth is the coziest home! Pause on the wonder questions—no need to rush an answer.</span><span class="zh">睡前小分享：让阿布抱托马斯讲给妈妈听「为什么还是地球最好」。遇到开放问句时慢慢聊，不必急着给标准答案。</span></div></div>
+    </div><div class="v22-echo-card" style="padding:10px 14px;"><div class="bi" style="font-size:12.2px; color:var(--aud-parent-ink); line-height:1.45;"><span class="en">Next Wonder Seed: The last page leaves a real space mystery—the planet closest to the Sun isn’t even the hottest! Save the answer for when he grows bigger.</span><span class="zh">留给未来的种子：末页埋了一颗真实太空谜题——离太阳最近的星球竟然不是最热的！留给长大后一起查。</span></div></div></div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Grown-up 30s</span><span class="lang-sep">·</span><span class="zh">下集 · 家长 30 秒</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">01</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b1" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">PART 2 · STORYBOOK · COVER</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本 · 封面</span></div>
+              
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Home Again, Earth Is Just Right!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">回家啦，地球刚刚好！</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Thomas flew across the starry sky in his little rocket. Where did he find a cozy home?</span><span class="zh">托马斯坐着小火箭飞过星海，最后在哪里找到了最舒服的家？</span></div>
+          </div>
+          <div class="sp-story-stage"><img src="assets/v31-finale-cover.jpg" alt="Home Again, Earth Is Just Right!" style="width:100%;"></div>
+          <div class="pb-find-bar sp-sec" style="padding:10px 16px; justify-content:center; border-style:dashed;"><div class="bi" style="font-size:15px; font-weight:800; color:var(--pb-navy);"><span class="en">Space Explorer: Bruce</span><span class="zh">小探险家：阿布 Bruce</span></div></div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">02</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b2" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">STOP 1 · BIG &amp; SMALL</span><span class="lang-sep">·</span><span class="zh">第一站 · 有大有小</span></div>
+              <span class="v28-science-badge"><span class="en">rocky planet · gas planet</span><span class="lang-sep">·</span><span class="zh">石头星球 · 气星球</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">No Floor on Giant Gas Planets!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">大气星球软绵绵，没有地板！</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Planets come tiny like grapes and giant like melons. Huge gas planets are soft like bubbles—Thomas’s wheels need a solid rocky planet!</span><span class="zh">行星像水果排排坐，有大有小。巨大的气星球软绵绵没地板，托马斯的轮子得找硬石头星球才能稳稳停住！</span></div>
+          </div>
+          <div class="sp-story-stage"><img src="../../../assets/library/images/planets-size-lineup.jpg" alt="No Floor on Giant Gas Planets!" style="width:100%;"></div>
+                  <div class="pb-find-bar sp-sec" style="padding:8px 14px; display:flex; align-items:center; gap:10px;">
+          <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+          <div class="bi" style="font-size:14.5px; color:var(--pb-navy); font-weight:700;"><span class="en">Point to 2 huge gas planets and the little rocket!</span><span class="zh">指一指 2 颗大气星球和小火箭！</span></div>
+        </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">03</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b3" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">STOP 2 · SATURN’S RING</span><span class="lang-sep">·</span><span class="zh">第二站 · 土星大环</span></div>
+              <span class="v28-science-badge"><span class="en">Saturn · ring</span><span class="lang-sep">·</span><span class="zh">土星 · 土星环</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Saturn’s Ring Scatters!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">土星的大环踩不住！</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Saturn’s shiny ring looks like a track, but it is made of flying ice and rock bits. One tap and it scatters—no place to pitch a tent!</span><span class="zh">土星的环亮闪闪，其实像一圈绕飞的碎冰呼啦圈。一碰就散开，搭不了帐篷！</span></div>
+          </div>
+          <div class="sp-story-stage"><img src="assets/pk02-saturn-ring-closeup.jpg" alt="Saturn’s Ring Scatters!" style="width:100%;"></div>
+                  <div class="pb-find-bar sp-sec" style="padding:8px 14px; display:flex; align-items:center; gap:10px;">
+          <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+          <div class="bi" style="font-size:14.5px; color:var(--pb-navy); font-weight:700;"><span class="en">Count 5 pale-blue ice chunks floating in the ring!</span><span class="zh">数一数环里飞着的 5 块淡蓝小冰块！</span></div>
+        </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">04</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b4" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">STOP 3 · RED MARS</span><span class="lang-sep">·</span><span class="zh">第三站 · 红色火星</span></div>
+              <span class="v28-science-badge"><span class="en">Mars · rover · sunlight</span><span class="lang-sep">·</span><span class="zh">火星 · 火星车 · 阳光</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Chilly, Dusty Red Mars</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">红红冷冷的大火星</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Mars has firm rocky ground where Thomas can roll! But it is far from sunlight and chilly, with only red rocks and craters—no streams, no trees, and no playground. Only robot rovers visit so far!</span><span class="zh">火星有硬硬的石头地，托马斯本来可以开上去啦！可是它比地球离太阳远、好冷好冷，到处只有红石头和环形山，没有小溪、大树，也没有公园和 playground。现在只有机器人火星车去探路！</span></div>
+          </div>
+          <div class="sp-story-stage"><img src="assets/pk03-mars-surface-find.jpg" alt="Chilly, Dusty Red Mars" style="width:100%;"></div>
+                  <div class="pb-find-bar sp-sec" style="padding:8px 14px; display:flex; align-items:center; gap:10px;">
+          <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+          <div class="bi" style="font-size:14.5px; color:var(--pb-navy); font-weight:700;"><span class="en">Spot the 6-wheeled Mars rover and 3 dusty craters!</span><span class="zh">找到 6 轮火星车和 3 个环形山坑！</span></div>
+        </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">05</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b5" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">HOME AT LAST</span><span class="lang-sep">·</span><span class="zh">回到地球</span></div>
+              <span class="v28-science-badge"><span class="en">Earth · Just Right</span><span class="lang-sep">·</span><span class="zh">地球 · 刚刚好</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Chugga-Zoom, Home to Earth!</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">呜呜飞回家，地球刚刚好！</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Gas planets like Jupiter have no floor, Saturn’s ring scatters, and Mars is chilly with no water or trees. Only Earth has all three—firm ground, warm sunshine, and water with trees. Earth is just right!</span><span class="zh">像木星这样的气星球没地板，土星环踩不住，火星又冷又没水没树。只有地球三样全有——能跑的硬地、暖暖的阳光、还有水和树。回家啦，地球刚刚好！</span></div>
+          </div>
+          <div class="sp-story-stage"><img src="assets/v3-finale-earth-just-right.jpg" alt="Chugga-Zoom, Home to Earth!" style="width:100%;"></div>
+                  <div class="pb-find-bar sp-sec" style="padding:8px 14px; display:flex; align-items:center; gap:10px;">
+          <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+          <div class="bi" style="font-size:14.5px; color:var(--pb-navy); font-weight:700;"><span class="en">Spot 1 big green tree, 1 blue stream, and 1 warm sun!</span><span class="zh">找到 1 棵大绿树、1 条蓝小溪和 1 个暖太阳！</span></div>
+        </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">06</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-storybook-b6" data-audience="storybook">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="pb-story-beat" style="padding:4px 4px 2px; gap:10px; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="pb-story-kicker" style="font-size:12px;"><span class="en">BEDTIME STORY</span><span class="lang-sep">·</span><span class="zh">睡前悄悄话</span></div>
+              <span class="v28-science-badge"><span class="en">Next Space Mystery</span><span class="lang-sep">·</span><span class="zh">下一颗太空小问号</span></span>
+            </div>
+            <div class="pb-story-headline bi">
+              <span class="en" style="font-size:23px;">Goodnight, Space Explorer</span>
+              <span class="zh" style="font-size:22px; font-weight:800;">晚安，小小太空探险家</span>
+            </div>
+            <div class="bi v28-payoff-story-text" style="font-size:16.5px; line-height:1.42;"><span class="en">Back in his Bay Area bed, Bruce hugged Thomas and told Mom why Earth is the best home of all—and smiled about Venus’s cozy cloud blanket! Next time, let’s visit another planet together.</span><span class="zh">回到湾区暖被窝，阿布抱着托马斯，开心地把为什么还是地球最好讲给妈妈听，还记着裹厚云被子的金星小惊喜。下次，我们再一起去看看别的星球！</span></div>
+          </div>
+          <div class="sp-story-stage cover-fit"><img src="assets/finale-thomas-bedtime.jpg" alt="Goodnight, Space Explorer" style="width:100%;"></div>
+                  <div class="pb-find-bar sp-sec" style="padding:8px 14px; display:flex; align-items:center; gap:10px;">
+          <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">找一找</span></span>
+          <div class="bi" style="font-size:14.5px; color:var(--pb-navy); font-weight:700;"><span class="en">Spot Thomas tucked right beside Bruce and the open space book!</span><span class="zh">找一找阿布怀里的托马斯和床上的太空绘本！</span></div>
+        </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">07</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pf-backcover-optional" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:10px 14px 8px;">
+        <div class="v22-banner">
+          <div>
+            <div class="bi" style="font-size:20px; font-weight:800; color:#FFFFFF;"><span class="en">Thomas’s Space Keepsake Corner</span><span class="zh">托马斯的太空发现卡收藏角</span></div>
+            <div class="bi" style="font-size:13px; color:rgba(255,255,255,0.95); margin-top:1px;"><span class="en">Optional — looks great blank too!</span><span class="zh">可选收藏位，空着也好看！</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">OPTIONAL KEEPSAKE</span><span class="lang-sep">·</span><span class="zh">可选收藏角</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:12px; gap:10px; flex:1; display:flex;">
+          <div class="sp-keepsake-frame">
+            <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div class="bi" style="font-size:14px; font-weight:800; color:var(--pb-navy);"><span class="en">Paste your 3 Discovery Cards here, or draw a dream planet!</span><span class="zh">贴上 3 张发现卡，或画一颗你给托马斯建的新星球！</span></div>
+              <div class="v27-tri-icons">
+                <span class="v27-tri-chip"><span class="en">Paste</span><span class="zh">贴</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Draw</span><span class="zh">画</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Tell</span><span class="zh">讲</span></span>
+              </div>
+            </div>
+            <div style="font-size:22px; color:#DFD3BC; letter-spacing:18px;" aria-hidden="true">✦ ✦ ✦</div>
+          </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Optional Back Cover · Keep Corner</span><span class="lang-sep">·</span><span class="zh">可选封底 · 发现卡收藏角</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">08</span></span>
+      </footer>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const wbPageRule = document.createElement('style');
+    wbPageRule.id = 'wb-page-size-style';
+    wbPageRule.textContent = '@page { size: letter; margin: 0; }';
+    document.head.appendChild(wbPageRule);
+    function wbSetSize(size, btn) {
+      document.body.classList.remove('size-letter', 'size-a4');
+      document.body.classList.add('size-' + size);
+      wbPageRule.textContent = size === 'a4' ? '@page { size: A4; margin: 0; }' : '@page { size: letter; margin: 0; }';
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbSetLang(mode, btn) {
+      document.body.setAttribute('data-lang', mode);
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbToggleInk(btn) { document.body.classList.toggle('ink-saver'); btn.classList.toggle('active'); }
+    function wbToggleBW(btn) { document.body.classList.toggle('preview-bw'); btn.classList.toggle('active'); }
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const qLang = p.get('lang');
+      if (qLang && ['ZH_Only', 'EN_Only', 'Bilingual_EN_ZH'].includes(qLang)) document.body.setAttribute('data-lang', qLang);
+      if (p.get('size') === 'a4') wbSetSize('a4', null);
+    })();
+  </script>
+</body>
+</html>

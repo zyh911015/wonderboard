@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderBoard · Stop 2 · Saturn’s Ring? / 第 2 站 · 土星环能搭帐篷吗？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../design-system/v1/theme.css">
+
+  <style>
+    .wb-nav-link {
+      display:inline-flex; align-items:center; gap:3px; padding:4px 10px; border-radius:999px;
+      color:#E8EDF3; text-decoration:none; font-size:11.5px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.20); background:rgba(255,255,255,0.06); white-space:nowrap;
+    }
+    .wb-nav-link:hover { background:rgba(249,223,159,0.18); color:#F9DF9F; }
+    .wb-nav-link.active { background:#E8B341; color:#1E242B; border-color:#F9DF9F; font-weight:800; }
+    .v42-find-pill {
+      background:var(--wb-terracotta); color:#FFFFFF; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+    .v44-clue-ribbon {
+      display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; letter-spacing:0.04em; color:#FFF7DC;
+      background:rgba(20,48,74,0.28); border:1px solid rgba(249,223,159,0.55);
+      border-radius:999px; padding:2.5px 9px; margin-bottom:2px;
+    }
+    [data-audience="storybook"] .sp-sec .bi > .zh,
+    [data-audience="storybook"] .pb-find-bar .bi > .zh { font-size: max(0.88em, 13px) !important; }
+    .sp-story-stage {
+      flex: 1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:#FAF7F1; border-radius:14px; overflow:hidden; min-height:0;
+    }
+    .sp-story-stage img { width:100%; height:100%; max-height:465px; object-fit:contain; display:block; border-radius:12px; }
+    .sp-story-stage.cover-fit img { object-fit:cover; max-height:475px; }
+    .v46-parent-block {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:14px;
+      padding:12px 15px; display:flex; flex-direction:column; gap:7px;
+    }
+    .v46-parent-block.chat { border-left:5px solid var(--aud-parent-main); }
+    .v46-sec-label {
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      letter-spacing:0.04em; color:var(--aud-parent-main); text-transform:uppercase;
+    }
+    .v46-prompt-row {
+      background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px;
+      padding:7px 11px; font-size:12.5px; color:var(--pb-navy); line-height:1.45;
+    }
+    .v46-parent-vignettes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .v46-vignette {
+      border-radius:12px; overflow:hidden; border:1.5px solid var(--aud-parent-border); background:#FAF7F1;
+      display:flex; flex-direction:column;
+    }
+    .v46-vignette img { width:100%; height:112px; object-fit:cover; display:block; }
+    .v46-vignette-cap { font-size:11.5px; font-weight:700; color:var(--aud-parent-ink); text-align:center; padding:4px; }
+    .sp-stop-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+    .sp-stop-card {
+      background:#FAF7F1; border:1.5px solid var(--aud-parent-border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .sp-stop-card img { width:100%; height:94px; object-fit:cover; display:block; }
+    .sp-stop-card-body { padding:7px 9px; display:flex; flex-direction:column; gap:3px; }
+    .sp-circle-ring {
+      width:26px; height:26px; border-radius:50%; border:2.6px solid var(--wb-terracotta);
+      background:#FFFFFF; flex-shrink:0; display:inline-block;
+    }
+    .sp-choice-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:16px;
+      padding:12px; display:flex; flex-direction:column; align-items:center; gap:9px;
+    }
+    .sp-choice-card img { width:100%; height:190px; object-fit:contain; background:#FAF7F1; border-radius:10px; display:block; }
+    .v42-mini-step {
+      background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:13px;
+      padding:11px 12px; display:flex; align-items:flex-start; gap:8px;
+    }
+    .v42-step-dot {
+      width:24px; height:24px; border-radius:50%; background:var(--wb-terracotta); color:#FFF;
+      font-family:var(--font-mono); font-size:13px; font-weight:800;
+      display:inline-grid; place-items:center; flex-shrink:0;
+    }
+    .v42-step-dot.plum { background:#7A4667; }
+    .sp-safety-bar {
+      background:#FFF3F2; border:1.5px solid #F2B8B5; border-radius:11px;
+      padding:8px 13px; font-size:13.5px; font-weight:700; color:#9E1F14; line-height:1.4;
+    }
+    .sp-nasa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .sp-nasa-card {
+      background:#161C24; border-radius:14px; overflow:hidden; border:2px solid #2A3441;
+      display:flex; flex-direction:column;
+    }
+    .sp-nasa-card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .sp-nasa-cap { padding:8px 11px; background:#1E242B; color:#FFFFFF; }
+    .sp-nasa-credit { font-family:var(--font-mono); font-size:11px; color:#F9DF9F; margin-top:2px; }
+    .sp-not-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+    .sp-not-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:14px;
+      padding:9px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    }
+    .sp-not-card img { width:100%; height:104px; object-fit:contain; background:#FAF7F1; border-radius:8px; display:block; }
+    .sp-reveal-bar {
+      background:#FFF9EB; border:1.5px solid var(--wb-ochre); border-radius:12px;
+      padding:10px 14px; font-size:14px; font-weight:700; color:var(--pb-navy); line-height:1.45;
+    }
+    .sp-keepsake-frame {
+      flex:1; min-height:440px; border:2.4px dashed #C7B99D; border-radius:18px; background:#FFFFFF;
+      position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+      padding:18px;
+    }
+  </style>
+
+</head>
+<body class="size-letter" data-lang="Bilingual_EN_ZH">
+  <header class="wb-toolbar no-print">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong style="color:#F9DF9F; font-size:13px;">WonderBoard · Space v3.6</strong>
+      <nav style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;"><a class="wb-nav-link" href="planets-space-pk-hub-v3.6.html"><span class="en">Part 1 · Storybook</span><span class="lang-sep">·</span><span class="zh">上集 · 开篇绘本</span></a><a class="wb-nav-link" href="planets-space-pk-01-bigsmall-v3.6.html"><span class="en">Stop 1 · Jupiter &amp; Ground</span><span class="lang-sep">·</span><span class="zh">第 1 站 · 能站稳</span></a><a class="wb-nav-link active" href="planets-space-pk-02-saturnring-v3.6.html"><span class="en">Stop 2 · Saturn</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 土星环</span></a><a class="wb-nav-link" href="planets-space-pk-03-marstrip-v3.6.html"><span class="en">Stop 3 · Mars</span><span class="lang-sep">·</span><span class="zh">第 3 站 · 红火星</span></a><a class="wb-nav-link" href="planets-space-pk-finale-book-v3.6.html"><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></a></nav>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <div class="wb-btn-group">
+        <button class=" active" onclick="wbSetLang('Bilingual_EN_ZH', this)">EN+ZH</button>
+        <button class="" onclick="wbSetLang('EN_Only', this)">EN</button>
+        <button class="" onclick="wbSetLang('ZH_Only', this)">ZH</button>
+      </div>
+      <div class="wb-btn-group">
+        <button class="active" onclick="wbSetSize('letter', this)">Letter</button>
+        <button onclick="wbSetSize('a4', this)">A4</button>
+      </div>
+      <button class="wb-btn" onclick="wbToggleInk(this)">Ink</button>
+      <button class="wb-btn" onclick="wbToggleBW(this)">B&amp;W</button>
+      <button class="wb-btn primary" onclick="window.print()">Print</button>
+    </div>
+  </header>
+  <main class="wb-canvas">
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk02-parent" data-audience="parent">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#F9DF9F; font-weight:700;"><span class="en">STOP 2 OF 3 · ~10 MIN · SATURN’S RING</span><span class="lang-sep">·</span><span class="zh">第 2 / 3 站 · 约 10 分钟 · 土星大环</span></div>
+            <div class="bi" style="font-size:19.5px; font-weight:800; color:#FFFFFF; margin-top:2px;"><span class="en">Stop 2 · Saturn’s Ring? (Grown-up Note)</span><span class="zh">第 2 站 · 土星环能搭帐篷吗？（家长小抄）</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">GROWN-UPS · 30s</span><span class="lang-sep">·</span><span class="zh">家长 · 30 秒</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:12px; gap:12px;"><div class="v46-parent-block">
+          <div class="v46-sec-label"><span class="en">1. GRAB FROM HOME</span><span class="lang-sep">·</span><span class="zh">1. 随手拿什么</span></div>
+          <ul style="margin:3px 0 0 18px; font-size:12.5px; color:var(--pb-navy); line-height:1.55;"><li><span class="en">1 ball (Saturn) + ice bits OR pinched clay bits / paper scraps (the ring)</span><span class="lang-sep"> / </span><span class="zh">1 个球（当土星）+ 碎冰块，或掰碎的橡皮泥/小纸片（当环）</span></li></ul>
+          <div class="v46-parent-vignettes"><div class="v46-vignette"><img src="assets/pk02-card-solid.jpg" alt="Solid bridge?"><div class="v46-vignette-cap"><span class="en">Solid bridge?</span><span class="lang-sep">·</span><span class="zh">像实心桥吗？</span></div></div><div class="v46-vignette"><img src="assets/pk02-card-scatter.jpg" alt="Loose bits scatter!"><div class="v46-vignette-cap"><span class="en">Loose bits scatter!</span><span class="lang-sep">·</span><span class="zh">碎块一拨就散！</span></div></div></div>
+        </div><div class="v46-parent-block chat">
+      <div class="v46-sec-label"><span class="en">2. SAY THIS (WAIT 3–5s · NO QUIZ)</span><span class="lang-sep">·</span><span class="zh">2. 可以这样聊（问完等 3–5 秒 · 别考问）</span></div>
+      <div class="v46-prompt-row"><div class="bi"><span class="en">Before touching, wait 3–5 seconds: “Can Thomas pitch a tent on Saturn’s ring?”</span><span class="zh">动手前先等 3–5 秒：「托马斯能在土星环上搭帐篷吗？」</span></div></div><div class="v46-prompt-row"><div class="bi"><span class="en">Push the ring gently. It scatters! Saturn is a gas planet and its ring is loose ice and rock.</span><span class="zh">轻轻一拨就散开：土星是气星球没硬地，环也是碎冰小石头，踩不住。</span></div></div><div class="v46-prompt-row"><div class="bi"><span class="en">If he asks why they spin, smile: “Great question! Let’s save that for big-kid space books.”</span><span class="zh">娃问为什么会绕圈飞，笑一笑：「好问题，留给长大再查！」</span></div></div>
+    </div><div class="v22-echo-card" style="padding:10px 14px;"><div class="bi" style="font-size:12.2px; color:var(--aud-parent-ink); line-height:1.45;"><span class="en">Safety: Wrap real ice in a towel so fingers stay warm; keep small bits out of mouths. Tomorrow, look at a donut or hula hoop: one solid piece or many loose bits?</span><span class="zh">安全：真冰隔毛巾拿别冻手，碎块不入口。明天看到甜甜圈或呼啦圈，顺口聊聊是一整块还是好多块。</span></div></div></div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 2 · Grown-up 30s</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 家长 30 秒</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">01</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk02-kid-lab" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">STOP 2 OF 3 · SATURN RING?</span><span class="lang-sep">·</span><span class="zh">第 2 / 3 站 · 土星环能踩吗？</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">Can Thomas Camp on Saturn’s Ring?</span><span class="zh">托马斯能在土星环上搭帐篷吗？</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">HANDS-ON LAB</span><span class="lang-sep">·</span><span class="zh">动手小实验</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:16px; flex:1; display:flex; flex-direction:column;">
+          <div class="v22-guess-box" style="padding:13px 14px; gap:10px;">
+            <div class="bi" style="font-size:14.5px; font-weight:800; color:var(--pb-navy);"><span class="en">1. Guess first—then circle what your Saturn ring really did:</span><span class="zh">1. 先猜一猜，动手一拨后圈出土星环真正发生的事：</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;"><div class="sp-choice-card">
+          <img src="assets/pk02-card-solid.jpg" alt="Solid floor!">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="sp-circle-ring"></span>
+            <div class="bi" style="font-size:14.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Solid floor!</span><span class="zh">像实心硬桥</span></div>
+          </div>
+        </div><div class="sp-choice-card">
+          <img src="assets/pk02-card-scatter.jpg" alt="Scatters apart!">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="sp-circle-ring"></span>
+            <div class="bi" style="font-size:14.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Scatters apart!</span><span class="zh">一拨就散开</span></div>
+          </div>
+        </div></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;"><div class="v42-mini-step" style="flex-direction:column; align-items:center; text-align:center; padding:8px 8px 9px; gap:6px;">
+          <div style="position:relative; width:100%; background:#FAF7F1; border-radius:9px; overflow:hidden;">
+            <span class="v42-step-dot" style="position:absolute; top:5px; left:5px;">1</span>
+            <img src="assets/pk02-saturn-ring-closeup.jpg" alt="Step 1" style="width:100%; height:104px; object-fit:contain; display:block;">
+          </div>
+          <div class="bi" style="font-size:13.5px; color:var(--pb-navy); line-height:1.3; font-weight:800;"><span class="en">Make a ring of bits</span><span class="zh">围着球摆一圈碎块</span></div>
+        </div><div class="v42-mini-step" style="flex-direction:column; align-items:center; text-align:center; padding:8px 8px 9px; gap:6px;">
+          <div style="position:relative; width:100%; background:#FAF7F1; border-radius:9px; overflow:hidden;">
+            <span class="v42-step-dot" style="position:absolute; top:5px; left:5px;">2</span>
+            <img src="assets/pk02-card-scatter.jpg" alt="Step 2" style="width:100%; height:104px; object-fit:contain; display:block;">
+          </div>
+          <div class="bi" style="font-size:13.5px; color:var(--pb-navy); line-height:1.3; font-weight:800;"><span class="en">Tap it · Scatters!</span><span class="zh">轻轻一拨 · 散开啦！</span></div>
+        </div><div class="v42-mini-step" style="flex-direction:column; align-items:center; text-align:center; padding:8px 8px 9px; gap:6px;">
+          <div style="position:relative; width:100%; background:#FAF7F1; border-radius:9px; overflow:hidden;">
+            <span class="v42-step-dot" style="position:absolute; top:5px; left:5px;">3</span>
+            <img src="assets/pk01-card-fluff.jpg" alt="Step 3" style="width:100%; height:104px; object-fit:contain; display:block;">
+          </div>
+          <div class="bi" style="font-size:13.5px; color:var(--pb-navy); line-height:1.3; font-weight:800;"><span class="en">No floor to camp!</span><span class="zh">踩不住、搭不了帐篷！</span></div>
+        </div></div>
+          <div class="sp-safety-bar"><div class="bi"><span class="en">Use a towel with real ice; keep tiny pieces out of mouths.</span><span class="zh">用真冰请隔毛巾别冻手；碎块不入口、玩完收走。</span></div></div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 2 · Kid Lab &amp; Discovery Card</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 孩子探索页与发现卡</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">02</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk02-kid-look" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">STOP 2 OF 3 · SATURN RING?</span><span class="lang-sep">·</span><span class="zh">第 2 / 3 站 · 土星环能踩吗？</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">STOP 2 · MY DISCOVERY CARD</span><span class="zh">第 2 站 · 我的发现卡</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">LOOK &amp; DRAW</span><span class="lang-sep">·</span><span class="zh">看图与发现卡</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:16px; flex:1; display:flex; flex-direction:column;">
+          <div style="background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="v42-find-pill"><span class="en">FIND IT</span><span class="lang-sep">·</span><span class="zh">看图找一找</span></span>
+              <div class="bi" style="font-size:14px; font-weight:700; color:var(--pb-navy); line-height:1.38;"><span class="en">Count 5 pale-blue ice chunks, 4 brown rocks, and 1 little rocket!</span><span class="zh">数一数：5 块淡蓝小冰块、4 块褐色小石头、1 艘小火箭！</span></div>
+            </div>
+            <img src="assets/pk02-saturn-ring-closeup.jpg" alt="Story find spread" style="width:100%; height:190px; object-fit:contain; border-radius:10px; display:block; background:#FAF7F1;">
+            
+          </div>
+          <div class="v28-discovery-card wb-open-draw-box" style="padding:12px 15px; gap:8px;">
+            <div class="v28-disc-top">
+              <span class="v28-disc-badge"><span class="en">STOP 2 · MY DISCOVERY CARD</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 我的发现卡</span></span>
+              <span class="v28-disc-cut-hint"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><circle cx="6" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8.2" y1="8.3" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="8.2" y1="15.7" x2="20" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="en">Cut &amp; keep</span><span class="lang-sep">·</span><span class="zh">可剪下收藏</span></span>
+            </div>
+            <div class="v27-open-head">
+              <div class="bi v27-open-q"><span class="en">What did you use to build your ring?</span><span class="zh">你用什么摆出了土星环？</span></div>
+              <div class="v27-tri-icons">
+                <span class="v27-tri-chip"><span class="en">Draw</span><span class="zh">画</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Write</span><span class="zh">写</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Tell</span><span class="zh">爸妈记</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 2 · Kid Lab &amp; Discovery Card</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 孩子探索页与发现卡</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">03</span></span>
+      </footer>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const wbPageRule = document.createElement('style');
+    wbPageRule.id = 'wb-page-size-style';
+    wbPageRule.textContent = '@page { size: letter; margin: 0; }';
+    document.head.appendChild(wbPageRule);
+    function wbSetSize(size, btn) {
+      document.body.classList.remove('size-letter', 'size-a4');
+      document.body.classList.add('size-' + size);
+      wbPageRule.textContent = size === 'a4' ? '@page { size: A4; margin: 0; }' : '@page { size: letter; margin: 0; }';
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbSetLang(mode, btn) {
+      document.body.setAttribute('data-lang', mode);
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbToggleInk(btn) { document.body.classList.toggle('ink-saver'); btn.classList.toggle('active'); }
+    function wbToggleBW(btn) { document.body.classList.toggle('preview-bw'); btn.classList.toggle('active'); }
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const qLang = p.get('lang');
+      if (qLang && ['ZH_Only', 'EN_Only', 'Bilingual_EN_ZH'].includes(qLang)) document.body.setAttribute('data-lang', qLang);
+      if (p.get('size') === 'a4') wbSetSize('a4', null);
+    })();
+  </script>
+</body>
+</html>

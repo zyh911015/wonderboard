@@ -3269,7 +3269,9 @@ body.preview-bw .wb-sheet {
   color: rgba(255, 255, 255, 0.92) !important;
 }
 .v22-banner .v22-aud-badge .zh,
-.v22-banner .v22-aud-badge .en {
+.v22-banner .v22-aud-badge .en,
+.v22-banner .wb-light-pill .zh,
+.v22-banner .wb-light-pill .en {
   color: inherit !important;
 }
 
@@ -3306,4 +3308,33 @@ body.preview-bw .wb-sheet {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* ==========================================================================
+   v2.9.2 Binder-Ready 3-Hole Punch Margin & Expanding Kid Drawing Box
+   Replaces obsolete fold-and-staple booklet assumptions for US Letter printing
+   ========================================================================== */
+.wb-sheet.wb-binder-ready {
+  padding-left: 22mm !important;
+  position: relative;
+}
+.wb-sheet.wb-binder-ready::before {
+  content: "";
+  position: absolute;
+  left: 9.5mm;
+  top: 0;
+  bottom: 0;
+  width: 6.5mm;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 2.8mm at 3.25mm 14%, transparent 2.4mm, rgba(30, 36, 43, 0.22) 2.5mm, rgba(30, 36, 43, 0.22) 2.8mm, transparent 2.9mm),
+    radial-gradient(circle 2.8mm at 3.25mm 50%, transparent 2.4mm, rgba(30, 36, 43, 0.22) 2.5mm, rgba(30, 36, 43, 0.22) 2.8mm, transparent 2.9mm),
+    radial-gradient(circle 2.8mm at 3.25mm 86%, transparent 2.4mm, rgba(30, 36, 43, 0.22) 2.5mm, rgba(30, 36, 43, 0.22) 2.8mm, transparent 2.9mm);
+}
+.wb-open-draw-box {
+  flex: 1 1 auto;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }

@@ -1,0 +1,29 @@
+{
+  "pack_id": "planets-space-pk",
+  "version": "v3",
+  "policy": "R12 Honest-Evidence Lock: Real public-domain NASA/JPL-Caltech photographs used for non-home-testable Mars surface observation (water & trees check).",
+  "photos": [
+    {
+      "file": "assets/photo-mars-surface-nasa.jpg",
+      "nasa_id": "PIA24430",
+      "title": "Perseverance's First Full-Color Look at Mars",
+      "credit": "NASA/JPL-Caltech",
+      "license": "Public Domain (U.S. Government Work · NASA Media Usage Guidelines)",
+      "date": "2021-02-19",
+      "source_url": "https://images.nasa.gov/details/PIA24430",
+      "caption_en": "Real NASA photo · Perseverance rover looking across rocky Mars (Credit: NASA/JPL-Caltech)",
+      "caption_zh": "NASA 真实照片 · 毅力号火星车拍下的红土岩石火星（来源：NASA/JPL-Caltech）"
+    },
+    {
+      "file": "assets/photo-mars-rover-nasa.jpg",
+      "nasa_id": "PIA24173",
+      "title": "Curiosity's Selfie at the 'Mary Anning' location on Mars",
+      "credit": "NASA/JPL-Caltech/MSSS",
+      "license": "Public Domain (U.S. Government Work · NASA Media Usage Guidelines)",
+      "date": "2020-11-12",
+      "source_url": "https://images.nasa.gov/details/PIA24173",
+      "caption_en": "Real NASA photo · Curiosity robot rover on dusty Mars rocks (Credit: NASA/JPL-Caltech/MSSS)",
+      "caption_zh": "NASA 真实照片 · 好奇号机器人火星车在红岩地上工作（来源：NASA/JPL-Caltech/MSSS）"
+    }
+  ]
+}
