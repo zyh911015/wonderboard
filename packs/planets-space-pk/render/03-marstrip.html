@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderBoard · Stop 3 · Can Thomas Live on Mars? / 第 3 站 · 火星能住吗？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../design-system/v1/theme.css">
+
+  <style>
+    .wb-nav-link {
+      display:inline-flex; align-items:center; gap:3px; padding:4px 10px; border-radius:999px;
+      color:#E8EDF3; text-decoration:none; font-size:11.5px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.20); background:rgba(255,255,255,0.06); white-space:nowrap;
+    }
+    .wb-nav-link:hover { background:rgba(249,223,159,0.18); color:#F9DF9F; }
+    .wb-nav-link.active { background:#E8B341; color:#1E242B; border-color:#F9DF9F; font-weight:800; }
+    .v42-find-pill {
+      background:var(--wb-terracotta); color:#FFFFFF; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
+    }
+    .v44-clue-ribbon {
+      display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono);
+      font-size:11px; font-weight:800; letter-spacing:0.04em; color:#FFF7DC;
+      background:rgba(20,48,74,0.28); border:1px solid rgba(249,223,159,0.55);
+      border-radius:999px; padding:2.5px 9px; margin-bottom:2px;
+    }
+    [data-audience="storybook"] .sp-sec .bi > .zh,
+    [data-audience="storybook"] .pb-find-bar .bi > .zh { font-size: max(0.88em, 13px) !important; }
+    .sp-story-stage {
+      flex: 1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:#FAF7F1; border-radius:14px; overflow:hidden; min-height:0;
+    }
+    .sp-story-stage img { width:100%; height:100%; max-height:465px; object-fit:contain; display:block; border-radius:12px; }
+    .sp-story-stage.cover-fit img { object-fit:cover; max-height:475px; }
+    .v46-parent-block {
+      background:#FFFFFF; border:1.5px solid var(--aud-parent-border); border-radius:14px;
+      padding:12px 15px; display:flex; flex-direction:column; gap:7px;
+    }
+    .v46-parent-block.chat { border-left:5px solid var(--aud-parent-main); }
+    .v46-sec-label {
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800;
+      letter-spacing:0.04em; color:var(--aud-parent-main); text-transform:uppercase;
+    }
+    .v46-prompt-row {
+      background:#FAF7F1; border:1px solid var(--wb-rule); border-radius:10px;
+      padding:7px 11px; font-size:12.5px; color:var(--pb-navy); line-height:1.45;
+    }
+    .v46-parent-vignettes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .v46-vignette {
+      border-radius:12px; overflow:hidden; border:1.5px solid var(--aud-parent-border); background:#FAF7F1;
+      display:flex; flex-direction:column;
+    }
+    .v46-vignette img { width:100%; height:112px; object-fit:cover; display:block; }
+    .v46-vignette-cap { font-size:11.5px; font-weight:700; color:var(--aud-parent-ink); text-align:center; padding:4px; }
+    .sp-stop-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+    .sp-stop-card {
+      background:#FAF7F1; border:1.5px solid var(--aud-parent-border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .sp-stop-card img { width:100%; height:94px; object-fit:cover; display:block; }
+    .sp-stop-card-body { padding:7px 9px; display:flex; flex-direction:column; gap:3px; }
+    .sp-circle-ring {
+      width:26px; height:26px; border-radius:50%; border:2.6px solid var(--wb-terracotta);
+      background:#FFFFFF; flex-shrink:0; display:inline-block;
+    }
+    .sp-choice-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:16px;
+      padding:12px; display:flex; flex-direction:column; align-items:center; gap:9px;
+    }
+    .sp-choice-card img { width:100%; height:190px; object-fit:contain; background:#FAF7F1; border-radius:10px; display:block; }
+    .v42-mini-step {
+      background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:13px;
+      padding:11px 12px; display:flex; align-items:flex-start; gap:8px;
+    }
+    .v42-step-dot {
+      width:24px; height:24px; border-radius:50%; background:var(--wb-terracotta); color:#FFF;
+      font-family:var(--font-mono); font-size:13px; font-weight:800;
+      display:inline-grid; place-items:center; flex-shrink:0;
+    }
+    .v42-step-dot.plum { background:#7A4667; }
+    .sp-safety-bar {
+      background:#FFF3F2; border:1.5px solid #F2B8B5; border-radius:11px;
+      padding:8px 13px; font-size:13.5px; font-weight:700; color:#9E1F14; line-height:1.4;
+    }
+    .sp-nasa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .sp-nasa-card {
+      background:#161C24; border-radius:14px; overflow:hidden; border:2px solid #2A3441;
+      display:flex; flex-direction:column;
+    }
+    .sp-nasa-card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .sp-nasa-cap { padding:8px 11px; background:#1E242B; color:#FFFFFF; }
+    .sp-nasa-credit { font-family:var(--font-mono); font-size:11px; color:#F9DF9F; margin-top:2px; }
+    .sp-not-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+    .sp-not-card {
+      background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:14px;
+      padding:9px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    }
+    .sp-not-card img { width:100%; height:104px; object-fit:contain; background:#FAF7F1; border-radius:8px; display:block; }
+    .sp-reveal-bar {
+      background:#FFF9EB; border:1.5px solid var(--wb-ochre); border-radius:12px;
+      padding:10px 14px; font-size:14px; font-weight:700; color:var(--pb-navy); line-height:1.45;
+    }
+    .sp-keepsake-frame {
+      flex:1; min-height:440px; border:2.4px dashed #C7B99D; border-radius:18px; background:#FFFFFF;
+      position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+      padding:18px;
+    }
+  </style>
+
+</head>
+<body class="size-letter" data-lang="Bilingual_EN_ZH">
+  <header class="wb-toolbar no-print">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong style="color:#F9DF9F; font-size:13px;">WonderBoard · Space</strong>
+      <nav style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;"><a class="wb-nav-link" href="hub.html"><span class="en">Part 1 · Storybook</span><span class="lang-sep">·</span><span class="zh">上集 · 开篇绘本</span></a><a class="wb-nav-link" href="01-bigsmall.html"><span class="en">Stop 1 · Jupiter &amp; Ground</span><span class="lang-sep">·</span><span class="zh">第 1 站 · 能站稳</span></a><a class="wb-nav-link" href="02-saturnring.html"><span class="en">Stop 2 · Saturn</span><span class="lang-sep">·</span><span class="zh">第 2 站 · 土星环</span></a><a class="wb-nav-link active" href="03-marstrip.html"><span class="en">Stop 3 · Mars</span><span class="lang-sep">·</span><span class="zh">第 3 站 · 红火星</span></a><a class="wb-nav-link" href="finale-book.html"><span class="en">Part 2 · Storybook</span><span class="lang-sep">·</span><span class="zh">下集 · 科普绘本</span></a></nav>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <div class="wb-btn-group">
+        <button class=" active" onclick="wbSetLang('Bilingual_EN_ZH', this)">EN+ZH</button>
+        <button class="" onclick="wbSetLang('EN_Only', this)">EN</button>
+        <button class="" onclick="wbSetLang('ZH_Only', this)">ZH</button>
+      </div>
+      <div class="wb-btn-group">
+        <button class="active" onclick="wbSetSize('letter', this)">Letter</button>
+        <button onclick="wbSetSize('a4', this)">A4</button>
+      </div>
+      <button class="wb-btn" onclick="wbToggleInk(this)">Ink</button>
+      <button class="wb-btn" onclick="wbToggleBW(this)">B&amp;W</button>
+      <button class="wb-btn primary" onclick="window.print()">Print</button>
+    </div>
+  </header>
+  <main class="wb-canvas">
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk03-parent" data-audience="parent">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 14px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#F9DF9F; font-weight:700;"><span class="en">STOP 3 OF 3 · 2 MINI SHEETS · ~10 MIN</span><span class="lang-sep">·</span><span class="zh">第 3 / 3 站 · 两页可分开玩 · 约 10 分钟</span></div>
+            <div class="bi" style="font-size:19.5px; font-weight:800; color:#FFFFFF; margin-top:2px;"><span class="en">Stop 3 · Mars Visit (Grown-up Note)</span><span class="zh">第 3 站 · 火星能住吗？（家长小抄）</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">GROWN-UPS · 30s</span><span class="lang-sep">·</span><span class="zh">家长 · 30 秒</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:12px; gap:12px;"><div class="v46-parent-block">
+          <div class="v46-sec-label"><span class="en">1. GRAB FROM HOME</span><span class="lang-sep">·</span><span class="zh">1. 随手拿什么</span></div>
+          <ul style="margin:3px 0 0 18px; font-size:12.5px; color:var(--pb-navy); line-height:1.55;"><li><span class="en">1 flashlight (or phone light / lamp) + optional red playdough or red crayon</span><span class="lang-sep"> / </span><span class="zh">手电筒（或手机灯/台灯）+ 可选红橡皮泥或红蜡笔</span></li></ul>
+          <div class="v46-parent-vignettes"><div class="v46-vignette"><img src="assets/photo-mars-rover-nasa.jpg" alt="Real NASA photo check"><div class="v46-vignette-cap"><span class="en">Real NASA photo check</span><span class="lang-sep">·</span><span class="zh">看 NASA 真照片观察</span></div></div><div class="v46-vignette"><img src="assets/pk03-flashlight-warmcool.jpg" alt="Flashlight near vs. far"><div class="v46-vignette-cap"><span class="en">Flashlight near vs. far</span><span class="lang-sep">·</span><span class="zh">手电筒近暖远凉</span></div></div></div>
+        </div><div class="v46-parent-block chat">
+      <div class="v46-sec-label"><span class="en">2. SAY THIS (WAIT 3–5s · NO QUIZ)</span><span class="lang-sep">·</span><span class="zh">2. 可以这样聊（问完等 3–5 秒 · 别考问）</span></div>
+      <div class="v46-prompt-row"><div class="bi"><span class="en">Look at the real NASA photos first (not a drawing!): “Do you see any trees or puddles? Who went?” Only robot rovers so far, no people yet.</span><span class="zh">先看 NASA 真照片（不是画的！）：「有树或水坑吗？谁去过？」只有机器人火星车去过，人还没去。</span></div></div><div class="v46-prompt-row"><div class="bi"><span class="en">Hold the flashlight level. Only compare Earth vs. Mars: Mars is farther from the Sun than Earth, so it gets less sunlight and feels colder. If using an LED flashlight or phone light that feels cool, guide your child to watch the light spot on their palm instead—close looks bright and tight, far looks dim and spread out (or use a desk lamp). (Avoid saying “closer is always hotter”—Mercury isn’t the hottest!)</span><span class="zh">手电筒水平照手心，只比地球和火星：火星比地球离太阳远，晒到阳光少所以更冷。如果用的是 LED 手电筒或手机灯、手心感不到暖，就引导娃看手心里的光斑——靠近时又亮又集中，拿远时又暗又散开（也可以换成台灯）。（别说“越近一定越热”，最近的水星其实不是最热！）</span></div></div><div class="v46-prompt-row"><div class="bi"><span class="en">If he wants to drive a rover, ask: “What button would your Mars rover have?”</span><span class="zh">娃想开火星车时，顺口问：「你的火星车想装什么按钮？」</span></div></div>
+    </div><div class="v22-echo-card" style="padding:10px 14px;"><div class="bi" style="font-size:12.2px; color:var(--aud-parent-ink); line-height:1.45;"><span class="en">Safety: Never shine the flashlight into eyes; do not touch a warm bulb. Tomorrow by a sunny window, feel warm sunlight on your hands!</span><span class="zh">安全：手电筒绝不照眼睛、别碰发烫灯头。明天在晴天窗边，伸手感受暖暖的阳光。</span></div></div></div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 3 · Grown-up 30s</span><span class="lang-sep">·</span><span class="zh">第 3 站 · 家长 30 秒</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">01</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk03-kid" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">STOP 3 OF 3 · WATER &amp; TREES?</span><span class="lang-sep">·</span><span class="zh">第 3 / 3 站 · 有水有树吗？</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">Any Water or Trees on Mars?</span><span class="zh">火星上有水有树吗？谁去过？</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">REAL NASA PHOTOS</span><span class="lang-sep">·</span><span class="zh">真实照片观察</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:12px; gap:14px;">
+          <div class="sp-nasa-grid"><div class="sp-nasa-card">
+          <img src="assets/photo-mars-surface-nasa.jpg" alt="Real Mars Ground · Red rocks &amp; dust">
+          <div class="sp-nasa-cap">
+            <div class="bi" style="font-size:13px; font-weight:800; color:#FFFFFF;"><span class="en">Real Mars Ground · Red rocks &amp; dust</span><span class="zh">真实火星地面 · 红土与石块</span></div>
+            <div class="sp-nasa-credit">Photo: NASA/JPL-Caltech (Perseverance · PIA24430)</div>
+          </div>
+        </div><div class="sp-nasa-card">
+          <img src="assets/photo-mars-rover-nasa.jpg" alt="Real Mars Rover · Robot explorer!">
+          <div class="sp-nasa-cap">
+            <div class="bi" style="font-size:13px; font-weight:800; color:#FFFFFF;"><span class="en">Real Mars Rover · Robot explorer!</span><span class="zh">真实火星车 · 机器人先去探路！</span></div>
+            <div class="sp-nasa-credit">Photo: NASA/JPL-Caltech/MSSS (Curiosity · PIA24173)</div>
+          </div>
+        </div></div>
+          <div class="v22-guess-box" style="padding:11px 13px; gap:10px;">
+            <div class="bi" style="font-size:14px; font-weight:800; color:var(--pb-navy);"><span class="en">1. Look at the real photos. Circle what is NOT on Mars:</span><span class="zh">1. 对照 NASA 真照片，圈出火星上没有的东西：</span></div>
+            <div class="sp-not-grid"><div class="sp-not-card">
+          <img src="assets/pk03-not-tree.jpg" alt="Green Tree">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sp-circle-ring"></span>
+            <div class="bi" style="font-size:13.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Green Tree</span><span class="zh">大绿树</span></div>
+          </div>
+        </div><div class="sp-not-card">
+          <img src="assets/pk03-not-puddle.jpg" alt="Water Puddle">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sp-circle-ring"></span>
+            <div class="bi" style="font-size:13.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Water Puddle</span><span class="zh">小水坑</span></div>
+          </div>
+        </div><div class="sp-not-card">
+          <img src="assets/pk03-not-fish.jpg" alt="Little Fish">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sp-circle-ring"></span>
+            <div class="bi" style="font-size:13.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Little Fish</span><span class="zh">小金鱼</span></div>
+          </div>
+        </div></div>
+          </div>
+          <div class="sp-reveal-bar"><div class="bi"><span class="en">Real photos show red rocks and craters, with no puddles or trees. Only robot rovers have visited Mars—no people yet!</span><span class="zh">真照片里只有红石头和环形山，没有水坑也没有大树。现在只有机器人火星车去过，人还没去过！</span></div></div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 3A · Real NASA Mars Photos</span><span class="lang-sep">·</span><span class="zh">第 3 站 A · 看 NASA 真实火星照片</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">02</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet v22-extra wb-binder-ready" id="pk03-warmcool-lab" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">STOP 3 OF 3 · WARM ENOUGH?</span><span class="lang-sep">·</span><span class="zh">第 3 / 3 站 · 够暖吗？</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">Is Mars Warm Enough?</span><span class="zh">火星够暖吗？手电筒试一试！</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">HOME LAB</span><span class="lang-sep">·</span><span class="zh">动手小实验</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:15px; flex:1; display:flex; flex-direction:column;">
+          <!-- Block 1: Predict First (ACTION ONLY — ZERO Warm/Cool spoiler!) -->
+          <div class="v22-guess-box" style="padding:12px 14px; gap:10px;">
+            <div class="bi" style="font-size:14.5px; font-weight:800; color:var(--pb-navy);"><span class="en">1. Before you try—circle where the light spot will look brighter &amp; tighter:</span><span class="zh">1. 动手前先猜一猜：圈出哪边手心里的光斑会更亮、更集中？</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:13px; padding:11px 12px; display:flex; align-items:center; gap:10px;">
+                <span class="sp-circle-ring"></span><svg viewBox="0 0 96 48" width="84" height="42" aria-hidden="true">
+      <rect x="6" y="18" width="28" height="12" rx="3" fill="#6C7A89" stroke="#1E242B" stroke-width="1.8"/>
+      <polygon points="34,16 42,12 42,36 34,32" fill="#E8B341" stroke="#1E242B" stroke-width="1.8"/>
+      <path d="M44 16 L54 12 M44 24 L56 24 M44 32 L54 36" stroke="#D97A2B" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="68" cy="24" r="11" fill="#F6D5B8" stroke="#1E242B" stroke-width="1.8"/>
+    </svg>
+                <div class="bi" style="font-size:14px; font-weight:800; color:var(--pb-navy);"><span class="en">Hand CLOSE to the flashlight</span><span class="zh">手心靠近手电筒</span></div>
+              </div>
+              <div style="background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:13px; padding:11px 12px; display:flex; align-items:center; gap:10px;">
+                <span class="sp-circle-ring"></span><svg viewBox="0 0 110 48" width="96" height="42" aria-hidden="true">
+      <rect x="4" y="18" width="26" height="12" rx="3" fill="#6C7A89" stroke="#1E242B" stroke-width="1.8"/>
+      <polygon points="30,16 38,12 38,36 30,32" fill="#E8B341" stroke="#1E242B" stroke-width="1.8"/>
+      <path d="M42 24 L76 24" stroke="#8C9AA8" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <circle cx="92" cy="24" r="11" fill="#F6D5B8" stroke="#1E242B" stroke-width="1.8"/>
+    </svg>
+                <div class="bi" style="font-size:14px; font-weight:800; color:var(--pb-navy);"><span class="en">Hand FAR from the flashlight</span><span class="zh">手心离手电筒远</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- Block 2: 2 Pure-Action Steps (ZERO duplicate images, ZERO conclusion restatement!) + Safety -->
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;"><div class="v42-mini-step" style="align-items:center; padding:12px 14px; gap:11px;">
+          <span class="v42-step-dot plum" style="width:28px; height:28px; font-size:14px;">1</span>
+          <div class="bi" style="font-size:14px; color:var(--pb-navy); line-height:1.35; font-weight:800;"><span class="en">Hold close—watch the light spot on your palm.</span><span class="zh">靠近手心照一照，看看光斑。</span></div>
+        </div><div class="v42-mini-step" style="align-items:center; padding:12px 14px; gap:11px;">
+          <span class="v42-step-dot plum" style="width:28px; height:28px; font-size:14px;">2</span>
+          <div class="bi" style="font-size:14px; color:var(--pb-navy); line-height:1.35; font-weight:800;"><span class="en">Pull far back. Keep it level and look again!</span><span class="zh">保持水平拿远一点，再看看光斑！</span></div>
+        </div></div>
+          <div class="sp-safety-bar"><div class="bi"><span class="en">Never shine into eyes, and don’t touch a warm bulb.</span><span class="zh">手电筒绝不照眼睛，手心只感受光、别碰发烫灯头。</span></div></div>
+          <!-- Block 3: UNIQUE Post-Action Reveal Illustration (appears ONCE on this sheet) -->
+          <div style="background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:15px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+            <img src="assets/pk03-flashlight-warmcool.jpg" alt="Flashlight near warm Earth vs far cool Mars" style="width:100%; height:228px; object-fit:contain; display:block;">
+            <div style="text-align:center;"><div class="bi" style="font-size:14.5px; font-weight:800; color:var(--pb-navy);"><span class="en">Aha! Flashlight = Sun: close = bright &amp; tight (Earth, warmer!), far = dim &amp; spread out (Mars, chilly!).</span><span class="zh">哇，手电筒就像太阳：靠近又亮又集中（地球更暖），拿远又暗又散开（火星冷冷的）！</span></div></div>
+          </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 3B · Sunlight Warm/Cool Lab</span><span class="lang-sep">·</span><span class="zh">第 3 站 B · 阳光近暖远凉实验</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">03</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet wb-binder-ready" id="pk03-conclusion" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">STOP 3 OF 3 · WARM ENOUGH?</span><span class="lang-sep">·</span><span class="zh">第 3 / 3 站 · 够暖吗？</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">What We Found on Mars!</span><span class="zh">我们在火星发现了什么？</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">DISCOVERY CARD</span><span class="lang-sep">·</span><span class="zh">火星发现卡</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:16px; flex:1; display:flex; flex-direction:column;">
+          <div style="background:#FAF7F1; border:1.5px solid var(--wb-rule-strong); border-radius:16px; padding:14px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <img src="assets/v34-mars-cold-dry-conclusion.jpg" alt="Thomas shivering on cold dry Mars looking at warm Earth" style="width:100%; height:310px; object-fit:contain; border-radius:12px; display:block;">
+            <div style="text-align:center;"><div class="bi" style="font-size:16.5px; font-weight:800; color:var(--pb-navy); line-height:1.4;"><span class="en">Yay—Mars has firm rocky ground so Thomas can roll! But it is chilly and dry, with no streams, no shady trees, and no park or playground to play in.</span><span class="zh">火星有硬硬的石头地，托马斯可以开上去啦！可是火星好冷好冷，也没有大树和小溪，没有公园和 playground 可以玩……还是回地球吧！</span></div></div>
+          </div>
+          <div class="v28-discovery-card wb-open-draw-box" style="padding:12px 15px; gap:8px;">
+            <div class="v28-disc-top">
+              <span class="v28-disc-badge"><span class="en">STOP 3 · MY DISCOVERY CARD</span><span class="lang-sep">·</span><span class="zh">第 3 站 · 我的发现卡</span></span>
+              <span class="v28-disc-cut-hint"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><circle cx="6" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8.2" y1="8.3" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="8.2" y1="15.7" x2="20" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="en">Cut &amp; keep</span><span class="lang-sep">·</span><span class="zh">可剪下收藏</span></span>
+            </div>
+            <div class="v27-open-head">
+              <div class="bi v27-open-q"><span class="en">What would you pack for a Mars rover?</span><span class="zh">派火星车去探险，你想给它带什么？</span></div>
+              <div class="v27-tri-icons">
+                <span class="v27-tri-chip"><span class="en">Draw</span><span class="zh">画</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Write</span><span class="zh">写</span></span>
+                <span class="v27-tri-sep">·</span>
+                <span class="v27-tri-chip"><span class="en">Tell</span><span class="zh">爸妈记</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Stop 3C · Mars Discovery Card</span><span class="lang-sep">·</span><span class="zh">第 3 站 C · 火星发现卡</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">04</span></span>
+      </footer>
+      </div></div>
+    </section>
+    <section class="wb-sheet pattern-b v22-sheet v22-extra wb-binder-ready" id="pk03-venus-bonus" data-audience="kids">
+      <div class="wb-frame"><div class="wb-frame-inner" style="padding:11px 15px 9px;">
+        <div class="v22-banner" style="background:linear-gradient(135deg, #C98225 0%, #A95F14 100%);">
+          <div>
+            <div class="v44-clue-ribbon"><span class="en">OPTIONAL BONUS · SPACE SURPRISE</span><span class="lang-sep">·</span><span class="zh">选玩小彩蛋 · 太空小惊喜</span></div>
+            <div class="bi" style="font-size:21px; font-weight:800; color:#FFFFFF;"><span class="en">Why Is Venus the Hottest Planet?</span><span class="zh">为什么金星比水星还热？</span></div>
+          </div>
+          <span class="v22-aud-badge"><span class="en">OPTIONAL BONUS</span><span class="lang-sep">·</span><span class="zh">选玩小彩蛋</span></span>
+        </div>
+        <div class="wb-body" style="margin-top:14px; gap:14px; flex:1; display:flex; flex-direction:column;">
+          <div style="background:#FAF7F1; border:1.5px solid #E2C282; border-radius:16px; padding:14px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <div style="position:relative; width:100%; max-width:560px;">
+              <img src="assets/v32-venus-blanket-bonus.jpg" alt="Venus wrapped in thick clouds like a warm blanket" style="width:100%; height:295px; object-fit:contain; border-radius:12px; display:block;">
+              <div style="display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:8px; margin-top:6px; text-align:center;">
+                <div class="bi" style="font-size:12.5px; font-weight:800; color:#4A5560; background:#FFFFFF; border:1.4px solid #C8CFD6; border-radius:999px; padding:3px 8px;"><span class="en">Mercury (No blanket)</span><span class="zh">水星（没盖被子）</span></div>
+                <div class="bi" style="font-size:12.5px; font-weight:800; color:#B36410; background:#FFF8E1; border:1.4px solid #E8C06A; border-radius:999px; padding:3px 8px;"><span class="en">Sun</span><span class="zh">太阳</span></div>
+                <div class="bi" style="font-size:12.5px; font-weight:800; color:#9E3B10; background:#FFF1E0; border:1.6px solid #E29B4B; border-radius:999px; padding:3px 8px;"><span class="en">Venus (Thick cloud blanket!)</span><span class="zh">金星（厚厚一层云被子！）</span></div>
+              </div>
+            </div>
+            <div class="bi" style="font-size:15.5px; font-weight:800; color:#8A4B10; text-align:center;"><span class="en">Surprise! Even though Mercury is closest to the Sun, Venus is the hottest planet of all.</span><span class="zh">咦！离太阳最近的水星，竟然不是最热的——金星才是最热的！</span></div>
+          </div>
+          <div style="background:#FFFBF0; border:1.5px solid #E2C282; border-radius:14px; padding:13px 16px;">
+            <div class="bi" style="font-size:15px; font-weight:700; color:var(--pb-navy); line-height:1.48;"><span class="en">Thick, heavy clouds wrap all around Venus—just like a thick blanket that traps the Sun’s heat inside so it cannot escape!</span><span class="zh">原来，金星外面包着厚厚一层云，就像盖了一床厚被子，把太阳的热气全捂在里面散不出去！</span></div>
+          </div>
+          <div style="background:#FFFFFF; border:1.5px solid var(--wb-rule-strong); border-radius:14px; padding:12px 15px;">
+            <div class="bi" style="font-size:14px; font-weight:700; color:var(--pb-navy); line-height:1.45;"><span class="en">Feel it yourself: hold your bare arm out (feels cool), then wrap a thick blanket around it (stays toasty warm!).</span><span class="zh">亲手试一试：光着胳膊吹一会儿觉得凉，裹上一条厚毯子马上暖烘烘！</span></div>
+          </div>
+          <div class="sp-safety-bar"><div class="bi"><span class="en">Wrap just for a moment—keep your face uncovered and take it off when warm.</span><span class="zh">安全提示：厚毯只裹一会儿，别捂住脸，觉得热就掀开。</span></div></div>
+        </div>
+              <footer class="pb-footer">
+        <span><span class="en">Optional Bonus · Venus’s Thick Clouds</span><span class="lang-sep">·</span><span class="zh">选玩小彩蛋 · 金星的厚云被子</span></span>
+        <span class="pb-footer-right"><span class="pb-page-badge">05</span></span>
+      </footer>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const wbPageRule = document.createElement('style');
+    wbPageRule.id = 'wb-page-size-style';
+    wbPageRule.textContent = '@page { size: letter; margin: 0; }';
+    document.head.appendChild(wbPageRule);
+    function wbSetSize(size, btn) {
+      document.body.classList.remove('size-letter', 'size-a4');
+      document.body.classList.add('size-' + size);
+      wbPageRule.textContent = size === 'a4' ? '@page { size: A4; margin: 0; }' : '@page { size: letter; margin: 0; }';
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbSetLang(mode, btn) {
+      document.body.setAttribute('data-lang', mode);
+      if (btn) { btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
+    function wbToggleInk(btn) { document.body.classList.toggle('ink-saver'); btn.classList.toggle('active'); }
+    function wbToggleBW(btn) { document.body.classList.toggle('preview-bw'); btn.classList.toggle('active'); }
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const qLang = p.get('lang');
+      if (qLang && ['ZH_Only', 'EN_Only', 'Bilingual_EN_ZH'].includes(qLang)) document.body.setAttribute('data-lang', qLang);
+      if (p.get('size') === 'a4') wbSetSize('a4', null);
+    })();
+  </script>
+</body>
+</html>

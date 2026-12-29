@@ -24,11 +24,16 @@
 !/packs/weather-seasons-k/render/photo-manifest.json
 !/packs/weather-seasons-k/render/assets
 
-# planets-space-pk v3.6 课包渲染页（发布到 GitHub Pages）
+# planets-space-pk 课包渲染页（稳定无版本号链接 + 保留 v3.6 旧链接兼容）
 !/packs/planets-space-pk
 /packs/planets-space-pk/*
 !/packs/planets-space-pk/render
 /packs/planets-space-pk/render/*
+!/packs/planets-space-pk/render/hub.html
+!/packs/planets-space-pk/render/01-bigsmall.html
+!/packs/planets-space-pk/render/02-saturnring.html
+!/packs/planets-space-pk/render/03-marstrip.html
+!/packs/planets-space-pk/render/finale-book.html
 !/packs/planets-space-pk/render/planets-space-pk-hub-v3.6.html
 !/packs/planets-space-pk/render/planets-space-pk-01-bigsmall-v3.6.html
 !/packs/planets-space-pk/render/planets-space-pk-02-saturnring-v3.6.html
@@ -64,6 +69,13 @@
 !/packs/planets-space-pk/render/assets/v34-mars-cold-dry-conclusion.jpg
 !/packs/planets-space-pk/render/assets/v35-step-s3-close.jpg
 !/packs/planets-space-pk/render/assets/v35-step-s3-far.jpg
+!/packs/planets-space-pk/render/assets/v38-planets-size-lineup.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s1-1.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s1-2.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s1-3.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s2-1.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s2-2.jpg
+!/packs/planets-space-pk/render/assets/v38-step-s2-3.jpg
 
 # 共享明星素材库（被 planets-space-pk 引用）
 !/assets
